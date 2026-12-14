@@ -48,9 +48,11 @@ def cyrb53(text, seed=0):
 GATE_SALT = "landmark-trials:"
 GATE = SITE.get("accessHash")          # set with: python3 tools/build.py --set-code 1234
 GATE_LEN = int(SITE.get("accessLength") or 0)
+GATE_TEXT = SITE.get("accessKind") == "text"   # letters in the code: show the full keyboard
+# Codes are compared in capitals, so "abcd" and "ABCD" both work.
 
 # The gate keeps casual visitors out. It is not strong security: the site's files are public
-# on GitHub, and a short numeric code can be guessed by anyone who reads the page source.
+# on GitHub, and a short code can be guessed by anyone who reads the page source.
 GATE_HEAD = """<meta name="robots" content="noindex, nofollow">
 <script>
 (function () {
@@ -70,7 +72,7 @@ GATE_BODY = """<div class="gate" role="dialog" aria-modal="true" aria-labelledby
 <p>Enter the unit access code to continue.</p>
 <form id="gate-form" novalidate>
 <label for="gate-code" class="sr">Access code</label>
-<input id="gate-code" name="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Code" enterkeyhint="go">
+<input id="gate-code" name="code" type="text" %(inputattrs)s maxlength="12" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Code" enterkeyhint="go">
 <button class="btn primary" type="submit">Open</button>
 </form>
 <p id="gate-msg" class="gate-msg" role="alert"></p>
@@ -97,7 +99,7 @@ GATE_BODY = """<div class="gate" role="dialog" aria-modal="true" aria-labelledby
     return 4294967296 * (2097151 & h2) + (h1 >>> 0);
   }
   function tryCode() {
-    var code = input.value.replace(/\\s+/g, "");
+    var code = input.value.replace(/\\s+/g, "").toUpperCase();
     if (!code) return;
     if (String(cyrb53("%(salt)s" + code)) === H) {
       try { localStorage.setItem(K, H); } catch (e) {}
@@ -126,7 +128,10 @@ def gate_head():
 def gate_body(root):
     if not GATE:
         return ""
-    return GATE_BODY % {"hash": GATE, "root": root, "len": GATE_LEN, "path": BASE_PATH, "salt": GATE_SALT}
+    inputattrs = ('inputmode="text" autocapitalize="characters"' if GATE_TEXT
+                  else 'inputmode="numeric" pattern="[0-9]*" autocapitalize="off"')
+    return GATE_BODY % {"hash": GATE, "root": root, "len": GATE_LEN, "path": BASE_PATH,
+                        "salt": GATE_SALT, "inputattrs": inputattrs}
 
 
 def write(rel, text):
@@ -585,13 +590,14 @@ self.addEventListener("fetch", (e) => {{
 
 def set_code(code):
     """Store only a hash of the access code in data/trials.json, then rebuild."""
-    code = code.strip()
-    if not code.isdigit():
-        raise SystemExit("Use digits only, so phones show the number pad.")
+    code = "".join(code.split()).upper()
+    if not code.isascii() or not code.isalnum() or len(code) > 12:
+        raise SystemExit("Use up to 12 letters and/or digits. Digits only gives phones the number pad.")
     path = os.path.join(ROOT, "data", "trials.json")
     data = json.load(open(path, encoding="utf-8"))
     data["site"]["accessHash"] = str(cyrb53(GATE_SALT + code))
     data["site"]["accessLength"] = len(code)
+    data["site"]["accessKind"] = "digits" if code.isdigit() else "text"
     json.dump(data, open(path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("Access code updated. Rebuilding…")
 
@@ -601,6 +607,7 @@ def remove_code():
     data = json.load(open(path, encoding="utf-8"))
     data["site"].pop("accessHash", None)
     data["site"].pop("accessLength", None)
+    data["site"].pop("accessKind", None)
     json.dump(data, open(path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("Access code removed. Rebuilding…")
 

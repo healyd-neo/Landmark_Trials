@@ -13,7 +13,7 @@
 <meta name="robots" content="noindex, nofollow">
 <script>
 (function () {
-  var H = "7051767979787227", K = "lt-access";
+  var H = "4593574438201025", K = "lt-access";
   var ok = false;
   try { ok = localStorage.getItem(K) === H; } catch (e) {}
   if (!ok) ok = document.cookie.split("; ").indexOf(K + "=" + H) > -1;
@@ -33,7 +33,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=2b9ef8ad8d">
+<link rel="stylesheet" href="../assets/css/style.css?v=96d8b6d5e9">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -43,7 +43,7 @@
 <p>Enter the unit access code to continue.</p>
 <form id="gate-form" novalidate>
 <label for="gate-code" class="sr">Access code</label>
-<input id="gate-code" name="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Code" enterkeyhint="go">
+<input id="gate-code" name="code" type="text" inputmode="text" autocapitalize="characters" maxlength="12" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Code" enterkeyhint="go">
 <button class="btn primary" type="submit">Open</button>
 </form>
 <p id="gate-msg" class="gate-msg" role="alert"></p>
@@ -52,7 +52,7 @@
 </div>
 <script>
 (function () {
-  var H = "7051767979787227", K = "lt-access", LEN = 4, PATH = "/Landmark_Trials/";
+  var H = "4593574438201025", K = "lt-access", LEN = 4, PATH = "/Landmark_Trials/";
   if (document.documentElement.classList.contains("unlocked")) return;
   var form = document.getElementById("gate-form"), input = document.getElementById("gate-code"), msg = document.getElementById("gate-msg");
   function cyrb53(str, seed) {
@@ -70,7 +70,7 @@
     return 4294967296 * (2097151 & h2) + (h1 >>> 0);
   }
   function tryCode() {
-    var code = input.value.replace(/\s+/g, "");
+    var code = input.value.replace(/\s+/g, "").toUpperCase();
     if (!code) return;
     if (String(cyrb53("landmark-trials:" + code)) === H) {
       try { localStorage.setItem(K, H); } catch (e) {}
@@ -189,6 +189,6 @@
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
 </div></footer>
-<script src="../assets/js/app.js?v=2b9ef8ad8d" defer></script>
+<script src="../assets/js/app.js?v=96d8b6d5e9" defer></script>
 </body>
 </html>

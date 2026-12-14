@@ -7,7 +7,7 @@ A small website for paediatric trainees: the landmark neonatal trials and curren
 - **Must-know list**: the core trials on one page (prints as a handout)
 - **Share page**: the QR code, ready to print or download
 - Works on iPhone and Android, can be added to the home screen, and keeps working offline for pages already opened
-- Protected by a numeric access code (see below)
+- Protected by an access code (see below)
 
 Planned address: **https://healyd-neo.github.io/Landmark_Trials/**
 
@@ -23,9 +23,9 @@ If you use a different repository name, change `baseUrl` in `data/trials.json`, 
 
 ## Access code
 
-Visitors are asked for a numeric code before they see anything; their phone remembers it after the first time. The code itself is **not** stored in this repository, only a hash of it.
+Visitors are asked for a code before they see anything (letters aren't case-sensitive); their phone remembers it after the first time. The code itself is **not** stored in this repository, only a hash of it.
 
-- Change it: `python3 tools/build.py --set-code 1234`
+- Change it: `python3 tools/build.py --set-code ABCD` (up to 12 letters or digits; a digits-only code brings up the number pad on phones)
 - Remove it: `python3 tools/build.py --remove-code`
 
 This keeps casual visitors and search engines out. It is not strong security: GitHub Pages serves every file publicly, so anyone determined (or anyone who knows a direct PDF address) can get past it. Don't put anything confidential on the site.
