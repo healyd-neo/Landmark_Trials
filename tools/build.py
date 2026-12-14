@@ -524,9 +524,9 @@ def build_404():
 
 def build_data_js():
     slim = {
-        "sections": [{k: s[k] for k in ("id", "name", "blurb", "colour")} for s in SECTIONS],
-        "trials": [{k: t.get(k) for k in ("id", "name", "short", "section", "core", "year", "journal", "compared", "title", "firstAuthor")} for t in TRIALS],
-        "reviews": [{k: r.get(k) for k in ("id", "section", "title", "firstAuthor", "year", "cd")} for r in REVIEWS],
+        "sections": [{k: s.get(k) for k in ("id", "name", "blurb", "colour", "keywords")} for s in SECTIONS],
+        "trials": [{k: t.get(k) for k in ("id", "name", "short", "section", "core", "year", "journal", "compared", "title", "firstAuthor", "keywords")} for t in TRIALS],
+        "reviews": [{k: r.get(k) for k in ("id", "section", "title", "firstAuthor", "year", "cd", "keywords")} for r in REVIEWS],
     }
     write("data/site-data.js", "window.LT_DATA = " + json.dumps(slim, ensure_ascii=False, separators=(",", ":")) + ";\n")
 

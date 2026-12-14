@@ -16,33 +16,50 @@
   /* ── Home: search ───────────────────────────────── */
   const q = document.getElementById("q");
   if (q && D) {
+    // Lower case, no accents, British and American spellings alike (haem/hem, apnoea/apnea), SpO₂ = spo2
+    const norm = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/₂/g, "2").replace(/ae/g, "e").replace(/oe/g, "e").replace(/[-–—/,;:()'’]/g, " ").replace(/\s+/g, " ");
+    // "ventilated", "ventilating" and "ventilation" all look for "ventil"
+    const stem = (w) => {
+      if (w.length < 6) return w;
+      for (const end of ["ations", "ation", "ating", "ated", "ates", "ings", "ing", "ies", "ed", "es", "s"]) {
+        if (w.endsWith(end) && w.length - end.length >= 4) return w.slice(0, -end.length);
+      }
+      return w;
+    };
     const secById = Object.fromEntries(D.sections.map((s) => [s.id, s]));
+    // hay = what's shown; tags = the hidden keywords. Both are searched.
     const items = [
       ...D.trials.map((t) => ({
         kind: "Trial", name: t.name, year: t.year, sec: secById[t.section],
         line: t.compared, href: `${root}topics/${t.section}.html#${t.id}`,
-        hay: [t.name, t.compared, t.title, t.firstAuthor, t.journal, t.year, secById[t.section].name].join(" ").toLowerCase(),
+        hay: norm([t.name, t.compared, t.title, t.firstAuthor, t.journal, t.year, secById[t.section].name].join(" ")),
+        tags: norm(t.keywords),
       })),
       ...D.reviews.map((r) => ({
         kind: "Cochrane review", name: r.title, year: r.year, sec: secById[r.section],
         line: `${r.firstAuthor} et al. ${r.cd}`, href: `${root}topics/${r.section}.html#${r.id}`,
-        hay: [r.title, r.firstAuthor, r.cd, "cochrane review", secById[r.section].name].join(" ").toLowerCase(),
+        hay: norm([r.title, r.firstAuthor, r.cd, "cochrane review", secById[r.section].name].join(" ")),
+        tags: norm(r.keywords),
       })),
       ...D.sections.map((s) => ({
         kind: "Topic", name: s.name, year: "", sec: s, line: s.blurb, href: `${root}topics/${s.id}.html`,
-        hay: [s.name, s.blurb].join(" ").toLowerCase(),
+        hay: norm([s.name, s.blurb].join(" ")), tags: norm(s.keywords),
       })),
     ];
+    // A leading space on each, so a search word is matched only at the start of a word ("lisa" not "stabilisation")
+    items.forEach((it) => { it.nameN = " " + norm(it.name); it.hay = " " + it.hay; it.all = it.hay + " " + it.tags; });
     const results = document.getElementById("results");
     const list = document.getElementById("results-list");
     const topics = document.getElementById("topics");
     const count = document.getElementById("results-count");
     const run = () => {
-      const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const terms = norm(q.value).trim().split(" ").filter(Boolean).map(stem);
       if (!terms.length) { results.hidden = true; topics.hidden = false; return; }
+      // Every word must match somewhere; a name match ranks highest, then visible text, then keywords.
       const hits = items
-        .filter((it) => terms.every((t) => it.hay.includes(t)))
-        .map((it) => ({ it, score: terms.reduce((a, t) => a + (it.name.toLowerCase().includes(t) ? 3 : 1), 0) + (it.kind === "Topic" ? 1 : 0) }))
+        .filter((it) => terms.every((t) => it.all.includes(" " + t)))
+        .map((it) => ({ it, score: terms.reduce((a, t) => a + (it.nameN.includes(" " + t) ? 4 : it.hay.includes(" " + t) ? 2 : 1), 0) + (it.kind === "Topic" ? 1 : 0) }))
         .sort((a, b) => b.score - a.score || (b.it.year || 0) - (a.it.year || 0))
         .slice(0, 40);
       count.textContent = hits.length ? `${hits.length} match${hits.length === 1 ? "" : "es"}` : "";

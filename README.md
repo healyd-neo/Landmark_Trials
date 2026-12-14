@@ -51,6 +51,7 @@ Each trial looks like this:
   "year": 2008,
   "journal": "NEJM",
   "compared": "Nasal CPAP vs intubation at birth, 25–28 weeks",
+  "keywords": "CPAP, intubation, mechanical ventilation, ventilation, ...",  // hidden; used only by the search
   "citations": 1125,
   "access": "free",                   // "open", "free" or "paywalled"
   "pdf": null,                        // e.g. "pdfs/coin.pdf" when access is "open"
@@ -65,6 +66,8 @@ Each trial looks like this:
 ```
 
 Topics live in `"sections"`, and Cochrane reviews in `"reviews"`. A new topic gets its own page automatically.
+
+`"keywords"` (on trials, reviews and topics) are never shown, but the home-page search looks through them, so a search for "ventilation" finds COIN and SUPPORT. Separate them with commas. The search ignores capitals and accents, treats British and American spellings like haemorrhage/hemorrhage alike, matches the start of words, and treats "ventilated" and "ventilation" as the same.
 
 ## PDFs
 
