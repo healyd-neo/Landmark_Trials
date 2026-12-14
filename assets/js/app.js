@@ -192,8 +192,7 @@
     for (const p of pos) {
       const sec = secById[p.t.section];
       const c = lighten(css(sec.colour), dark() ? 0.1 : 0.35);
-      s += `<a href="${root}topics/${p.t.section}.html#${p.t.id}" aria-label="${esc(p.t.name)}, ${p.t.year}, ${esc(sec.name)}"><title>${esc(p.t.name)} (${p.t.year}) · ${esc(sec.name)}</title>` +
-        (p.t.core ? `<circle class="dot" cx="${p.cx}" cy="${p.cy}" r="${r}" style="fill:${c}"/>` : `<circle class="ring" cx="${p.cx}" cy="${p.cy}" r="${r - 1}" style="stroke:${c}"/>`) + `</a>`;
+      s += p.t.core ? `<circle class="dot" cx="${p.cx}" cy="${p.cy}" r="${r}" style="fill:${c}"/>` : `<circle class="ring" cx="${p.cx}" cy="${p.cy}" r="${r - 1}" style="stroke:${c}"/>`;
     }
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.innerHTML = s;
@@ -214,41 +213,11 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   }
 
-  // Home page: every trial, or one topic at a time
+  // Home page: a picture of every trial by year
   const hbox = document.getElementById("home-timeline");
   if (hbox && D) {
-    const secById = Object.fromEntries(D.sections.map((s) => [s.id, s]));
-    const chips = [...document.querySelectorAll(".tl-chip")];
-    const key = document.getElementById("home-key");
-    let topic = "all";
-    try { const saved = localStorage.getItem("lt-home-topic"); if (saved && (saved === "all" || secById[saved])) topic = saved; } catch (e) {}
-    const draw = () => {
-      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.topic === topic)));
-      if (topic === "all") {
-        drawAll(hbox, D);
-        key.innerHTML = `<span>Each dot is a trial, by year of publication. Tap one to open it.</span><span><i class="k-dot"></i>Must-know</span><span><i class="k-ring"></i>Further reading</span>`;
-        return;
-      }
-      const sec = secById[topic];
-      const data = {
-        trials: D.trials.filter((t) => t.section === topic).map((t) => ({ ...t, label: t.short || t.name })),
-        reviews: D.reviews.filter((v) => v.section === topic),
-      };
-      drawTopic(hbox, data, {
-        href: (id) => `${root}topics/${topic}.html#${id}`,
-        colour: lighten(css(sec.colour), dark() ? 0.15 : 0.5),
-      });
-      key.innerHTML = `<span><i class="k-dot"></i>Must-know trial</span><span><i class="k-ring"></i>Further reading</span>` +
-        (data.reviews.length ? `<span><i class="k-dia"></i>Cochrane review</span>` : "") +
-        `<a class="tl-open" href="${root}topics/${topic}.html">Open ${esc(sec.name)} →</a>`;
-    };
-    chips.forEach((c) => c.addEventListener("click", () => {
-      topic = c.dataset.topic;
-      try { localStorage.setItem("lt-home-topic", topic); } catch (e) {}
-      draw();
-    }));
+    const draw = () => drawAll(hbox, D);
     new ResizeObserver(draw).observe(hbox);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
     redrawOnScheme(draw);
   }
 

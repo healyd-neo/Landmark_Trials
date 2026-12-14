@@ -313,9 +313,6 @@ def build_index():
 <p>{e(s['blurb'])}</p>
 <p class="names">{e(', '.join(core))}</p>
 </a>""")
-    chips = "".join(
-        f'<button class="tl-chip" type="button" data-topic="{e(s["id"])}" aria-pressed="false"><i style="background:var(--{e(s["colour"])})"></i>{e(s["name"])}</button>'
-        for s in SECTIONS)
     page = head(SITE["title"], "The landmark neonatal trials and Cochrane reviews every trainee should know, grouped by topic, each one tap from the paper.", root, "")
     page += topbar(root, "home")
     page += f"""<main id="main">
@@ -334,12 +331,8 @@ def build_index():
 </form>
 </div>
 <div class="hometl">
-<div class="tl-chips" role="group" aria-label="Timeline: choose a topic">
-<button class="tl-chip" type="button" data-topic="all" aria-pressed="true">All topics</button>
-{chips}
-</div>
-<div class="ttl" id="home-timeline" role="group" aria-label="Timeline of trials by year of publication"><svg></svg></div>
-<p class="ttl-key" id="home-key"></p>
+<div class="ttl" id="home-timeline" role="img" aria-label="Timeline of every trial on this site by year of publication"><svg aria-hidden="true"></svg></div>
+<p class="ttl-key"><span>Every trial on this site, by year of publication, coloured by topic.</span><span><i class="k-dot"></i>Must-know</span><span><i class="k-ring"></i>Further reading</span></p>
 </div>
 </div>
 </section>
