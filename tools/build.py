@@ -313,6 +313,9 @@ def build_index():
 <p>{e(s['blurb'])}</p>
 <p class="names">{e(', '.join(core))}</p>
 </a>""")
+    chips = "".join(
+        f'<button class="tl-chip" type="button" data-topic="{e(s["id"])}" aria-pressed="false"><i style="background:var(--{e(s["colour"])})"></i>{e(s["name"])}</button>'
+        for s in SECTIONS)
     page = head(SITE["title"], "The landmark neonatal trials and Cochrane reviews every trainee should know, grouped by topic, each one tap from the paper.", root, "")
     page += topbar(root, "home")
     page += f"""<main id="main">
@@ -329,6 +332,14 @@ def build_index():
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <kbd>/</kbd>
 </form>
+</div>
+<div class="hometl">
+<div class="tl-chips" role="group" aria-label="Timeline: choose a topic">
+<button class="tl-chip" type="button" data-topic="all" aria-pressed="true">All topics</button>
+{chips}
+</div>
+<div class="ttl" id="home-timeline" role="group" aria-label="Timeline of trials by year of publication"><svg></svg></div>
+<p class="ttl-key" id="home-key"></p>
 </div>
 </div>
 </section>
@@ -520,7 +531,7 @@ def build_404():
 def build_data_js():
     slim = {
         "sections": [{k: s[k] for k in ("id", "name", "blurb", "colour")} for s in SECTIONS],
-        "trials": [{k: t.get(k) for k in ("id", "name", "section", "core", "year", "journal", "compared", "title", "firstAuthor")} for t in TRIALS],
+        "trials": [{k: t.get(k) for k in ("id", "name", "short", "section", "core", "year", "journal", "compared", "title", "firstAuthor")} for t in TRIALS],
         "reviews": [{k: r.get(k) for k in ("id", "section", "title", "firstAuthor", "year", "cd")} for r in REVIEWS],
     }
     write("data/site-data.js", "window.LT_DATA = " + json.dumps(slim, ensure_ascii=False, separators=(",", ":")) + ";\n")
