@@ -150,7 +150,6 @@ main:focus, main:focus-visible { outline: none; }
 .tile:hover { transform: translateY(-2px); border-color: var(--rule-strong); box-shadow: 0 6px 18px rgba(15,17,23,.08); }
 .tile h3 { font-family: var(--serif); font-weight: 600; font-size: 25px; line-height: 1.1; margin: 0; }
 .tile p { margin: 0; color: var(--muted); font-size: 15px; }
-.tile .names { font-size: 14px; color: var(--ink); margin-top: auto; padding-top: 4px; }
 
 .c-red { --c: var(--red); } .c-amber { --c: var(--amber); } .c-green { --c: var(--green); } .c-blue { --c: var(--blue); }
 .c-teal { --c: var(--teal); } .c-navy { --c: var(--navy); } .c-maroon { --c: var(--maroon); } .c-olive { --c: var(--olive); }

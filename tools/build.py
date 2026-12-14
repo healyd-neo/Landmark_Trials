@@ -305,13 +305,9 @@ def build_index():
     n_core = sum(t.get("core") for t in TRIALS)
     tiles = []
     for s in SECTIONS:
-        ts = [t for t in TRIALS if t["section"] == s["id"]]
-        rs = [r for r in REVIEWS if r["section"] == s["id"]]
-        core = [t["name"] for t in sorted(ts, key=lambda t: t["year"]) if t.get("core")]
         tiles.append(f"""<a class="tile c-{e(s['colour'])}" href="topics/{e(s['id'])}.html">
 <h3>{e(s['name'])}</h3>
 <p>{e(s['blurb'])}</p>
-<p class="names">{e(', '.join(core))}</p>
 </a>""")
     page = head(SITE["title"], "The landmark neonatal trials and Cochrane reviews every trainee should know, grouped by topic, each one tap from the paper.", root, "")
     page += topbar(root, "home")
