@@ -12,6 +12,7 @@
    "id": "antenatal",
    "name": "Antenatal & perinatal",
    "blurb": "Steroids and magnesium before birth: what we give the mother to protect the baby.",
+   "story": "Liggins and Howie showed in 1972 that betamethasone before preterm birth prevents respiratory distress, though it took two decades for steroids to become routine. BEAM added magnesium sulphate to protect the fetal brain, and ALPS extended steroids to late preterm birth, at the cost of more hypoglycaemia.",
    "keywords": "antenatal steroids, antenatal corticosteroids, betamethasone, dexamethasone, magnesium sulphate, magnesium sulfate, MgSO4, neuroprotection, preterm labour, preterm labor, threatened preterm birth, obstetrics, maternal, pregnancy, fetal lung maturation",
    "colour": "amber"
   },
@@ -19,6 +20,7 @@
    "id": "delivery-room",
    "name": "Delivery room & transition",
    "blurb": "Cord clamping and the first minutes of life.",
+   "story": "Waiting before clamping the cord gives the baby more blood: APTS found 60 seconds of delay safe, with a hint of lower mortality. Cord milking looked like a quicker alternative in PREMOD, but PREMOD2 found more severe brain bleeding below 28 weeks. SAIL tested sustained inflations at birth and stopped early because of early deaths.",
    "keywords": "resuscitation, newborn life support, stabilisation at birth, stabilization, delivery room, labour ward, cord clamping, deferred cord clamping, delayed cord clamping, cord milking, umbilical cord, placental transfusion, transition, ventilation at birth, sustained inflation, positive pressure ventilation, PPV",
    "colour": "green"
   },
@@ -26,6 +28,7 @@
    "id": "respiratory",
    "name": "Respiratory support & surfactant",
    "blurb": "CPAP, surfactant, high flow, caffeine and intubation.",
+   "story": "COIN and SUPPORT showed that many very preterm babies can start on CPAP instead of routine intubation, and OPTIMIST-A gave surfactant without a breathing tube to those who needed it. NIPPV and high flow were tested as alternatives to CPAP, and neither did better. CAP made caffeine routine, and video laryngoscopy made intubation more successful.",
    "keywords": "ventilation, mechanical ventilation, invasive ventilation, non-invasive ventilation, noninvasive, respiratory support, CPAP, NIPPV, high flow, HFNC, surfactant, LISA, MIST, intubation, extubation, airway, laryngoscopy, caffeine, apnoea, respiratory distress syndrome, RDS, breathing, lungs",
    "colour": "blue"
   },
@@ -33,6 +36,7 @@
    "id": "oxygen",
    "name": "Oxygen saturation targets",
    "blurb": "How much oxygen is enough: the NeOProM trials.",
+   "story": "STOP-ROP found that extra oxygen did not treat ROP and harmed the lungs. SUPPORT and BOOST II then compared saturation targets of 85–89% and 91–95%: the lower range cut ROP but increased deaths. Together with the other NeOProM trials, this is why units now target 90–95%.",
    "keywords": "oxygen, oxygen saturation, SpO2, sats, saturation targets, pulse oximetry, oximeter, NeOProM, hyperoxia, hypoxia, oxygen therapy, retinopathy, ROP, mortality",
    "colour": "teal"
   },
@@ -40,6 +44,7 @@
    "id": "steroids-bpd",
    "name": "Postnatal steroids & BPD",
    "blurb": "Hydrocortisone, dexamethasone and budesonide for chronic lung disease.",
+   "story": "Early dexamethasone reduced BPD but was linked to cerebral palsy, so later trials looked for safer approaches. DART used low doses to help extubation, PREMILOC gave low-dose hydrocortisone from birth, and NEUROSIS tried inhaled budesonide, which lowered BPD but may have increased deaths. Later hydrocortisone, in the NICHD trial, did not help.",
    "keywords": "bronchopulmonary dysplasia, BPD, chronic lung disease, CLD, postnatal steroids, postnatal corticosteroids, hydrocortisone, dexamethasone, budesonide, inhaled steroids, ventilation, ventilator dependence, extubation",
    "colour": "red"
   },
@@ -47,6 +52,7 @@
    "id": "nutrition",
    "name": "Nutrition, NEC & probiotics",
    "blurb": "Feeding, donor milk, lactoferrin and probiotics.",
+   "story": "Lin's 2005 trial and ProPrems suggested probiotics prevent NEC, but the single strain in PiPS did not, so the product matters. SIFT showed feeds can be increased faster without harm. DoMINO and ELFIN tested donor milk and lactoferrin, and neither improved its main outcome.",
    "keywords": "nutrition, feeding, feeds, enteral feeding, milk, breast milk, mother's milk, donor milk, formula, necrotising enterocolitis, necrotizing enterocolitis, NEC, probiotics, lactoferrin, gut, bowel, microbiome, late-onset sepsis",
    "colour": "green"
   },
@@ -54,6 +60,7 @@
    "id": "fluids-glucose",
    "name": "Fluids & glucose",
    "blurb": "Fluid intake and neonatal hypoglycaemia.",
+   "story": "Bell's 1980 trial linked generous fluid intake to PDA, heart failure and NEC, the origin of cautious fluid prescribing in preterm babies. Sugar Babies showed that dextrose gel treats hypoglycaemia in late preterm and term babies.",
    "keywords": "fluids, fluid intake, fluid restriction, water intake, hydration, glucose, blood sugar, hypoglycaemia, dextrose gel, glucose gel, metabolic",
    "colour": "teal"
   },
@@ -61,6 +68,7 @@
    "id": "cardiovascular",
    "name": "PDA & circulation",
    "blurb": "To treat the duct or not, and with what.",
+   "story": "TIPP found that prophylactic indomethacin closed more ducts and prevented some severe brain bleeds, yet long-term outcomes were no better. That raised the question of whether closing the duct matters at all. PDA-TOLERATE, BeNeDuctus and Baby-OSCAR found no benefit from early treatment, supporting a more expectant approach.",
    "keywords": "patent ductus arteriosus, PDA, ductus, duct, haemodynamics, circulation, cardiovascular, heart, cardiology, echocardiography, ibuprofen, indomethacin, paracetamol, acetaminophen, NSAID, expectant management",
    "colour": "red"
   },
@@ -68,6 +76,7 @@
    "id": "blood",
    "name": "Transfusion, platelets & jaundice",
    "blurb": "Red cell and platelet thresholds, and phototherapy.",
+   "story": "PINT, TOP and ETTNO all found restrictive haemoglobin thresholds as safe as liberal ones. PlaNeT-2 found that transfusing platelets at a higher threshold caused more death or major bleeding. For jaundice, the NICHD trial found earlier phototherapy reduced impairment, with caution in the smallest babies.",
    "keywords": "haematology, blood, transfusion, red cell transfusion, red blood cells, haemoglobin, haematocrit, anaemia, platelets, platelet transfusion, thrombocytopenia, bleeding, jaundice, bilirubin, hyperbilirubinaemia, phototherapy",
    "colour": "maroon"
   },
@@ -75,6 +84,7 @@
    "id": "infection",
    "name": "Infection & sepsis",
    "blurb": "Immunoglobulin and antifungal prophylaxis.",
+   "story": "INIS showed that immunoglobulin does not improve the outcome of neonatal sepsis. Kaufman's small trial found that fluconazole prophylaxis prevents invasive fungal infection in babies under 1000 g.",
    "keywords": "infection, sepsis, neonatal sepsis, late-onset sepsis, early-onset sepsis, immunology, immunoglobulin, IVIG, antifungal, fluconazole, Candida, fungal infection, prophylaxis",
    "colour": "amber"
   },
@@ -82,6 +92,7 @@
    "id": "neuro",
    "name": "Neuroprotection & HIE",
    "blurb": "Therapeutic hypothermia and erythropoietin.",
+   "story": "CoolCap, the NICHD trial and TOBY established cooling for moderate to severe HIE, and TOBY's follow-up showed the benefit lasts into childhood. Cooling longer or deeper did not help, HELIX found cooling increased deaths in low- and middle-income countries, and HEAL found erythropoietin added nothing. PENUT tested erythropoietin for preterm brain protection, also without benefit.",
    "keywords": "neurology, brain, neuroprotection, hypoxic ischaemic encephalopathy, HIE, neonatal encephalopathy, perinatal asphyxia, birth asphyxia, therapeutic hypothermia, cooling, erythropoietin, EPO, cerebral palsy, neurodevelopment",
    "colour": "navy"
   },
@@ -89,6 +100,7 @@
    "id": "neuromonitoring",
    "name": "Brain monitoring",
    "blurb": "Cerebral oximetry (NIRS) in extremely preterm infants.",
+   "story": "SafeBoosC II showed that cerebral NIRS with a treatment guideline reduces the time extremely preterm babies spend with low brain oxygen. SafeBoosC III tested whether that improves outcomes, and it did not.",
    "keywords": "brain monitoring, neuromonitoring, NIRS, near-infrared spectroscopy, cerebral oximetry, cerebral oxygenation, regional oxygen saturation, rSO2, brain injury",
    "colour": "blue"
   },
@@ -96,6 +108,7 @@
    "id": "rop",
    "name": "Retinopathy of prematurity",
    "blurb": "When and how to treat ROP.",
+   "story": "STOP-ROP showed that extra oxygen does not stop ROP progressing. ETROP set the modern threshold for treatment (type 1 ROP), and BEAT-ROP introduced anti-VEGF injection, which works best for zone I disease.",
    "keywords": "retinopathy of prematurity, ROP, eyes, retina, ophthalmology, vision, laser, anti-VEGF, bevacizumab, Avastin, intravitreal, oxygen, prethreshold, screening",
    "colour": "olive"
   },
@@ -103,6 +116,7 @@
    "id": "follow-up",
    "name": "Long-term outcomes",
    "blurb": "Childhood follow-up of the landmark trials.",
+   "story": "Follow-up studies test whether early benefits last. CAP's 18-month results showed caffeine reduced death or disability, and TOBY's school-age follow-up found more cooled children survived with an IQ in the normal range.",
    "keywords": "follow-up, long-term outcomes, childhood outcomes, neurodevelopment, neurodevelopmental impairment, cerebral palsy, IQ, cognition, school age, disability",
    "colour": "olive"
   }
@@ -132,10 +146,14 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Betamethasone before preterm birth reduced respiratory distress syndrome and neonatal death, most clearly in babies born more than 24 hours after the first dose.",
+    "bottomLine": "The founding trial of antenatal steroids, though routine use took another two decades.",
+    "limitation": "Single centre, in an era before surfactant and modern neonatal intensive care."
    },
-   "short": "Liggins & Howie"
+   "short": "Liggins & Howie",
+   "leadsTo": [
+    "alps"
+   ]
   },
   {
    "id": "alps",
@@ -161,8 +179,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Respiratory support in the first 72 hours: 11.6% with betamethasone vs 14.4% with placebo. Neonatal hypoglycaemia was more common after steroids (24.0% vs 15.0%).",
+    "bottomLine": "Steroids are now offered at 34–36 weeks in some guidelines, with blood glucose monitoring after birth.",
+    "limitation": "More hypoglycaemia, and the long-term effects of late preterm steroid exposure are not yet known."
    }
   },
   {
@@ -189,8 +208,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or moderate–severe cerebral palsy: 11.3% with magnesium vs 11.7% with placebo (not significant). Moderate–severe cerebral palsy alone: 1.9% vs 3.5%.",
+    "bottomLine": "With the Cochrane meta-analysis, made antenatal magnesium sulphate standard for fetal neuroprotection before early preterm birth.",
+    "limitation": "The primary outcome was negative; the benefit came from a prespecified secondary analysis."
    }
   },
   {
@@ -217,8 +237,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or major morbidity at 36 weeks: 37.0% with delayed clamping vs 37.2% with immediate clamping. Mortality was 6.4% vs 9.0%, a secondary outcome.",
+    "bottomLine": "Supports delaying cord clamping for at least 60 seconds in preterm babies who don't need immediate resuscitation.",
+    "limitation": "The mortality difference was not significant after adjustment for multiple outcomes (P=0.39)."
    }
   },
   {
@@ -245,8 +266,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or BPD at 36 weeks: 63.7% with sustained inflation vs 59.2% with standard ventilation. Deaths in the first 48 hours: 7.4% vs 1.4%.",
+    "bottomLine": "Sustained inflations are not recommended when resuscitating extremely preterm babies.",
+    "limitation": "Stopped early because of the excess early deaths, which limits firm conclusions."
    }
   },
   {
@@ -273,10 +295,14 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "In babies born by caesarean section, cord milking gave higher superior vena cava flow and right ventricular output than delayed clamping. No differences after vaginal birth.",
+    "bottomLine": "Suggested cord milking might suit caesarean births, which led to the larger PREMOD2 trial.",
+    "limitation": "Small, with physiological outcomes; not designed to detect differences in clinical outcomes."
    },
-   "short": "PREMOD"
+   "short": "PREMOD",
+   "leadsTo": [
+    "premod2"
+   ]
   },
   {
    "id": "premod2",
@@ -302,8 +328,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Severe IVH: 8% with cord milking vs 3% with delayed clamping. At 23–27 weeks: 22% vs 6%. Death or severe IVH: 12% vs 8% (not significant).",
+    "bottomLine": "Cord milking is not recommended for babies born below 28 weeks.",
+    "limitation": "Stopped early for a safety signal, so the analyses are post hoc."
    },
    "short": "PREMOD2"
   },
@@ -331,9 +358,13 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
-   }
+    "result": "Death or BPD at 36 weeks: 33.9% with CPAP vs 38.9% with intubation (not significant). Pneumothorax: 9% vs 3%. 46% of the CPAP group were intubated within 5 days.",
+    "bottomLine": "Showed CPAP from birth is a reasonable alternative to routine intubation at 25–28 weeks.",
+    "limitation": "More pneumothorax in the CPAP group."
+   },
+   "leadsTo": [
+    "optimist-a"
+   ]
   },
   {
    "id": "cap",
@@ -359,9 +390,13 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
-   }
+    "result": "Oxygen at 36 weeks (BPD): 36% with caffeine vs 47% with placebo. Positive airway pressure stopped one week earlier.",
+    "bottomLine": "Made caffeine a standard part of care for very preterm babies.",
+    "limitation": "BPD was a secondary outcome; the primary outcome, death or disability at 18 months, was reported in 2007."
+   },
+   "leadsTo": [
+    "cap-18-month"
+   ]
   },
   {
    "id": "support-cpap",
@@ -387,11 +422,15 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or BPD at 36 weeks: 47.8% with early CPAP vs 51.0% with intubation and surfactant (not significant). Fewer needed intubation or postnatal steroids.",
+    "bottomLine": "With COIN, made early CPAP an accepted alternative to routine intubation and surfactant.",
+    "limitation": "Many babies in the CPAP group still needed intubation, so it compares strategies rather than treatments."
    },
    "groupAuthor": true,
-   "short": "SUPPORT"
+   "short": "SUPPORT",
+   "leadsTo": [
+    "optimist-a"
+   ]
   },
   {
    "id": "optimist-a",
@@ -417,8 +456,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or BPD: 43.6% with minimally invasive surfactant vs 49.6% with sham (not significant). BPD among survivors: 37.3% vs 45.3%.",
+    "bottomLine": "Supports less invasive surfactant for babies on CPAP who need surfactant.",
+    "limitation": "The primary outcome was not significant, though the confidence interval includes a worthwhile benefit."
    }
   },
   {
@@ -445,8 +485,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Successful intubation on the first attempt: 74% with video laryngoscopy vs 45% with direct laryngoscopy.",
+    "bottomLine": "Strengthened the case for video laryngoscopy in neonatal intubation.",
+    "limitation": "Single centre, and not designed to show differences in clinical outcomes."
    },
    "short": "Video laryngoscopy"
   },
@@ -474,8 +515,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or BPD at 36 weeks: 38.4% with nasal IPPV vs 36.7% with nasal CPAP (not significant).",
+    "bottomLine": "NIPPV did not improve survival without BPD; either mode is reasonable.",
+    "limitation": "A range of devices was used, and breaths were not consistently synchronised."
    }
   },
   {
@@ -502,8 +544,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Treatment failure within 72 hours: 25.5% with high flow vs 13.3% with CPAP. Intubation rates did not differ significantly (15.5% vs 11.5%).",
+    "bottomLine": "CPAP is the preferred first-line support; high flow is an option where CPAP rescue is available.",
+    "limitation": "Babies of 28 weeks or more only; most high-flow failures were rescued with CPAP."
    }
   },
   {
@@ -530,8 +573,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Severe ROP or death: 28.3% with the lower target vs 32.1% (not significant). Death: 19.9% vs 16.2%. Severe ROP in survivors: 8.6% vs 17.9%.",
+    "bottomLine": "With the other NeOProM trials, led to saturation targets of 90–95% for extremely preterm babies.",
+    "limitation": "Controversy over how the risks were explained in the consent forms."
    },
    "groupAuthor": true,
    "short": "SUPPORT"
@@ -560,8 +604,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death, in babies monitored with the revised oximeters: 23.1% with the lower target vs 15.9%. ROP was lower (10.6% vs 13.5%) and NEC higher (10.4% vs 8.0%).",
+    "bottomLine": "Confirmed that targeting below 90% costs lives; the basis of the 90–95% target.",
+    "limitation": "Oximeter software was changed during the trial, and the mortality signal came from babies on the revised oximeters."
    },
    "groupAuthor": true,
    "short": "BOOST II"
@@ -590,8 +635,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Survival without BPD at 36 weeks: 60% with low-dose hydrocortisone vs 51% with placebo. Number needed to treat: 12.",
+    "bottomLine": "Prophylactic low-dose hydrocortisone is an option for extremely preterm babies.",
+    "limitation": "More late-onset sepsis in babies born at 24–25 weeks."
    }
   },
   {
@@ -618,8 +664,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or BPD: 40.0% with inhaled budesonide vs 46.3% (P=0.05). BPD: 27.8% vs 38.0%. Death: 16.9% vs 13.6%.",
+    "bottomLine": "Inhaled budesonide is not used routinely because of the possible increase in deaths.",
+    "limitation": "Less BPD may have come at the cost of more deaths."
    }
   },
   {
@@ -646,9 +693,13 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
-   }
+    "result": "Successful extubation within 10 days: 60% with low-dose dexamethasone vs 12% with placebo.",
+    "bottomLine": "The basis of the DART regimen, widely used to help wean ventilator-dependent babies.",
+    "limitation": "Stopped early after recruiting only 70 babies: too small to show effects on death or BPD."
+   },
+   "leadsTo": [
+    "nichd-hydrocortisone"
+   ]
   },
   {
    "id": "nichd-hydrocortisone",
@@ -674,8 +725,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Survival without moderate or severe BPD: 16.6% with hydrocortisone vs 13.2% with placebo (not significant).",
+    "bottomLine": "Late hydrocortisone is not recommended to improve survival without BPD.",
+    "limitation": "More treated hypertension with hydrocortisone (4.3% vs 1.0%)."
    },
    "short": "NICHD"
   },
@@ -703,8 +755,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "NEC: 9% with Bifidobacterium breve vs 10% with placebo. Sepsis: 11% vs 12%. Death: 8% vs 9%. None significant.",
+    "bottomLine": "Showed that probiotic effects depend on the strain: this one did not help.",
+    "limitation": "The probiotic strain also colonised many babies in the placebo group, which could have hidden an effect."
    }
   },
   {
@@ -731,8 +784,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "NEC (Bell stage 2 or more): 2.0% with the three-strain probiotic vs 4.4% with placebo. No difference in late-onset sepsis or death.",
+    "bottomLine": "Supports multi-strain probiotics to reduce NEC in very preterm babies.",
+    "limitation": "NEC was uncommon in the control group, and most babies received breast milk."
    }
   },
   {
@@ -759,8 +813,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Survival without moderate or severe disability at 24 months: 65.5% with faster increases vs 68.1% with slower (not significant). NEC: 5.0% vs 5.6%.",
+    "bottomLine": "Faster feed advancement (30 mL/kg/day) is safe, so babies reach full feeds sooner.",
+    "limitation": "Unblinded, so feeding decisions were made knowing the group."
    }
   },
   {
@@ -787,10 +842,15 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or NEC (stage 2 or more): 9 of 180 with probiotics vs 24 of 187. NEC: 2 of 180 vs 10 of 187.",
+    "bottomLine": "One of the first trials suggesting probiotics prevent NEC.",
+    "limitation": "Used one specific product (Infloran) in Taiwan, so results may not apply elsewhere."
    },
-   "short": "Lin"
+   "short": "Lin",
+   "leadsTo": [
+    "proprems",
+    "pips"
+   ]
   },
   {
    "id": "domino",
@@ -816,8 +876,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Bayley-III cognitive score at 18 months: 92.9 with donor milk vs 94.5 with formula (no significant difference).",
+    "bottomLine": "Donor milk is used to prevent NEC, not to improve development.",
+    "limitation": "Most feeds in both groups were mother's own milk, limiting the contrast."
    }
   },
   {
@@ -844,8 +905,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Late-onset infection: 29% with lactoferrin vs 31% with placebo (not significant).",
+    "bottomLine": "Lactoferrin is not recommended to prevent late-onset infection.",
+    "limitation": "Smaller earlier trials had suggested a benefit that this large trial did not find."
    },
    "groupAuthor": true
   },
@@ -873,8 +935,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Treatment failure: 14% with dextrose gel vs 24% with placebo.",
+    "bottomLine": "Made dextrose gel a first-line treatment for hypoglycaemia in late preterm and term babies.",
+    "limitation": "The main outcome was short term; development was reported in later follow-up."
    }
   },
   {
@@ -901,8 +964,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "PDA murmurs: 35 of 85 babies on the higher fluid volume vs 9 of 85 on the lower. Heart failure: 11 vs 2. More NEC with higher fluids.",
+    "bottomLine": "The basis of cautious fluid prescribing in preterm babies.",
+    "limitation": "A small, older trial with a sequential design; neonatal care has changed a great deal since."
    },
    "short": "Bell"
   },
@@ -930,9 +994,14 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
-   }
+    "result": "Death or impairment at 18 months: 47% with prophylactic indomethacin vs 46% with placebo. PDA: 24% vs 50%. Severe IVH: 9% vs 13%.",
+    "bottomLine": "Showed that fewer PDAs and brain bleeds did not mean better long-term outcomes, which changed how PDA treatment is judged.",
+    "limitation": "Short-term benefits did not carry through to the outcomes that matter most."
+   },
+   "leadsTo": [
+    "baby-oscar",
+    "beneductus"
+   ]
   },
   {
    "id": "beneductus",
@@ -958,8 +1027,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "NEC, BPD or death at 36 weeks: 46.3% with expectant management vs 63.5% with early ibuprofen.",
+    "bottomLine": "Supports watchful waiting for PDA in extremely preterm babies.",
+    "limitation": "Open-label non-inferiority design."
    }
   },
   {
@@ -986,8 +1056,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or moderate–severe BPD: 69.2% with early ibuprofen vs 63.5% with placebo (not significant). Death: 13.6% vs 10.3%.",
+    "bottomLine": "Early ibuprofen for a large PDA does not reduce death or BPD.",
+    "limitation": "Treatment was within 72 hours of birth, so it doesn't answer questions about later treatment."
    }
   },
   {
@@ -1014,8 +1085,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "PDA ligation or PDA at discharge: 32% with early routine treatment vs 39% with conservative treatment (no difference).",
+    "bottomLine": "Early routine treatment of a persisting PDA did not help.",
+    "limitation": "A small exploratory trial; the signals of harm came from secondary analyses."
    }
   },
   {
@@ -1042,8 +1114,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "New major bleeding or death: 26% with the higher platelet threshold (50) vs 19% with the lower (25).",
+    "bottomLine": "Prophylactic platelet transfusion at a threshold of 25 ×10⁹/L is now preferred.",
+    "limitation": "Only babies with severe thrombocytopenia were included."
    }
   },
   {
@@ -1070,8 +1143,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or neurodevelopmental impairment at 2 years: 50.1% with the higher haemoglobin threshold vs 49.8% with the lower.",
+    "bottomLine": "With ETTNO, showed restrictive transfusion thresholds are safe for extremely low birth weight babies.",
+    "limitation": "The difference in haemoglobin achieved between groups was modest (1.9 g/dL)."
    }
   },
   {
@@ -1098,8 +1172,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or neurodevelopmental impairment: 52% with aggressive vs 55% with conservative phototherapy (not significant). Impairment alone: 26% vs 30%.",
+    "bottomLine": "Earlier phototherapy reduces impairment in extremely low birth weight babies.",
+    "limitation": "Possible higher mortality with aggressive phototherapy in babies of 501–750 g (39% vs 34%)."
    },
    "short": "NICHD"
   },
@@ -1127,8 +1202,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or disability at 24 months: 44.4% with liberal thresholds vs 42.9% with restrictive (not significant).",
+    "bottomLine": "With TOP, showed restrictive transfusion thresholds are safe for extremely low birth weight babies.",
+    "limitation": "Haematocrit was only 3 percentage points higher with liberal thresholds."
    }
   },
   {
@@ -1155,9 +1231,14 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
-   }
+    "result": "Death or severe morbidity: 74.0% with the low haemoglobin threshold vs 69.7% with the high (not significant). Fewer babies were transfused with the low threshold.",
+    "bottomLine": "The first large trial to support restrictive transfusion thresholds.",
+    "limitation": "Smaller than the later TOP and ETTNO trials."
+   },
+   "leadsTo": [
+    "top",
+    "ettno"
+   ]
   },
   {
    "id": "inis",
@@ -1183,8 +1264,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or major disability at 2 years: 39.0% with immunoglobulin vs 39.0% with placebo.",
+    "bottomLine": "IVIG is not used to treat neonatal sepsis.",
+    "limitation": "Tested one type of immunoglobulin (polyvalent IVIG)."
    },
    "groupAuthor": true
   },
@@ -1212,8 +1294,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Invasive fungal infection: 0% with fluconazole vs 20% with placebo. Fungal colonisation: 22% vs 60%.",
+    "bottomLine": "The basis for fluconazole prophylaxis in babies under 1000 g, particularly where invasive fungal infection is common.",
+    "limitation": "Small (100 babies) and from a single centre with a high rate of fungal infection."
    },
    "short": "Kaufman"
   },
@@ -1241,10 +1324,15 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or moderate–severe disability at 18–22 months: 44% with cooling vs 62% with usual care. Death: 24% vs 37% (not significant).",
+    "bottomLine": "With CoolCap and TOBY, made cooling the standard treatment for moderate to severe HIE.",
+    "limitation": "Not large enough to show an effect on death alone."
    },
-   "short": "NICHD"
+   "short": "NICHD",
+   "leadsTo": [
+    "optimizing-cooling",
+    "heal"
+   ]
   },
   {
    "id": "toby",
@@ -1270,9 +1358,14 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
-   }
+    "result": "Death or severe disability at 18 months: not significantly reduced (relative risk 0.86). More cooled babies survived without neurological abnormality (relative risk 1.57).",
+    "bottomLine": "Made cooling the standard treatment for HIE in the UK and beyond.",
+    "limitation": "The primary outcome was not significant; the benefits were in survivors' neurological outcomes."
+   },
+   "leadsTo": [
+    "toby-childhood",
+    "helix"
+   ]
   },
   {
    "id": "helix",
@@ -1298,8 +1391,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or moderate–severe disability at 18 months: 50% with cooling vs 47% without (not significant). Death: 42% vs 31%.",
+    "bottomLine": "Cooling should not be offered for neonatal encephalopathy in low- and middle-income countries.",
+    "limitation": "The babies and their care differed from those in high-income trials, so results don't transfer in either direction."
    }
   },
   {
@@ -1326,8 +1420,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or severe disability at 18 months: 55% with head cooling vs 66% with usual care (not significant). Benefit in babies with less severe aEEG changes.",
+    "bottomLine": "With the NICHD trial and TOBY, established cooling for HIE.",
+    "limitation": "The benefit was confined to a subgroup, though one that was specified in advance."
    }
   },
   {
@@ -1354,8 +1449,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "NICU deaths: 7% with 33.5 °C for 72 hours, vs 13–17% with longer or deeper cooling.",
+    "bottomLine": "Cooling to 33.5 °C for 72 hours remains the standard.",
+    "limitation": "Stopped early for futility."
    },
    "short": "Optimizing Cooling"
   },
@@ -1383,8 +1479,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or neurodevelopmental impairment: 52.5% with erythropoietin vs 49.5% with placebo (not significant). More serious adverse events with erythropoietin.",
+    "bottomLine": "Erythropoietin is not given alongside cooling for HIE.",
+    "limitation": "Cooling was already given to all babies, which may leave little room for further benefit."
    }
   },
   {
@@ -1411,8 +1508,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or severe neurodevelopmental impairment at 2 years: 26% with erythropoietin vs 26% with placebo.",
+    "bottomLine": "Erythropoietin is not used for neuroprotection in extremely preterm babies.",
+    "limitation": "A neutral result after promising smaller trials."
    }
   },
   {
@@ -1439,9 +1537,13 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
-   }
+    "result": "Time with low or high brain oxygen fell by 58% with NIRS and a treatment guideline (median 36.1 vs 81.3 %hours).",
+    "bottomLine": "Showed brain oxygen can be stabilised, which led to SafeBoosC III.",
+    "limitation": "A phase II trial with a physiological outcome, not powered for clinical outcomes."
+   },
+   "leadsTo": [
+    "safeboosc-iii"
+   ]
   },
   {
    "id": "safeboosc-iii",
@@ -1467,8 +1569,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or severe brain injury at 36 weeks: 35.2% with cerebral oximetry vs 34.0% with usual care.",
+    "bottomLine": "Routine cerebral oximetry in the first 72 hours is not recommended for extremely preterm babies.",
+    "limitation": "Unblinded, and the effect depends on how clinicians respond to the readings."
    }
   },
   {
@@ -1495,10 +1598,14 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Unfavourable visual acuity: 14.5% with early treatment vs 19.5%. Unfavourable structural outcome at 9 months: 9.1% vs 15.6%.",
+    "bottomLine": "Defined type 1 ROP as the threshold for treatment, the basis of current practice.",
+    "limitation": "Early outcomes; whether the benefit lasts was reported in later follow-up."
    },
-   "groupAuthor": true
+   "groupAuthor": true,
+   "leadsTo": [
+    "beat-rop"
+   ]
   },
   {
    "id": "beat-rop",
@@ -1524,8 +1631,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "ROP recurrence: 4% of eyes with bevacizumab vs 22% with laser. The benefit was significant for zone I disease, not zone II.",
+    "bottomLine": "Introduced anti-VEGF injection as a treatment for ROP, especially zone I disease.",
+    "limitation": "Too small to assess safety; long-term effects of anti-VEGF drugs are still uncertain."
    }
   },
   {
@@ -1553,10 +1661,15 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Progression to threshold ROP: 41% with supplemental oxygen vs 48% with conventional (not significant). Pneumonia or worse chronic lung disease: 13.2% vs 8.5%.",
+    "bottomLine": "Extra oxygen does not treat ROP and harms the lungs.",
+    "limitation": "A hint of benefit came only from a post hoc subgroup without plus disease."
    },
-   "short": "STOP-ROP"
+   "short": "STOP-ROP",
+   "leadsTo": [
+    "support-oxygen",
+    "boost-ii"
+   ]
   },
   {
    "id": "toby-childhood",
@@ -1582,8 +1695,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Survival with an IQ of 85 or more at 6–7 years: 52% with cooling vs 39%. Cerebral palsy among survivors: 21% vs 36%.",
+    "bottomLine": "Showed that cooling's benefits last into school age.",
+    "limitation": "Not every child from the original trial was assessed."
    },
    "short": "TOBY, age 6–7"
   },
@@ -1611,8 +1725,9 @@
     "question": "",
     "population": "",
     "primaryOutcome": "",
-    "result": "",
-    "bottomLine": ""
+    "result": "Death or neurodevelopmental disability at 18–21 months: 40.2% with caffeine vs 46.2% with placebo. Cerebral palsy: 4.4% vs 7.3%.",
+    "bottomLine": "Confirmed caffeine's long-term benefit and its place as standard care.",
+    "limitation": "By 5 years, the difference in survival without disability was no longer significant."
    },
    "short": "CAP, 18 months"
   }

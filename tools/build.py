@@ -23,6 +23,7 @@ SECTIONS = DATA["sections"]
 TRIALS = DATA["trials"]
 REVIEWS = DATA["reviews"]
 SEC = {s["id"]: s for s in SECTIONS}
+TRIAL = {t["id"]: t for t in TRIALS}
 BASE = SITE["baseUrl"].rstrip("/") + "/"
 BASE_PATH = urlparse(BASE).path or "/"
 
@@ -267,11 +268,23 @@ def trial_card(t, root):
             links.append(f'<a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/{e(t["pmid"])}/" rel="noopener">PubMed</a>')
     s = t.get("summary") or {}
     rows = [("Question", s.get("question")), ("Who", s.get("population")), ("Primary outcome", s.get("primaryOutcome")),
-            ("Result", s.get("result")), ("Bottom line", s.get("bottomLine"))]
+            ("Found", s.get("result")), ("Why it matters", s.get("bottomLine")), ("Limitation", s.get("limitation"))]
     rows = [(k, v) for k, v in rows if v]
     summary = ""
     if rows:
         summary = '<dl class="summary">' + "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in rows) + "</dl>"
+    # Trials that this one grew out of, and the ones it led to ("leadsTo" in the data; the reverse is worked out here)
+    def tlink(o):
+        href = f"#{o['id']}" if o["section"] == t["section"] else f"{root}topics/{o['section']}.html#{o['id']}"
+        return f'<a href="{e(href)}">{e(o["name"])}</a>'
+    earlier = sorted((o for o in TRIALS if t["id"] in (o.get("leadsTo") or [])), key=lambda o: o["year"])
+    later = sorted((TRIAL[x] for x in (t.get("leadsTo") or []) if x in TRIAL), key=lambda o: o["year"])
+    lineage = []
+    if earlier:
+        lineage.append('<span><b>Builds on</b> ' + ", ".join(tlink(o) for o in earlier) + "</span>")
+    if later:
+        lineage.append('<span><b>Led to</b> ' + ", ".join(tlink(o) for o in later) + "</span>")
+    lineage = f'<p class="lineage">{"".join(lineage)}</p>' if lineage else ""
     cites = f"Cited {t['citations']:,} times (Crossref)" if t.get("citations") else ""
     note = f'<p class="ptitle" style="font-style:normal">{e(t["licenceNote"])}</p>' if t.get("licenceNote") and t["access"] == "open" else ""
     badge = '<span class="badge must">Must-know</span>' if t.get("core") else ""
@@ -280,7 +293,7 @@ def trial_card(t, root):
 <p class="meta">{e(meta)}</p>
 <p class="compared">{e(t['compared'])}</p>
 <p class="ptitle">{e(t['title'])}</p>
-{summary}{note}
+{summary}{lineage}{note}
 <div class="links">{''.join(links)}</div>
 <div class="foot"><span class="access {e(t['access'])}">{ACCESS[t['access']]}</span><span>{e(cites)}</span></div>
 </article>
@@ -413,6 +426,7 @@ def build_topics():
 <p class="crumb"><a href="../index.html">All topics</a></p>
 <h1>{e(s['name'])}</h1>
 <p>{e(s['blurb'])}</p>
+{f'<p class="story">{e(s["story"])}</p>' if s.get("story") else ""}
 <div class="ttl" id="topic-timeline" role="group" aria-label="Timeline of this topic's trials and reviews"><svg></svg></div>
 <p class="ttl-key">{key}</p>
 <script type="application/json" id="tl-data">{tl_data}</script>
