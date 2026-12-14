@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-IE" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Respiratory support &amp; surfactant · Neonatal Landmark Trials</title>
+<meta name="description" content="Respiratory support &amp; surfactant: CPAP, surfactant, high flow, caffeine and intubation. Landmark neonatal trials and Cochrane reviews.">
+<meta name="theme-color" content="#0f1117">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="robots" content="noindex, nofollow">
+<script>
+(function () {
+  var H = "7051767979787227", K = "lt-access";
+  var ok = false;
+  try { ok = localStorage.getItem(K) === H; } catch (e) {}
+  if (!ok) ok = document.cookie.split("; ").indexOf(K + "=" + H) > -1;
+  if (ok) document.documentElement.classList.add("unlocked");
+})();
+</script>
+<link rel="canonical" href="https://healyd-neo.github.io/Landmark_Trials/topics/respiratory.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Respiratory support &amp; surfactant · Neonatal Landmark Trials">
+<meta property="og:description" content="Respiratory support &amp; surfactant: CPAP, surfactant, high flow, caffeine and intubation. Landmark neonatal trials and Cochrane reviews.">
+<meta property="og:url" content="https://healyd-neo.github.io/Landmark_Trials/topics/respiratory.html">
+<meta property="og:image" content="https://healyd-neo.github.io/Landmark_Trials/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Neo Trials">
+<link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v=e7e639999c">
+</head>
+<body>
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+<div class="gate-box">
+<img src="../assets/img/icon.svg" alt="" width="56" height="56">
+<h1 id="gate-title">Neonatal landmark trials</h1>
+<p>Enter the unit access code to continue.</p>
+<form id="gate-form" novalidate>
+<label for="gate-code" class="sr">Access code</label>
+<input id="gate-code" name="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Code" enterkeyhint="go">
+<button class="btn primary" type="submit">Open</button>
+</form>
+<p id="gate-msg" class="gate-msg" role="alert"></p>
+<noscript><p class="gate-msg">This site needs JavaScript turned on.</p></noscript>
+</div>
+</div>
+<script>
+(function () {
+  var H = "7051767979787227", K = "lt-access", LEN = 4, PATH = "/Landmark_Trials/";
+  if (document.documentElement.classList.contains("unlocked")) return;
+  var form = document.getElementById("gate-form"), input = document.getElementById("gate-code"), msg = document.getElementById("gate-msg");
+  function cyrb53(str, seed) {
+    seed = seed || 0;
+    var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (var i = 0, ch; i < str.length; i++) {
+      ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
+    h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
+    h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  function tryCode() {
+    var code = input.value.replace(/\s+/g, "");
+    if (!code) return;
+    if (String(cyrb53("landmark-trials:" + code)) === H) {
+      try { localStorage.setItem(K, H); } catch (e) {}
+      document.cookie = K + "=" + H + "; max-age=31536000; path=" + PATH + "; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+      document.documentElement.classList.add("unlocked");
+      input.blur();
+      window.dispatchEvent(new Event("resize"));
+      var m = document.getElementById("main"); if (m) { m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); }
+    } else {
+      msg.textContent = "That code isn't right. Ask the neonatal team for the current code.";
+      input.value = ""; input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
+    }
+  }
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); tryCode(); });
+  input.addEventListener("input", function () { msg.textContent = ""; if (LEN && input.value.replace(/\s+/g, "").length === LEN) tryCode(); });
+  setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
+})();
+</script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
+<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a></nav>
+</div></header>
+<main id="main">
+<section class="topic-hero c-blue"><div class="wrap">
+<p class="crumb"><a href="../index.html">All topics</a></p>
+<h1>Respiratory support &amp; surfactant</h1>
+<p>CPAP, surfactant, high flow, caffeine and intubation.</p>
+<div class="ttl" id="topic-timeline" role="group" aria-label="Timeline of this topic's trials and reviews"><svg></svg></div>
+<p class="ttl-key"><span><i class="k-dot"></i>Must-know trial</span><span><i class="k-ring"></i>Further reading</span><span><i class="k-dia"></i>Cochrane review</span></p>
+<script type="application/json" id="tl-data">{"trials": [{"id": "video-laryngoscopy", "label": "Video laryngoscopy", "name": "Video laryngoscopy", "year": 2024, "core": true}, {"id": "optimist-a", "label": "OPTIMIST-A", "name": "OPTIMIST-A", "year": 2021, "core": true}, {"id": "hipster", "label": "HIPSTER", "name": "HIPSTER", "year": 2016, "core": false}, {"id": "nippv", "label": "NIPPV", "name": "NIPPV", "year": 2013, "core": false}, {"id": "support-cpap", "label": "SUPPORT", "name": "SUPPORT: CPAP vs surfactant", "year": 2010, "core": true}, {"id": "coin", "label": "COIN", "name": "COIN", "year": 2008, "core": true}, {"id": "cap", "label": "CAP", "name": "CAP", "year": 2006, "core": true}], "reviews": [{"id": "cd006405", "year": 2023, "title": "Nasal high flow therapy for primary respiratory support in preterm infants"}, {"id": "cd009975", "year": 2023, "title": "Videolaryngoscopy versus direct laryngoscopy for tracheal intubation in neonates"}, {"id": "cd013830", "year": 2023, "title": "Methylxanthine for the prevention and treatment of apnea in preterm infants"}, {"id": "cd001243", "year": 2021, "title": "Prophylactic or very early initiation of continuous positive airway pressure (CPAP) for preterm infants"}, {"id": "cd011672", "year": 2021, "title": "Surfactant therapy via thin catheter in preterm infants with or at risk of respiratory distress syndrome"}]}</script>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="toolbar">
+<div class="chips" role="group" aria-label="Show">
+<button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+<button class="chip" type="button" data-filter="core" aria-pressed="false">Must-know</button>
+</div>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+</div>
+<div class="cards" id="cards">
+<article class="trial c-blue" id="video-laryngoscopy" data-core="1" data-year="2024" data-cites="88">
+<div class="trial-head"><h3><a href="#video-laryngoscopy">Video laryngoscopy</a></h3><span class="badge must">Must-know</span></div>
+<p class="meta">Geraghty et al. · NEJM · 2024</p>
+<p class="compared">Video vs direct laryngoscopy for urgent intubation, all gestations, single centre</p>
+<p class="ptitle">Video versus Direct Laryngoscopy for Urgent Intubation of Newborn Infants</p>
+
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa2402785" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2402785" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/38709215/" rel="noopener">PubMed</a></div>
+<div class="foot"><span class="access free">Free to read</span><span>Cited 88 times (Crossref)</span></div>
+</article>
+<article class="trial c-blue" id="optimist-a" data-core="1" data-year="2021" data-cites="170">
+<div class="trial-head"><h3><a href="#optimist-a">OPTIMIST-A</a></h3><span class="badge must">Must-know</span></div>
+<p class="meta">Dargaville et al. · JAMA · 2021</p>
+<p class="compared">Minimally invasive surfactant vs sham, 25–28 weeks on CPAP</p>
+<p class="ptitle">Effect of Minimally Invasive Surfactant Therapy vs Sham Treatment on Death or Bronchopulmonary Dysplasia in Preterm Infants With Respiratory Distress Syndrome: The OPTIMIST-A Randomized Clinical Trial</p>
+
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8715350/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1001/jama.2021.21892" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/34902013/" rel="noopener">PubMed</a></div>
+<div class="foot"><span class="access free">Free to read</span><span>Cited 170 times (Crossref)</span></div>
+</article>
+<article class="trial c-blue" id="hipster" data-core="0" data-year="2016" data-cites="198">
+<div class="trial-head"><h3><a href="#hipster">HIPSTER</a></h3></div>
+<p class="meta">Roberts et al. · NEJM · 2016</p>
+<p class="compared">Nasal high flow vs CPAP as primary support, ≥28 weeks</p>
+<p class="ptitle">Nasal High-Flow Therapy for Primary Respiratory Support in Preterm Infants</p>
+
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1603694" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1603694" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/27653564/" rel="noopener">PubMed</a></div>
+<div class="foot"><span class="access free">Free to read</span><span>Cited 198 times (Crossref)</span></div>
+</article>
+<article class="trial c-blue" id="nippv" data-core="0" data-year="2013" data-cites="210">
+<div class="trial-head"><h3><a href="#nippv">NIPPV</a></h3></div>
+<p class="meta">Kirpalani et al. · NEJM · 2013</p>
+<p class="compared">Nasal IPPV vs nasal CPAP, &lt;1000 g</p>
+<p class="ptitle">A trial comparing noninvasive ventilation strategies in preterm infants</p>
+
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1214533" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1214533" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/23944299/" rel="noopener">PubMed</a></div>
+<div class="foot"><span class="access free">Free to read</span><span>Cited 210 times (Crossref)</span></div>
+</article>
+<article class="trial c-blue" id="support-cpap" data-core="1" data-year="2010" data-cites="978">
+<div class="trial-head"><h3><a href="#support-cpap">SUPPORT: CPAP vs surfactant</a></h3><span class="badge must">Must-know</span></div>
+<p class="meta">SUPPORT Study Group · NEJM · 2010</p>
+<p class="compared">Early CPAP vs intubation and surfactant, 24–27 weeks</p>
+<p class="ptitle">Early CPAP versus surfactant in extremely preterm infants</p>
+
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3071534/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa0911783" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/20472939/" rel="noopener">PubMed</a></div>
+<div class="foot"><span class="access free">Free to read</span><span>Cited 978 times (Crossref)</span></div>
+</article>
+<article class="trial c-blue" id="coin" data-core="1" data-year="2008" data-cites="1125">
+<div class="trial-head"><h3><a href="#coin">COIN</a></h3><span class="badge must">Must-know</span></div>
+<p class="meta">Morley et al. · NEJM · 2008</p>
+<p class="compared">Nasal CPAP vs intubation at birth, 25–28 weeks</p>
+<p class="ptitle">Nasal CPAP or intubation at birth for very preterm infants</p>
+
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa072788" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa072788" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/18272893/" rel="noopener">PubMed</a></div>
+<div class="foot"><span class="access free">Free to read</span><span>Cited 1,125 times (Crossref)</span></div>
+</article>
+<article class="trial c-blue" id="cap" data-core="1" data-year="2006" data-cites="1052">
+<div class="trial-head"><h3><a href="#cap">CAP</a></h3><span class="badge must">Must-know</span></div>
+<p class="meta">Schmidt et al. · NEJM · 2006</p>
+<p class="compared">Caffeine vs placebo for apnoea of prematurity, 500–1250 g</p>
+<p class="ptitle">Caffeine therapy for apnea of prematurity</p>
+
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa054065" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa054065" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/16707748/" rel="noopener">PubMed</a></div>
+<div class="foot"><span class="access free">Free to read</span><span>Cited 1,052 times (Crossref)</span></div>
+</article>
+</div>
+</div></section>
+<section class="band reviews"><div class="wrap">
+<div class="section-head"><h2>Cochrane reviews</h2></div>
+<ul class="review-list">
+<li class="review c-blue" id="cd006405">
+<h3>Nasal high flow therapy for primary respiratory support in preterm infants</h3>
+<p class="meta">Hodgson et al. · 2023 · CD006405</p>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10161968/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD006405.pub4" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37144837/" rel="noopener">PubMed</a></div>
+</li>
+<li class="review c-blue" id="cd009975">
+<h3>Videolaryngoscopy versus direct laryngoscopy for tracheal intubation in neonates</h3>
+<p class="meta">Lingappan et al. · 2023 · CD009975</p>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10177149/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD009975.pub4" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37171122/" rel="noopener">PubMed</a></div>
+</li>
+<li class="review c-blue" id="cd013830">
+<h3>Methylxanthine for the prevention and treatment of apnea in preterm infants</h3>
+<p class="meta">Marques et al. · 2023 · CD013830</p>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10617014/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD013830.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37905735/" rel="noopener">PubMed</a></div>
+</li>
+<li class="review c-blue" id="cd001243">
+<h3>Prophylactic or very early initiation of continuous positive airway pressure (CPAP) for preterm infants</h3>
+<p class="meta">Subramaniam et al. · 2021 · CD001243</p>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8521644/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD001243.pub4" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/34661278/" rel="noopener">PubMed</a></div>
+</li>
+<li class="review c-blue" id="cd011672">
+<h3>Surfactant therapy via thin catheter in preterm infants with or at risk of respiratory distress syndrome</h3>
+<p class="meta">Abdel-Latif et al. · 2021 · CD011672</p>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8109227/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD011672.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/33970483/" rel="noopener">PubMed</a></div>
+</li>
+</ul>
+</div></section>
+<section class="band"><div class="wrap"><nav class="pager" aria-label="Other topics"><a class="prev" href="delivery-room.html"><small>Previous topic</small><span>Delivery room &amp; transition</span></a><a class="next" href="oxygen.html"><small>Next topic</small><span>Oxygen saturation targets</span></a></nav></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
+<p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
+</div></footer>
+<script src="../assets/js/app.js?v=e7e639999c" defer></script>
+</body>
+</html>

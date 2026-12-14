@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-IE" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About · Neonatal Landmark Trials</title>
+<meta name="description" content="How to use the Neonatal Landmark Trials site, what the access labels mean and where the numbers come from.">
+<meta name="theme-color" content="#0f1117">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="robots" content="noindex, nofollow">
+<script>
+(function () {
+  var H = "7051767979787227", K = "lt-access";
+  var ok = false;
+  try { ok = localStorage.getItem(K) === H; } catch (e) {}
+  if (!ok) ok = document.cookie.split("; ").indexOf(K + "=" + H) > -1;
+  if (ok) document.documentElement.classList.add("unlocked");
+})();
+</script>
+<link rel="canonical" href="https://healyd-neo.github.io/Landmark_Trials/about.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About · Neonatal Landmark Trials">
+<meta property="og:description" content="How to use the Neonatal Landmark Trials site, what the access labels mean and where the numbers come from.">
+<meta property="og:url" content="https://healyd-neo.github.io/Landmark_Trials/about.html">
+<meta property="og:image" content="https://healyd-neo.github.io/Landmark_Trials/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Neo Trials">
+<link rel="preload" href="./assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/style.css?v=e7e639999c">
+</head>
+<body>
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+<div class="gate-box">
+<img src="./assets/img/icon.svg" alt="" width="56" height="56">
+<h1 id="gate-title">Neonatal landmark trials</h1>
+<p>Enter the unit access code to continue.</p>
+<form id="gate-form" novalidate>
+<label for="gate-code" class="sr">Access code</label>
+<input id="gate-code" name="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Code" enterkeyhint="go">
+<button class="btn primary" type="submit">Open</button>
+</form>
+<p id="gate-msg" class="gate-msg" role="alert"></p>
+<noscript><p class="gate-msg">This site needs JavaScript turned on.</p></noscript>
+</div>
+</div>
+<script>
+(function () {
+  var H = "7051767979787227", K = "lt-access", LEN = 4, PATH = "/Landmark_Trials/";
+  if (document.documentElement.classList.contains("unlocked")) return;
+  var form = document.getElementById("gate-form"), input = document.getElementById("gate-code"), msg = document.getElementById("gate-msg");
+  function cyrb53(str, seed) {
+    seed = seed || 0;
+    var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (var i = 0, ch; i < str.length; i++) {
+      ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
+    h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
+    h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  function tryCode() {
+    var code = input.value.replace(/\s+/g, "");
+    if (!code) return;
+    if (String(cyrb53("landmark-trials:" + code)) === H) {
+      try { localStorage.setItem(K, H); } catch (e) {}
+      document.cookie = K + "=" + H + "; max-age=31536000; path=" + PATH + "; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+      document.documentElement.classList.add("unlocked");
+      input.blur();
+      window.dispatchEvent(new Event("resize"));
+      var m = document.getElementById("main"); if (m) { m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); }
+    } else {
+      msg.textContent = "That code isn't right. Ask the neonatal team for the current code.";
+      input.value = ""; input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
+    }
+  }
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); tryCode(); });
+  input.addEventListener("input", function () { msg.textContent = ""; if (LEN && input.value.replace(/\s+/g, "").length === LEN) tryCode(); });
+  setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
+})();
+</script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="./index.html"><img src="./assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
+<nav class="nav" aria-label="Site"><a href="./index.html">Topics</a><a href="./must-know.html">Must-know</a><a href="./about.html" aria-current="page">About</a><a href="./share.html">Share</a></nav>
+</div></header>
+<main id="main">
+<section class="page-hero"><div class="wrap"><h1>About this site</h1>
+<p>A quick way into the evidence behind neonatal practice, for trainees on the unit.</p></div></section>
+<section class="band"><div class="wrap prose">
+<h2>How to use it</h2>
+<p>Pick a topic from the home page, or search for a trial, drug or condition. Each topic has its landmark trials, newest first, and the current Cochrane reviews that pool the evidence. Trials marked <b>Must-know</b> are the ones every trainee should be able to discuss; the rest are further reading.</p>
+<p>On a phone you can add the site to your home screen. Pages you have opened once keep working without signal.</p>
+<h2>What the access labels mean</h2>
+<ul class="legend-list">
+<li><span class="access open">Open access: PDF kept here.</span> The paper has an open licence that allows a copy to be shared, so the PDF is kept on this site.</li>
+<li><span class="access free">Free to read.</span> The paper is free on PubMed Central or the journal's site, but the publisher keeps the copyright, so we link to it rather than copy it.</li>
+<li><span class="access paywalled">Subscription needed.</span> The full text needs a subscription. Try the hospital library or your college access; the abstract is always free on PubMed.</li>
+</ul>
+<h2>Where the numbers come from</h2>
+<p>Citation counts are from Crossref and were taken in December 2026; they run lower than Google Scholar's and only rank papers against each other. Free-access status comes from PubMed Central and each journal's own policy. Cochrane reviews are the latest version indexed in PubMed when the site was updated.</p>
+<h2>Adding or changing a trial</h2>
+<p>Everything on the site comes from one file, <code>data/trials.json</code>. Edit it and run <code>python3 tools/build.py</code> to rebuild every page. The README in the repository has the details.</p>
+<h2>Please note</h2>
+<p>The summaries here are for teaching. They are not clinical guidance and they do not replace reading the paper or following your unit's guidelines.</p>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
+<p>Updated December 2026 · <a href="./about.html">About</a> · <a href="./share.html">QR code</a></p>
+</div></footer>
+<script src="./assets/js/app.js?v=e7e639999c" defer></script>
+</body>
+</html>

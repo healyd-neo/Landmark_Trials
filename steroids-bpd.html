@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-IE" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Postnatal steroids &amp; BPD · Neonatal Landmark Trials</title>
+<meta name="description" content="Postnatal steroids &amp; BPD: Hydrocortisone, dexamethasone and budesonide for chronic lung disease. Landmark neonatal trials and Cochrane reviews.">
+<meta name="theme-color" content="#0f1117">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="robots" content="noindex, nofollow">
+<script>
+(function () {
+  var H = "7051767979787227", K = "lt-access";
+  var ok = false;
+  try { ok = localStorage.getItem(K) === H; } catch (e) {}
+  if (!ok) ok = document.cookie.split("; ").indexOf(K + "=" + H) > -1;
+  if (ok) document.documentElement.classList.add("unlocked");
+})();
+</script>
+<link rel="canonical" href="https://healyd-neo.github.io/Landmark_Trials/topics/steroids-bpd.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Postnatal steroids &amp; BPD · Neonatal Landmark Trials">
+<meta property="og:description" content="Postnatal steroids &amp; BPD: Hydrocortisone, dexamethasone and budesonide for chronic lung disease. Landmark neonatal trials and Cochrane reviews.">
+<meta property="og:url" content="https://healyd-neo.github.io/Landmark_Trials/topics/steroids-bpd.html">
+<meta property="og:image" content="https://healyd-neo.github.io/Landmark_Trials/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Neo Trials">
+<link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v=e7e639999c">
+</head>
+<body>
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+<div class="gate-box">
+<img src="../assets/img/icon.svg" alt="" width="56" height="56">
+<h1 id="gate-title">Neonatal landmark trials</h1>
+<p>Enter the unit access code to continue.</p>
+<form id="gate-form" novalidate>
+<label for="gate-code" class="sr">Access code</label>
+<input id="gate-code" name="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Code" enterkeyhint="go">
+<button class="btn primary" type="submit">Open</button>
+</form>
+<p id="gate-msg" class="gate-msg" role="alert"></p>
+<noscript><p class="gate-msg">This site needs JavaScript turned on.</p></noscript>
+</div>
+</div>
+<script>
+(function () {
+  var H = "7051767979787227", K = "lt-access", LEN = 4, PATH = "/Landmark_Trials/";
+  if (document.documentElement.classList.contains("unlocked")) return;
+  var form = document.getElementById("gate-form"), input = document.getElementById("gate-code"), msg = document.getElementById("gate-msg");
+  function cyrb53(str, seed) {
+    seed = seed || 0;
+    var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (var i = 0, ch; i < str.length; i++) {
+      ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
+    h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
+    h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  function tryCode() {
+    var code = input.value.replace(/\s+/g, "");
+    if (!code) return;
+    if (String(cyrb53("landmark-trials:" + code)) === H) {
+      try { localStorage.setItem(K, H); } catch (e) {}
+      document.cookie = K + "=" + H + "; max-age=31536000; path=" + PATH + "; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+      document.documentElement.classList.add("unlocked");
+      input.blur();
+      window.dispatchEvent(new Event("resize"));
+      var m = document.getElementById("main"); if (m) { m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); }
+    } else {
+      msg.textContent = "That code isn't right. Ask the neonatal team for the current code.";
+      input.value = ""; input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
+    }
+  }
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); tryCode(); });
+  input.addEventListener("input", function () { msg.textContent = ""; if (LEN && input.value.replace(/\s+/g, "").length === LEN) tryCode(); });
+  setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
+})();
+</script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
+<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a></nav>
+</div></header>
+<main id="main">
+<section class="topic-hero c-red"><div class="wrap">
+<p class="crumb"><a href="../index.html">All topics</a></p>
+<h1>Postnatal steroids &amp; BPD</h1>
+<p>Hydrocortisone, dexamethasone and budesonide for chronic lung disease.</p>
+<div class="ttl" id="topic-timeline" role="group" aria-label="Timeline of this topic's trials and reviews"><svg></svg></div>
+<p class="ttl-key"><span><i class="k-dot"></i>Must-know trial</span><span><i class="k-ring"></i>Further reading</span><span><i class="k-dia"></i>Cochrane review</span></p>
+<script type="application/json" id="tl-data">{"trials": [{"id": "nichd-hydrocortisone", "label": "NICHD", "name": "NICHD hydrocortisone", "year": 2022, "core": false}, {"id": "premiloc", "label": "PREMILOC", "name": "PREMILOC", "year": 2016, "core": true}, {"id": "neurosis", "label": "NEUROSIS", "name": "NEUROSIS", "year": 2015, "core": false}, {"id": "dart", "label": "DART", "name": "DART", "year": 2006, "core": false}], "reviews": [{"id": "cd013271", "year": 2024, "title": "Corticosteroids for the prevention and treatment of bronchopulmonary dysplasia: an overview of systematic reviews"}, {"id": "cd001146", "year": 2021, "title": "Early (< 7 days) systemic postnatal corticosteroids for prevention of bronchopulmonary dysplasia in preterm infants"}, {"id": "cd001145", "year": 2021, "title": "Late (≥ 7 days) systemic postnatal corticosteroids for prevention of bronchopulmonary dysplasia in preterm infants"}]}</script>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="toolbar">
+<div class="chips" role="group" aria-label="Show">
+<button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+<button class="chip" type="button" data-filter="core" aria-pressed="false">Must-know</button>
+</div>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+</div>
+<div class="cards" id="cards">
+<article class="trial c-red" id="nichd-hydrocortisone" data-core="0" data-year="2022" data-cites="116">
+<div class="trial-head"><h3><a href="#nichd-hydrocortisone">NICHD hydrocortisone</a></h3></div>
+<p class="meta">Watterberg et al. · NEJM · 2022</p>
+<p class="compared">Hydrocortisone vs placebo at 14–28 days in intubated infants &lt;30 weeks</p>
+<p class="ptitle">Hydrocortisone to Improve Survival without Bronchopulmonary Dysplasia</p>
+
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9107291/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2114897" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/35320643/" rel="noopener">PubMed</a></div>
+<div class="foot"><span class="access free">Free to read</span><span>Cited 116 times (Crossref)</span></div>
+</article>
+<article class="trial c-red" id="premiloc" data-core="1" data-year="2016" data-cites="345">
+<div class="trial-head"><h3><a href="#premiloc">PREMILOC</a></h3><span class="badge must">Must-know</span></div>
+<p class="meta">Baud et al. · Lancet · 2016</p>
+<p class="compared">Early low-dose hydrocortisone vs placebo, &lt;28 weeks</p>
+<p class="ptitle">Effect of early low-dose hydrocortisone on survival without bronchopulmonary dysplasia in extremely preterm infants (PREMILOC): a double-blind, placebo-controlled, multicentre, randomised trial</p>
+
+<div class="links"><a class="btn primary" href="https://doi.org/10.1016/S0140-6736(16)00202-6" rel="noopener">Abstract · Lancet</a></div>
+<div class="foot"><span class="access paywalled">Subscription needed for the full text</span><span>Cited 345 times (Crossref)</span></div>
+</article>
+<article class="trial c-red" id="neurosis" data-core="0" data-year="2015" data-cites="222">
+<div class="trial-head"><h3><a href="#neurosis">NEUROSIS</a></h3></div>
+<p class="meta">Bassler et al. · NEJM · 2015</p>
+<p class="compared">Inhaled budesonide vs placebo, 23–27 weeks</p>
+<p class="ptitle">Early Inhaled Budesonide for the Prevention of Bronchopulmonary Dysplasia</p>
+
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1501917" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1501917" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/26465983/" rel="noopener">PubMed</a></div>
+<div class="foot"><span class="access free">Free to read</span><span>Cited 222 times (Crossref)</span></div>
+</article>
+<article class="trial c-red" id="dart" data-core="0" data-year="2006" data-cites="0">
+<div class="trial-head"><h3><a href="#dart">DART</a></h3></div>
+<p class="meta">Doyle et al. · Pediatrics · 2006</p>
+<p class="compared">Low-dose dexamethasone vs placebo in ventilator-dependent infants &lt;28 weeks or &lt;1000 g</p>
+<p class="ptitle">Low-dose dexamethasone facilitates extubation among chronically ventilator-dependent infants: a multicenter, international, randomized, controlled trial</p>
+
+<div class="links"><a class="btn primary" href="https://doi.org/10.1542/peds.2004-2843" rel="noopener">Abstract · Pediatrics</a></div>
+<div class="foot"><span class="access paywalled">Subscription needed for the full text</span><span></span></div>
+</article>
+</div>
+</div></section>
+<section class="band reviews"><div class="wrap">
+<div class="section-head"><h2>Cochrane reviews</h2></div>
+<ul class="review-list">
+<li class="review c-red" id="cd013271">
+<h3>Corticosteroids for the prevention and treatment of bronchopulmonary dysplasia: an overview of systematic reviews</h3>
+<p class="meta">van de Loo et al. · 2024 · CD013271</p>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11005325/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD013271.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/38597338/" rel="noopener">PubMed</a></div>
+</li>
+<li class="review c-red" id="cd001146">
+<h3>Early (&lt; 7 days) systemic postnatal corticosteroids for prevention of bronchopulmonary dysplasia in preterm infants</h3>
+<p class="meta">Doyle et al. · 2021 · CD001146</p>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8530019/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD001146.pub6" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/34674229/" rel="noopener">PubMed</a></div>
+</li>
+<li class="review c-red" id="cd001145">
+<h3>Late (≥ 7 days) systemic postnatal corticosteroids for prevention of bronchopulmonary dysplasia in preterm infants</h3>
+<p class="meta">Doyle et al. · 2021 · CD001145</p>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8580679/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD001145.pub5" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/34758507/" rel="noopener">PubMed</a></div>
+</li>
+</ul>
+</div></section>
+<section class="band"><div class="wrap"><nav class="pager" aria-label="Other topics"><a class="prev" href="oxygen.html"><small>Previous topic</small><span>Oxygen saturation targets</span></a><a class="next" href="nutrition.html"><small>Next topic</small><span>Nutrition, NEC &amp; probiotics</span></a></nav></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
+<p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
+</div></footer>
+<script src="../assets/js/app.js?v=e7e639999c" defer></script>
+</body>
+</html>

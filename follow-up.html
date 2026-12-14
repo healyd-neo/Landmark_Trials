@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-IE" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Long-term outcomes · Neonatal Landmark Trials</title>
+<meta name="description" content="Long-term outcomes: Childhood follow-up of the landmark trials. Landmark neonatal trials and Cochrane reviews.">
+<meta name="theme-color" content="#0f1117">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="robots" content="noindex, nofollow">
+<script>
+(function () {
+  var H = "7051767979787227", K = "lt-access";
+  var ok = false;
+  try { ok = localStorage.getItem(K) === H; } catch (e) {}
+  if (!ok) ok = document.cookie.split("; ").indexOf(K + "=" + H) > -1;
+  if (ok) document.documentElement.classList.add("unlocked");
+})();
+</script>
+<link rel="canonical" href="https://healyd-neo.github.io/Landmark_Trials/topics/follow-up.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Long-term outcomes · Neonatal Landmark Trials">
+<meta property="og:description" content="Long-term outcomes: Childhood follow-up of the landmark trials. Landmark neonatal trials and Cochrane reviews.">
+<meta property="og:url" content="https://healyd-neo.github.io/Landmark_Trials/topics/follow-up.html">
+<meta property="og:image" content="https://healyd-neo.github.io/Landmark_Trials/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Neo Trials">
+<link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v=e7e639999c">
+</head>
+<body>
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+<div class="gate-box">
+<img src="../assets/img/icon.svg" alt="" width="56" height="56">
+<h1 id="gate-title">Neonatal landmark trials</h1>
+<p>Enter the unit access code to continue.</p>
+<form id="gate-form" novalidate>
+<label for="gate-code" class="sr">Access code</label>
+<input id="gate-code" name="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Code" enterkeyhint="go">
+<button class="btn primary" type="submit">Open</button>
+</form>
+<p id="gate-msg" class="gate-msg" role="alert"></p>
+<noscript><p class="gate-msg">This site needs JavaScript turned on.</p></noscript>
+</div>
+</div>
+<script>
+(function () {
+  var H = "7051767979787227", K = "lt-access", LEN = 4, PATH = "/Landmark_Trials/";
+  if (document.documentElement.classList.contains("unlocked")) return;
+  var form = document.getElementById("gate-form"), input = document.getElementById("gate-code"), msg = document.getElementById("gate-msg");
+  function cyrb53(str, seed) {
+    seed = seed || 0;
+    var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (var i = 0, ch; i < str.length; i++) {
+      ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
+    h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
+    h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  function tryCode() {
+    var code = input.value.replace(/\s+/g, "");
+    if (!code) return;
+    if (String(cyrb53("landmark-trials:" + code)) === H) {
+      try { localStorage.setItem(K, H); } catch (e) {}
+      document.cookie = K + "=" + H + "; max-age=31536000; path=" + PATH + "; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+      document.documentElement.classList.add("unlocked");
+      input.blur();
+      window.dispatchEvent(new Event("resize"));
+      var m = document.getElementById("main"); if (m) { m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); }
+    } else {
+      msg.textContent = "That code isn't right. Ask the neonatal team for the current code.";
+      input.value = ""; input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
+    }
+  }
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); tryCode(); });
+  input.addEventListener("input", function () { msg.textContent = ""; if (LEN && input.value.replace(/\s+/g, "").length === LEN) tryCode(); });
+  setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
+})();
+</script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
+<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a></nav>
+</div></header>
+<main id="main">
+<section class="topic-hero c-olive"><div class="wrap">
+<p class="crumb"><a href="../index.html">All topics</a></p>
+<h1>Long-term outcomes</h1>
+<p>Childhood follow-up of the landmark trials.</p>
+<div class="ttl" id="topic-timeline" role="group" aria-label="Timeline of this topic's trials and reviews"><svg></svg></div>
+<p class="ttl-key"><span><i class="k-dot"></i>Must-know trial</span></p>
+<script type="application/json" id="tl-data">{"trials": [{"id": "toby-childhood", "label": "TOBY, age 6–7", "name": "TOBY childhood outcomes", "year": 2014, "core": true}, {"id": "cap-18-month", "label": "CAP, 18 months", "name": "CAP 18-month outcomes", "year": 2007, "core": true}], "reviews": []}</script>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="toolbar"><div></div>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+</div>
+<div class="cards" id="cards">
+<article class="trial c-olive" id="toby-childhood" data-core="1" data-year="2014" data-cites="0">
+<div class="trial-head"><h3><a href="#toby-childhood">TOBY childhood outcomes</a></h3><span class="badge must">Must-know</span></div>
+<p class="meta">Azzopardi et al. · NEJM · 2014</p>
+<p class="compared">Outcomes at 6–7 years after cooling vs standard care in the TOBY trial</p>
+<p class="ptitle">Effects of hypothermia for perinatal asphyxia on childhood outcomes</p>
+
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1315788" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1315788" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/25006720/" rel="noopener">PubMed</a></div>
+<div class="foot"><span class="access free">Free to read</span><span></span></div>
+</article>
+<article class="trial c-olive" id="cap-18-month" data-core="1" data-year="2007" data-cites="0">
+<div class="trial-head"><h3><a href="#cap-18-month">CAP 18-month outcomes</a></h3><span class="badge must">Must-know</span></div>
+<p class="meta">Schmidt et al. · NEJM · 2007</p>
+<p class="compared">Death or disability at 18–21 months after caffeine vs placebo (CAP follow-up)</p>
+<p class="ptitle">Long-term effects of caffeine therapy for apnea of prematurity</p>
+
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa073679" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa073679" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/17989382/" rel="noopener">PubMed</a></div>
+<div class="foot"><span class="access free">Free to read</span><span></span></div>
+</article>
+</div>
+</div></section>
+<section class="band"><div class="wrap"><nav class="pager" aria-label="Other topics"><a class="prev" href="rop.html"><small>Previous topic</small><span>Retinopathy of prematurity</span></a></nav></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
+<p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
+</div></footer>
+<script src="../assets/js/app.js?v=e7e639999c" defer></script>
+</body>
+</html>
