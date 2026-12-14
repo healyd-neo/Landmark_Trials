@@ -310,9 +310,14 @@ def review_item(r, root):
     if r.get("pmid"):
         links.append(f'<a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/{e(r["pmid"])}/" rel="noopener">PubMed</a>')
     meta = f"{r['firstAuthor']} et al. · {r['year']} · {r['cd']}"
+    s = r.get("summary") or {}
+    rows = [(k, v) for k, v in (("Found", s.get("result")), ("Why it matters", s.get("bottomLine")),
+                                 ("Limitation", s.get("limitation"))) if v]
+    summary = ('<dl class="summary">' + "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in rows) + "</dl>") if rows else ""
     return f"""<li class="review c-{e(sec['colour'])}" id="{e(r['id'])}">
 <h3>{e(r['title'])}</h3>
 <p class="meta">{e(meta)}</p>
+{summary}
 <div class="links">{''.join(links)}</div>
 </li>
 """

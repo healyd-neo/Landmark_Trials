@@ -227,6 +227,7 @@ dl.summary dd { margin: 0; font-size: 15.5px; line-height: 1.45; }
 .review { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--c, var(--blue)); border-radius: 8px; padding: 14px 16px; display: grid; gap: 6px; }
 .review h3 { font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.15; margin: 0; }
 .review .links { padding-top: 2px; }
+.review dl.summary { max-width: 64em; }
 
 .pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .pager a { text-decoration: none; border: 1px solid var(--rule); border-radius: var(--radius); padding: 14px 16px; background: var(--card); }

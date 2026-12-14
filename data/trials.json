@@ -1745,7 +1745,12 @@
    "pmid": "33368142",
    "pmc": "PMC8094626",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8094626/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Antenatal steroids reduce perinatal death (RR 0.85), neonatal death (RR 0.78) and RDS (RR 0.71), and probably IVH (RR 0.58). 27 trials, 11,925 babies.",
+    "bottomLine": "The evidence base for a single course of antenatal steroids before preterm birth, in high- and low-resource settings alike.",
+    "limitation": "Six earlier trials were removed for not meeting trustworthiness criteria, and little evidence covers the very early or very late preterm period."
+   }
   },
   {
    "id": "cd004661",
@@ -1759,7 +1764,12 @@
    "pmid": "42689525",
    "pmc": "PMC13539583",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13539583/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Magnesium sulphate reduces cerebral palsy at 2 years (RR 0.71; number needed to treat 60) and death or cerebral palsy (RR 0.87). Six trials, 6759 babies.",
+    "bottomLine": "Supports antenatal magnesium sulphate for fetal neuroprotection; the trials included women at risk of birth before 34 weeks.",
+    "limitation": "The benefit was not seen at school age (low-certainty evidence), and side effects stopping treatment were more common in mothers (RR 3.21)."
+   }
   },
   {
    "id": "cd003935",
@@ -1773,7 +1783,12 @@
    "pmid": "35377461",
    "pmc": "PMC8978608",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8978608/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Repeat doses, given 7 or more days after a first course, reduce RDS (RR 0.82; number needed to treat 16) and serious infant outcomes (RR 0.88), with no effect on chronic lung disease (RR 1.00). 11 trials, 5975 babies.",
+    "bottomLine": "Supports considering a repeat course when preterm birth is still likely a week or more after the first.",
+    "limitation": "No benefit or harm for neurodevelopment in childhood, and no data beyond mid-childhood."
+   }
   },
   {
    "id": "cd003248",
@@ -1787,7 +1802,12 @@
    "pmid": "31529790",
    "pmc": "PMC6748404",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6748404/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Delayed cord clamping probably reduces death before discharge compared with early clamping (RR 0.73), and slightly reduces IVH of any grade (RR 0.83). Too few data to judge cord milking.",
+    "bottomLine": "Supports not clamping the cord before 30 seconds at preterm birth; the best length of delay is not known.",
+    "limitation": "Mostly low-certainty evidence, and all studies were at high risk of performance bias."
+   }
   },
   {
    "id": "cd001243",
@@ -1801,7 +1821,12 @@
    "pmid": "34661278",
    "pmc": "PMC8521644",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8521644/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Compared with mechanical ventilation, prophylactic or very early CPAP reduces BPD (RR 0.89), death or BPD (RR 0.89) and the need for ventilation (RR 0.49).",
+    "bottomLine": "Supports CPAP rather than routine intubation as the first support for very preterm babies.",
+    "limitation": "Too little evidence to compare CPAP with supportive care alone, and none in late preterm babies."
+   }
   },
   {
    "id": "cd011672",
@@ -1815,7 +1840,12 @@
    "pmid": "33970483",
    "pmc": "PMC8109227",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8109227/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Surfactant through a thin catheter, compared with an endotracheal tube, reduces death or BPD (RR 0.59; number needed to treat 9) and intubation within 72 hours (RR 0.63).",
+    "bottomLine": "Suggests a thin catheter may be the better way to give surfactant to babies on non-invasive support.",
+    "limitation": "Moderate to low certainty; most comparisons were with INSURE, and no study reported neurodevelopment."
+   }
   },
   {
    "id": "cd006405",
@@ -1829,7 +1859,12 @@
    "pmid": "37144837",
    "pmc": "PMC10161968",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10161968/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Compared with CPAP, high flow increases treatment failure within 72 hours (RR 1.70) but not mechanical ventilation (RR 1.04), and causes less nasal trauma (RR 0.49).",
+    "bottomLine": "High flow is an option for primary support from 28 weeks, accepting more treatment failure.",
+    "limitation": "Very few babies below 28 weeks were studied."
+   }
   },
   {
    "id": "cd009975",
@@ -1843,7 +1878,12 @@
    "pmid": "37171122",
    "pmc": "PMC10177149",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10177149/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Video laryngoscopy may increase success on the first attempt (RR 1.24; number needed to treat 7) and likely reduces airway trauma (RR 0.21).",
+    "bottomLine": "Supports video laryngoscopy for neonatal intubation.",
+    "limitation": "Low-certainty evidence from eight trials (759 intubation attempts)."
+   }
   },
   {
    "id": "cd013830",
@@ -1857,7 +1897,12 @@
    "pmid": "37905735",
    "pmc": "PMC10617014",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10617014/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Methylxanthines reduce chronic lung disease (RR 0.78; high certainty) and failed extubation (RR 0.48). Caffeine probably reduces death or major disability at 18–24 months (RR 0.87).",
+    "bottomLine": "Supports caffeine for apnoea of prematurity and to help extubation.",
+    "limitation": "The long-term benefit rests on a single trial, CAP."
+   }
   },
   {
    "id": "cd011190",
@@ -1871,7 +1916,12 @@
    "pmid": "28398697",
    "pmc": "PMC6478245",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6478245/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Lower targets (85–89%) did not change death or major disability (RR 1.04) but increased death (RR 1.16) and NEC (RR 1.24), and reduced treated ROP (RR 0.72). Five NeOProM trials, 4965 babies.",
+    "bottomLine": "The pooled evidence behind targeting 90–95% in extremely preterm babies.",
+    "limitation": "The size of the mortality effect depended on which oximeter software was used."
+   }
   },
   {
    "id": "cd013271",
@@ -1885,7 +1935,12 @@
    "pmid": "38597338",
    "pmc": "PMC11005325",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11005325/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Late systemic dexamethasone reduces death or BPD (RR 0.75). Early dexamethasone also reduces it (RR 0.88) but with harms, including cerebral palsy. Budesonide given with surfactant looks promising (RR 0.60).",
+    "bottomLine": "Supports late dexamethasone for high-risk babies; early systemic steroids and late hydrocortisone are not recommended.",
+    "limitation": "Very low to moderate certainty; budesonide with surfactant awaits large trials that are under way."
+   }
   },
   {
    "id": "cd001146",
@@ -1899,7 +1954,12 @@
    "pmid": "34674229",
    "pmc": "PMC8530019",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8530019/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Early steroids reduce death or BPD (RR 0.89) but increase gastrointestinal perforation (RR 1.84) and cerebral palsy (RR 1.43). Hydrocortisone alone reduced mortality (RR 0.80); the cerebral palsy risk came from dexamethasone (RR 1.77).",
+    "bottomLine": "Early dexamethasone is avoided; early hydrocortisone is an option.",
+    "limitation": "Long-term outcomes into later childhood are largely unknown."
+   }
   },
   {
    "id": "cd001145",
@@ -1913,7 +1973,12 @@
    "pmid": "34758507",
    "pmc": "PMC8580679",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8580679/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Late steroids reduce mortality (RR 0.81) and death or BPD (RR 0.85), without a clear increase in cerebral palsy (RR 1.17). The benefit came from dexamethasone, not hydrocortisone.",
+    "bottomLine": "Supports late steroids for babies who cannot be weaned from the ventilator.",
+    "limitation": "Few non-intubated babies were studied, and trials were not powered to detect long-term harm."
+   }
   },
   {
    "id": "cd005496",
@@ -1927,7 +1992,12 @@
    "pmid": "37493095",
    "pmc": "PMC10370900",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10370900/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Probiotics may reduce NEC (RR 0.54; number needed to treat 33) and probably reduce mortality slightly (RR 0.77). In extremely preterm babies, no clear effect on NEC (RR 0.92). 60 trials, 11,156 babies.",
+    "bottomLine": "Supports considering probiotics for very preterm babies; the evidence for the extremely preterm is weaker.",
+    "limitation": "Low certainty, from many small trials of many different products."
+   }
   },
   {
    "id": "cd002971",
@@ -1941,7 +2011,12 @@
    "pmid": "39239939",
    "pmc": "PMC11378496",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11378496/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Donor milk instead of formula reduces NEC by about half (RR 0.53; high certainty), with little or no effect on infection or death.",
+    "bottomLine": "Supports donor milk when there isn't enough mother's own milk.",
+    "limitation": "Five of the 12 trials were done more than 40 years ago."
+   }
   },
   {
    "id": "cd000503",
@@ -1955,7 +2030,12 @@
    "pmid": "25473815",
    "pmc": "PMC7038715",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7038715/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Restricted water intake increased early weight loss and reduced PDA and NEC, with non-significant trends towards less BPD and death.",
+    "bottomLine": "Supports careful fluid restriction that meets needs without causing dehydration.",
+    "limitation": "Only five trials, most from before modern neonatal care."
+   }
   },
   {
    "id": "cd011027",
@@ -1969,7 +2049,12 @@
    "pmid": "35302645",
    "pmc": "PMC8932405",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8932405/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Dextrose gel probably corrects more hypoglycaemic episodes, reduces separation from the mother for treatment (RR 0.54) and increases exclusive breastfeeding (RR 1.10).",
+    "bottomLine": "Supports dextrose gel as first-line treatment of hypoglycaemia in late preterm and term babies.",
+    "limitation": "Only two studies, both in high-income countries."
+   }
   },
   {
    "id": "cd013588",
@@ -1983,7 +2068,12 @@
    "pmid": "37039501",
    "pmc": "PMC10091483",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10091483/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Prophylactic indomethacin reduces severe IVH (RR 0.66) without changing death or disability (RR 1.02). Indomethacin, ibuprofen and paracetamol all close a symptomatic PDA more often than no treatment.",
+    "bottomLine": "A map of the PDA evidence: the duct can be closed, but better long-term outcomes have not been shown.",
+    "limitation": "Several of the underlying reviews were of low or critically low quality."
+   }
   },
   {
    "id": "cd013278",
@@ -1997,7 +2087,12 @@
    "pmid": "40548426",
    "pmc": "PMC12183776",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12183776/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Treating a significant PDA early (first 7 days; RR 0.80) or very early (first 72 hours; RR 1.20) probably makes little or no difference to mortality, or to CLD, severe IVH or NEC.",
+    "bottomLine": "Supports expectant management of a haemodynamically significant PDA.",
+    "limitation": "Very early ibuprofen may increase mortality in extremely preterm babies (RR 1.35, in a sensitivity analysis)."
+   }
   },
   {
    "id": "cd000512",
@@ -2011,7 +2106,12 @@
    "pmid": "41378676",
    "pmc": "PMC12696806",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696806/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Restrictive and liberal haemoglobin thresholds give similar rates of death or impairment at 18–26 months (RR 1.02; high certainty), with about one fewer transfusion per baby.",
+    "bottomLine": "Supports restrictive transfusion thresholds in very low birth weight babies.",
+    "limitation": "Thresholds lower than those tested have not been evaluated."
+   }
   },
   {
    "id": "cd015341",
@@ -2025,7 +2125,12 @@
    "pmid": "42165287",
    "pmc": "PMC13191721",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13191721/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Higher platelet transfusion thresholds showed no benefit for death or bleeding, and lower thresholds substantially reduce transfusions. Three studies.",
+    "bottomLine": "Supports restrictive platelet transfusion thresholds, as in PlaNeT-2.",
+    "limitation": "Only three studies, all unblinded, with moderate to very low certainty."
+   }
   },
   {
    "id": "cd003308",
@@ -2039,7 +2144,12 @@
    "pmid": "41784088",
    "pmc": "PMC12961730",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12961730/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "High-dose phototherapy lowers bilirubin a little faster (by 22.76 µmol/L at 24 hours), but its effect on cerebral palsy and death is uncertain. 41 studies, 6927 babies.",
+    "bottomLine": "Higher-intensity phototherapy reduces bilirubin faster, but better outcomes have not been shown.",
+    "limitation": "Low to very low certainty, with high heterogeneity; no study assessed kernicterus."
+   }
   },
   {
    "id": "cd001239",
@@ -2053,7 +2163,12 @@
    "pmid": "31995649",
    "pmc": "PMC6988993",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6988993/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "IVIG does not reduce death in hospital (RR 0.95) or death or major disability at 2 years (RR 1.00) in suspected or proven infection. IgM-enriched IVIG showed no clear benefit either.",
+    "bottomLine": "IVIG is not recommended for neonatal infection, and the authors recommend no further research.",
+    "limitation": "Dominated by one large trial, INIS."
+   }
   },
   {
    "id": "cd003850",
@@ -2067,7 +2182,12 @@
    "pmid": "26497056",
    "pmc": "PMC7156892",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7156892/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Antifungal prophylaxis reduces invasive fungal infection (RR 0.43), without a significant effect on death (RR 0.79).",
+    "bottomLine": "Supports prophylaxis in very low birth weight babies where invasive fungal infection is common.",
+    "limitation": "Fungal infection was unusually common in the control groups (16%), and data on resistance and long-term outcomes are limited."
+   }
   },
   {
    "id": "cd003311",
@@ -2081,7 +2201,12 @@
    "pmid": "23440789",
    "pmc": "PMC7003568",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7003568/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Cooling reduces death or major disability at 18 months (RR 0.75; number needed to treat 7) and mortality (RR 0.75). 11 trials, 1505 babies.",
+    "bottomLine": "Supports cooling for term and late preterm babies with moderate to severe HIE, started before 6 hours of age.",
+    "limitation": "More sinus bradycardia and thrombocytopenia with cooling."
+   }
   },
   {
    "id": "cd011506",
@@ -2095,7 +2220,12 @@
    "pmid": "41498617",
    "pmc": "PMC12777921",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12777921/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Cerebral NIRS likely makes little or no difference to mortality (RR 0.99) or major brain injury (RR 0.99). Five trials, 2415 babies.",
+    "bottomLine": "Routine cerebral NIRS monitoring is not supported for very preterm babies.",
+    "limitation": "The effect on neurodevelopment is very uncertain, with data from one small study."
+   }
   },
   {
    "id": "cd009734",
@@ -2109,7 +2239,12 @@
    "pmid": "29308602",
    "pmc": "PMC6491066",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6491066/",
-   "citations": null
+   "citations": null,
+   "summary": {
+    "result": "Bevacizumab or ranibizumab instead of laser did not reduce retinal detachment or recurrence overall. Recurrence was lower for zone I (RR 0.15) but higher for zone II (RR 2.53). Less very high myopia at 30 months (RR 0.06).",
+    "bottomLine": "The evidence favours anti-VEGF mainly for zone I disease and is too weak to support routine use.",
+    "limitation": "Very low to low certainty, long-term systemic effects unknown, and published before the RAINBOW trial (2019)."
+   }
   }
  ]
 }
