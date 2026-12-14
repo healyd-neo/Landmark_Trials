@@ -230,6 +230,62 @@
    }
   },
   {
+   "id": "premod",
+   "name": "PREMOD",
+   "section": "delivery-room",
+   "core": false,
+   "title": "Umbilical Cord Milking Versus Delayed Cord Clamping in Preterm Infants",
+   "firstAuthor": "Katheria",
+   "year": 2015,
+   "journal": "Pediatrics",
+   "compared": "Umbilical cord milking vs delayed cord clamping (45–60 s), <32 weeks",
+   "citations": null,
+   "access": "free",
+   "licenceNote": "",
+   "pdf": null,
+   "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4485011/",
+   "freeLabel": "PubMed Central",
+   "doi": "10.1542/peds.2015-0368",
+   "pmid": "26122803",
+   "pmc": "PMC4485011",
+   "summary": {
+    "question": "",
+    "population": "",
+    "primaryOutcome": "",
+    "result": "",
+    "bottomLine": ""
+   },
+   "short": "PREMOD"
+  },
+  {
+   "id": "premod2",
+   "name": "PREMOD2",
+   "section": "delivery-room",
+   "core": true,
+   "title": "Association of Umbilical Cord Milking vs Delayed Umbilical Cord Clamping With Death or Severe Intraventricular Hemorrhage Among Preterm Infants",
+   "firstAuthor": "Katheria",
+   "year": 2019,
+   "journal": "JAMA",
+   "compared": "Umbilical cord milking vs delayed cord clamping, 23–31 weeks; stopped early for severe IVH",
+   "citations": null,
+   "access": "free",
+   "licenceNote": "",
+   "pdf": null,
+   "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6865839/",
+   "freeLabel": "PubMed Central",
+   "doi": "10.1001/jama.2019.16004",
+   "pmid": "31742630",
+   "pmc": "PMC6865839",
+   "summary": {
+    "question": "",
+    "population": "",
+    "primaryOutcome": "",
+    "result": "",
+    "bottomLine": ""
+   },
+   "short": "PREMOD2"
+  },
+  {
    "id": "coin",
    "name": "COIN",
    "section": "respiratory",
@@ -1408,6 +1464,35 @@
    }
   },
   {
+   "id": "stop-rop",
+   "name": "STOP-ROP",
+   "section": "rop",
+   "core": true,
+   "title": "Supplemental Therapeutic Oxygen for Prethreshold Retinopathy Of Prematurity (STOP-ROP), a randomized, controlled trial. I: primary outcomes",
+   "firstAuthor": "STOP-ROP Multicenter Study Group",
+   "groupAuthor": true,
+   "year": 2000,
+   "journal": "Pediatrics",
+   "compared": "Supplemental oxygen (SpO₂ 96–99%) vs conventional (89–94%) for prethreshold ROP",
+   "citations": null,
+   "access": "paywalled",
+   "licenceNote": "",
+   "pdf": null,
+   "freeUrl": null,
+   "freeLabel": null,
+   "doi": "10.1542/peds.105.2.295",
+   "pmid": "10654946",
+   "pmc": null,
+   "summary": {
+    "question": "",
+    "population": "",
+    "primaryOutcome": "",
+    "result": "",
+    "bottomLine": ""
+   },
+   "short": "STOP-ROP"
+  },
+  {
    "id": "toby-childhood",
    "name": "TOBY childhood outcomes",
    "section": "follow-up",
@@ -1489,6 +1574,19 @@
    "pmid": "42689525",
    "pmc": "PMC13539583",
    "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13539583/",
+   "citations": null
+  },
+  {
+   "id": "cd003935",
+   "section": "antenatal",
+   "title": "Repeat doses of prenatal corticosteroids for women at risk of preterm birth for improving neonatal health outcomes",
+   "firstAuthor": "Walters",
+   "year": 2022,
+   "cd": "CD003935",
+   "doi": "10.1002/14651858.CD003935.pub5",
+   "pmid": "35377461",
+   "pmc": "PMC8978608",
+   "freeUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8978608/",
    "citations": null
   },
   {
