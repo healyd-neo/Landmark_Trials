@@ -33,7 +33,7 @@
 <link rel="manifest" href="/Landmark_Trials/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="/Landmark_Trials/assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/Landmark_Trials/assets/css/style.css?v=6dceecb10c">
+<link rel="stylesheet" href="/Landmark_Trials/assets/css/style.css?v=eb1ee09c17">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -92,8 +92,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="/Landmark_Trials/index.html"><img src="/Landmark_Trials/assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
-<nav class="nav" aria-label="Site"><a href="/Landmark_Trials/index.html">Topics</a><a href="/Landmark_Trials/must-know.html">Must-know</a><a href="/Landmark_Trials/about.html">About</a><a href="/Landmark_Trials/share.html">Share</a></nav>
+<nav class="nav" aria-label="Site"><a href="/Landmark_Trials/index.html">Topics</a><a href="/Landmark_Trials/must-know.html">Must-know</a><a href="/Landmark_Trials/about.html">About</a><a href="/Landmark_Trials/share.html">Share</a><a href="/Landmark_Trials/suggest.html">Suggest</a></nav>
 </div></header>
+<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="/Landmark_Trials/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
 <main id="main">
 <section class="page-hero"><div class="wrap"><h1>Page not found</h1>
 <p>That page has moved or never existed. The trials are all still here.</p></div></section>
@@ -103,6 +116,7 @@
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="/Landmark_Trials/about.html">About</a> · <a href="/Landmark_Trials/share.html">QR code</a></p>
 </div></footer>
-<script src="/Landmark_Trials/assets/js/app.js?v=6dceecb10c" defer></script>
+<script src="/Landmark_Trials/data/site-data.js?v=eb1ee09c17"></script>
+<script src="/Landmark_Trials/assets/js/app.js?v=eb1ee09c17" defer></script>
 </body>
 </html>

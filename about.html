@@ -33,7 +33,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="./assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/css/style.css?v=6dceecb10c">
+<link rel="stylesheet" href="./assets/css/style.css?v=eb1ee09c17">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -92,8 +92,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="./index.html"><img src="./assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
-<nav class="nav" aria-label="Site"><a href="./index.html">Topics</a><a href="./must-know.html">Must-know</a><a href="./about.html" aria-current="page">About</a><a href="./share.html">Share</a></nav>
+<nav class="nav" aria-label="Site"><a href="./index.html">Topics</a><a href="./must-know.html">Must-know</a><a href="./about.html" aria-current="page">About</a><a href="./share.html">Share</a><a href="./suggest.html">Suggest</a></nav>
 </div></header>
+<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="./index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
 <main id="main">
 <section class="page-hero"><div class="wrap"><h1>About this site</h1>
 <p>A quick way into the evidence behind neonatal practice, for trainees on the unit.</p></div></section>
@@ -108,7 +121,11 @@
 <li><span class="access paywalled">Subscription needed.</span> The full text needs a subscription. Try the hospital library or your college access; the abstract is always free on PubMed.</li>
 </ul>
 <h2>Where the numbers come from</h2>
-<p>Citation counts are from Crossref and were taken in December 2026; they run lower than Google Scholar's and only rank papers against each other. Free-access status comes from PubMed Central and each journal's own policy. Cochrane reviews are the latest version indexed in PubMed when the site was updated.</p>
+<p>Each trial's size, results and the Cochrane review findings come from the paper's abstract on PubMed. Free-access status comes from PubMed Central and each journal's own policy. Cochrane reviews are the latest version indexed in PubMed when the site was updated.</p>
+<h2>Sharing a paper</h2>
+<p>The <b>Copy PubMed link</b> button on each trial and review copies the paper's public PubMed address, which anyone can open without the access code.</p>
+<h2>Suggest a trial or report an error</h2>
+<p>Use the <a href="suggest.html">Suggest</a> page. It opens an email with your message ready to send.</p>
 <h2>Adding or changing a trial</h2>
 <p>Everything on the site comes from one file, <code>data/trials.json</code>. Edit it and run <code>python3 tools/build.py</code> to rebuild every page. The README in the repository has the details.</p>
 <h2>Please note</h2>
@@ -119,6 +136,7 @@
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="./about.html">About</a> · <a href="./share.html">QR code</a></p>
 </div></footer>
-<script src="./assets/js/app.js?v=6dceecb10c" defer></script>
+<script src="./data/site-data.js?v=eb1ee09c17"></script>
+<script src="./assets/js/app.js?v=eb1ee09c17" defer></script>
 </body>
 </html>

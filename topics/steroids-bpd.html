@@ -33,7 +33,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=6dceecb10c">
+<link rel="stylesheet" href="../assets/css/style.css?v=eb1ee09c17">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -92,8 +92,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
-<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a></nav>
+<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a><a href="../suggest.html">Suggest</a></nav>
 </div></header>
+<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
 <main id="main">
 <section class="topic-hero c-red"><div class="wrap">
 <p class="crumb"><a href="../index.html">All topics</a></p>
@@ -110,44 +123,44 @@
 <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
 <button class="chip" type="button" data-filter="core" aria-pressed="false">Must-know</button>
 </div>
-<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
 </div>
 <div class="cards" id="cards">
-<article class="trial c-red" id="nichd-hydrocortisone" data-core="0" data-year="2022" data-cites="116">
+<article class="trial c-red" id="nichd-hydrocortisone" data-core="0" data-year="2022">
 <div class="trial-head"><h3><a href="#nichd-hydrocortisone">NICHD hydrocortisone</a></h3></div>
-<p class="meta">Watterberg et al. · NEJM · 2022</p>
+<p class="meta">Watterberg et al. · NEJM · 2022 · <span class="size">800 babies</span></p>
 <p class="compared">Hydrocortisone vs placebo at 14–28 days in intubated infants &lt;30 weeks</p>
 <p class="ptitle">Hydrocortisone to Improve Survival without Bronchopulmonary Dysplasia</p>
 <dl class="summary"><dt>Found</dt><dd>Survival without moderate or severe BPD: 16.6% with hydrocortisone vs 13.2% with placebo (not significant).</dd><dt>Why it matters</dt><dd>Late hydrocortisone is not recommended to improve survival without BPD.</dd><dt>Limitation</dt><dd>More treated hypertension with hydrocortisone (4.3% vs 1.0%).</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="#dart">DART</a></span></p>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9107291/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2114897" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/35320643/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 116 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9107291/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2114897" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/35320643/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/35320643/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-red" id="premiloc" data-core="1" data-year="2016" data-cites="345">
+<article class="trial c-red" id="premiloc" data-core="1" data-year="2016">
 <div class="trial-head"><h3><a href="#premiloc">PREMILOC</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Baud et al. · Lancet · 2016</p>
+<p class="meta">Baud et al. · Lancet · 2016 · <span class="size">523 babies</span></p>
 <p class="compared">Early low-dose hydrocortisone vs placebo, &lt;28 weeks</p>
 <p class="ptitle">Effect of early low-dose hydrocortisone on survival without bronchopulmonary dysplasia in extremely preterm infants (PREMILOC): a double-blind, placebo-controlled, multicentre, randomised trial</p>
 <dl class="summary"><dt>Found</dt><dd>Survival without BPD at 36 weeks: 60% with low-dose hydrocortisone vs 51% with placebo. Number needed to treat: 12.</dd><dt>Why it matters</dt><dd>Prophylactic low-dose hydrocortisone is an option for extremely preterm babies.</dd><dt>Limitation</dt><dd>More late-onset sepsis in babies born at 24–25 weeks.</dd></dl>
-<div class="links"><a class="btn primary" href="https://doi.org/10.1016/S0140-6736(16)00202-6" rel="noopener">Abstract · Lancet</a></div>
-<div class="foot"><span class="access paywalled">Subscription needed for the full text</span><span>Cited 345 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://doi.org/10.1016/S0140-6736(16)00202-6" rel="noopener">Abstract · Lancet</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/26916176/">Copy PubMed link</button></div>
+<div class="foot"><span class="access paywalled">Subscription needed for the full text</span></div>
 </article>
-<article class="trial c-red" id="neurosis" data-core="0" data-year="2015" data-cites="222">
+<article class="trial c-red" id="neurosis" data-core="0" data-year="2015">
 <div class="trial-head"><h3><a href="#neurosis">NEUROSIS</a></h3></div>
-<p class="meta">Bassler et al. · NEJM · 2015</p>
+<p class="meta">Bassler et al. · NEJM · 2015 · <span class="size">863 babies</span></p>
 <p class="compared">Inhaled budesonide vs placebo, 23–27 weeks</p>
 <p class="ptitle">Early Inhaled Budesonide for the Prevention of Bronchopulmonary Dysplasia</p>
 <dl class="summary"><dt>Found</dt><dd>Death or BPD: 40.0% with inhaled budesonide vs 46.3% (P=0.05). BPD: 27.8% vs 38.0%. Death: 16.9% vs 13.6%.</dd><dt>Why it matters</dt><dd>Inhaled budesonide is not used routinely because of the possible increase in deaths.</dd><dt>Limitation</dt><dd>Less BPD may have come at the cost of more deaths.</dd></dl>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1501917" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1501917" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/26465983/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 222 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1501917" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1501917" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/26465983/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/26465983/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-red" id="dart" data-core="0" data-year="2006" data-cites="0">
+<article class="trial c-red" id="dart" data-core="0" data-year="2006">
 <div class="trial-head"><h3><a href="#dart">DART</a></h3></div>
-<p class="meta">Doyle et al. · Pediatrics · 2006</p>
+<p class="meta">Doyle et al. · Pediatrics · 2006 · <span class="size">70 babies</span></p>
 <p class="compared">Low-dose dexamethasone vs placebo in infants still ventilated after the first week, &lt;28 weeks or &lt;1000 g</p>
 <p class="ptitle">Low-dose dexamethasone facilitates extubation among chronically ventilator-dependent infants: a multicenter, international, randomized, controlled trial</p>
 <dl class="summary"><dt>Found</dt><dd>Successful extubation within 10 days: 60% with low-dose dexamethasone vs 12% with placebo.</dd><dt>Why it matters</dt><dd>The basis of the DART regimen, widely used to help wean ventilator-dependent babies.</dd><dt>Limitation</dt><dd>Stopped early after recruiting only 70 babies: too small to show effects on death or BPD.</dd></dl><p class="lineage"><span><b>Led to</b> <a href="#nichd-hydrocortisone">NICHD hydrocortisone</a></span></p>
-<div class="links"><a class="btn primary" href="https://doi.org/10.1542/peds.2004-2843" rel="noopener">Abstract · Pediatrics</a></div>
-<div class="foot"><span class="access paywalled">Subscription needed for the full text</span><span></span></div>
+<div class="links"><a class="btn primary" href="https://doi.org/10.1542/peds.2004-2843" rel="noopener">Abstract · Pediatrics</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/16396863/">Copy PubMed link</button></div>
+<div class="foot"><span class="access paywalled">Subscription needed for the full text</span></div>
 </article>
 </div>
 </div></section>
@@ -158,28 +171,31 @@
 <h3>Corticosteroids for the prevention and treatment of bronchopulmonary dysplasia: an overview of systematic reviews</h3>
 <p class="meta">van de Loo et al. · 2024 · CD013271</p>
 <dl class="summary"><dt>Found</dt><dd>Late systemic dexamethasone reduces death or BPD (RR 0.75). Early dexamethasone also reduces it (RR 0.88) but with harms, including cerebral palsy. Budesonide given with surfactant looks promising (RR 0.60).</dd><dt>Why it matters</dt><dd>Supports late dexamethasone for high-risk babies; early systemic steroids and late hydrocortisone are not recommended.</dd><dt>Limitation</dt><dd>Very low to moderate certainty; budesonide with surfactant awaits large trials that are under way.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11005325/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD013271.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/38597338/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11005325/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD013271.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/38597338/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/38597338/">Copy PubMed link</button></div>
 </li>
 <li class="review c-red" id="cd001146">
 <h3>Early (&lt; 7 days) systemic postnatal corticosteroids for prevention of bronchopulmonary dysplasia in preterm infants</h3>
 <p class="meta">Doyle et al. · 2021 · CD001146</p>
 <dl class="summary"><dt>Found</dt><dd>Early steroids reduce death or BPD (RR 0.89) but increase gastrointestinal perforation (RR 1.84) and cerebral palsy (RR 1.43). Hydrocortisone alone reduced mortality (RR 0.80); the cerebral palsy risk came from dexamethasone (RR 1.77).</dd><dt>Why it matters</dt><dd>Early dexamethasone is avoided; early hydrocortisone is an option.</dd><dt>Limitation</dt><dd>Long-term outcomes into later childhood are largely unknown.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8530019/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD001146.pub6" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/34674229/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8530019/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD001146.pub6" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/34674229/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/34674229/">Copy PubMed link</button></div>
 </li>
 <li class="review c-red" id="cd001145">
 <h3>Late (≥ 7 days) systemic postnatal corticosteroids for prevention of bronchopulmonary dysplasia in preterm infants</h3>
 <p class="meta">Doyle et al. · 2021 · CD001145</p>
 <dl class="summary"><dt>Found</dt><dd>Late steroids reduce mortality (RR 0.81) and death or BPD (RR 0.85), without a clear increase in cerebral palsy (RR 1.17). The benefit came from dexamethasone, not hydrocortisone.</dd><dt>Why it matters</dt><dd>Supports late steroids for babies who cannot be weaned from the ventilator.</dd><dt>Limitation</dt><dd>Few non-intubated babies were studied, and trials were not powered to detect long-term harm.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8580679/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD001145.pub5" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/34758507/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8580679/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD001145.pub5" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/34758507/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/34758507/">Copy PubMed link</button></div>
 </li>
 </ul>
 </div></section>
-<section class="band"><div class="wrap"><nav class="pager" aria-label="Other topics"><a class="prev" href="oxygen.html"><small>Previous topic</small><span>Oxygen saturation targets</span></a><a class="next" href="nutrition.html"><small>Next topic</small><span>Nutrition, NEC &amp; probiotics</span></a></nav></div></section>
+<section class="band"><div class="wrap">
+<p class="suggest-line">Spotted an error, or a trial that should be here? <a href="../suggest.html?topic=steroids-bpd">Tell us</a></p>
+<nav class="pager" aria-label="Other topics"><a class="prev" href="oxygen.html"><small>Previous topic</small><span>Oxygen saturation targets</span></a><a class="next" href="nutrition.html"><small>Next topic</small><span>Nutrition, NEC &amp; probiotics</span></a></nav></div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
 </div></footer>
-<script src="../assets/js/app.js?v=6dceecb10c" defer></script>
+<script src="../data/site-data.js?v=eb1ee09c17"></script>
+<script src="../assets/js/app.js?v=eb1ee09c17" defer></script>
 </body>
 </html>

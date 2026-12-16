@@ -33,7 +33,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=6dceecb10c">
+<link rel="stylesheet" href="../assets/css/style.css?v=eb1ee09c17">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -92,8 +92,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
-<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a></nav>
+<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a><a href="../suggest.html">Suggest</a></nav>
 </div></header>
+<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
 <main id="main">
 <section class="topic-hero c-teal"><div class="wrap">
 <p class="crumb"><a href="../index.html">All topics</a></p>
@@ -106,26 +119,26 @@
 </div></section>
 <section class="band"><div class="wrap">
 <div class="toolbar"><div></div>
-<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
 </div>
 <div class="cards" id="cards">
-<article class="trial c-teal" id="boost-ii" data-core="1" data-year="2013" data-cites="427">
+<article class="trial c-teal" id="boost-ii" data-core="1" data-year="2013">
 <div class="trial-head"><h3><a href="#boost-ii">BOOST II (UK, Aus, NZ)</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">BOOST II Collaborative Groups · NEJM · 2013</p>
+<p class="meta">BOOST II Collaborative Groups · NEJM · 2013 · <span class="size">2,448 babies</span></p>
 <p class="compared">SpO₂ target 85–89% vs 91–95%, &lt;28 weeks</p>
 <p class="ptitle">Oxygen saturation and outcomes in preterm infants</p>
 <dl class="summary"><dt>Found</dt><dd>Death, in babies monitored with the revised oximeters: 23.1% with the lower target vs 15.9%. ROP was lower (10.6% vs 13.5%) and NEC higher (10.4% vs 8.0%).</dd><dt>Why it matters</dt><dd>Confirmed that targeting below 90% costs lives; the basis of the 90–95% target.</dd><dt>Limitation</dt><dd>Oximeter software was changed during the trial, and the mortality signal came from babies on the revised oximeters.</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="../topics/rop.html#stop-rop">STOP-ROP</a></span></p>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1302298" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1302298" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/23642047/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 427 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1302298" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1302298" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/23642047/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/23642047/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-teal" id="support-oxygen" data-core="1" data-year="2010" data-cites="787">
+<article class="trial c-teal" id="support-oxygen" data-core="1" data-year="2010">
 <div class="trial-head"><h3><a href="#support-oxygen">SUPPORT: oxygen targets</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">SUPPORT Study Group · NEJM · 2010</p>
+<p class="meta">SUPPORT Study Group · NEJM · 2010 · <span class="size">1,316 babies</span></p>
 <p class="compared">SpO₂ target 85–89% vs 91–95%, 24–27 weeks</p>
 <p class="ptitle">Target ranges of oxygen saturation in extremely preterm infants</p>
 <dl class="summary"><dt>Found</dt><dd>Severe ROP or death: 28.3% with the lower target vs 32.1% (not significant). Death: 19.9% vs 16.2%. Severe ROP in survivors: 8.6% vs 17.9%.</dd><dt>Why it matters</dt><dd>With the other NeOProM trials, led to saturation targets of 90–95% for extremely preterm babies.</dd><dt>Limitation</dt><dd>Controversy over how the risks were explained in the consent forms.</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="../topics/rop.html#stop-rop">STOP-ROP</a></span></p>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2891970/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa0911781" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/20472937/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 787 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2891970/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa0911781" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/20472937/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/20472937/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
 </div>
 </div></section>
@@ -136,16 +149,19 @@
 <h3>Effects of targeting lower versus higher arterial oxygen saturations on death or disability in preterm infants</h3>
 <p class="meta">Askie et al. · 2017 · CD011190</p>
 <dl class="summary"><dt>Found</dt><dd>Lower targets (85–89%) did not change death or major disability (RR 1.04) but increased death (RR 1.16) and NEC (RR 1.24), and reduced treated ROP (RR 0.72). Five NeOProM trials, 4965 babies.</dd><dt>Why it matters</dt><dd>The pooled evidence behind targeting 90–95% in extremely preterm babies.</dd><dt>Limitation</dt><dd>The size of the mortality effect depended on which oximeter software was used.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6478245/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD011190.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/28398697/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6478245/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD011190.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/28398697/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/28398697/">Copy PubMed link</button></div>
 </li>
 </ul>
 </div></section>
-<section class="band"><div class="wrap"><nav class="pager" aria-label="Other topics"><a class="prev" href="respiratory.html"><small>Previous topic</small><span>Respiratory support &amp; surfactant</span></a><a class="next" href="steroids-bpd.html"><small>Next topic</small><span>Postnatal steroids &amp; BPD</span></a></nav></div></section>
+<section class="band"><div class="wrap">
+<p class="suggest-line">Spotted an error, or a trial that should be here? <a href="../suggest.html?topic=oxygen">Tell us</a></p>
+<nav class="pager" aria-label="Other topics"><a class="prev" href="respiratory.html"><small>Previous topic</small><span>Respiratory support &amp; surfactant</span></a><a class="next" href="steroids-bpd.html"><small>Next topic</small><span>Postnatal steroids &amp; BPD</span></a></nav></div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
 </div></footer>
-<script src="../assets/js/app.js?v=6dceecb10c" defer></script>
+<script src="../data/site-data.js?v=eb1ee09c17"></script>
+<script src="../assets/js/app.js?v=eb1ee09c17" defer></script>
 </body>
 </html>

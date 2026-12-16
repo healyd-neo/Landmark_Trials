@@ -33,7 +33,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=6dceecb10c">
+<link rel="stylesheet" href="../assets/css/style.css?v=eb1ee09c17">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -92,8 +92,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
-<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a></nav>
+<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a><a href="../suggest.html">Suggest</a></nav>
 </div></header>
+<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
 <main id="main">
 <section class="topic-hero c-teal"><div class="wrap">
 <p class="crumb"><a href="../index.html">All topics</a></p>
@@ -110,26 +123,26 @@
 <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
 <button class="chip" type="button" data-filter="core" aria-pressed="false">Must-know</button>
 </div>
-<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
 </div>
 <div class="cards" id="cards">
-<article class="trial c-teal" id="sugar-babies" data-core="1" data-year="2013" data-cites="257">
+<article class="trial c-teal" id="sugar-babies" data-core="1" data-year="2013">
 <div class="trial-head"><h3><a href="#sugar-babies">Sugar Babies</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Harris et al. · Lancet · 2013</p>
+<p class="meta">Harris et al. · Lancet · 2013 · <span class="size">242 babies</span></p>
 <p class="compared">Dextrose gel vs placebo for hypoglycaemia in at-risk babies ≥35 weeks</p>
 <p class="ptitle">Dextrose gel for neonatal hypoglycaemia (the Sugar Babies Study): a randomised, double-blind, placebo-controlled trial</p>
 <dl class="summary"><dt>Found</dt><dd>Treatment failure: 14% with dextrose gel vs 24% with placebo.</dd><dt>Why it matters</dt><dd>Made dextrose gel a first-line treatment for hypoglycaemia in late preterm and term babies.</dd><dt>Limitation</dt><dd>The main outcome was short term; development was reported in later follow-up.</dd></dl>
-<div class="links"><a class="btn primary" href="https://doi.org/10.1016/S0140-6736(13)61645-1" rel="noopener">Abstract · Lancet</a></div>
-<div class="foot"><span class="access paywalled">Subscription needed for the full text</span><span>Cited 257 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://doi.org/10.1016/S0140-6736(13)61645-1" rel="noopener">Abstract · Lancet</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/24075361/">Copy PubMed link</button></div>
+<div class="foot"><span class="access paywalled">Subscription needed for the full text</span></div>
 </article>
-<article class="trial c-teal" id="bell-1980" data-core="0" data-year="1980" data-cites="0">
+<article class="trial c-teal" id="bell-1980" data-core="0" data-year="1980">
 <div class="trial-head"><h3><a href="#bell-1980">Bell 1980</a></h3></div>
-<p class="meta">Bell et al. · NEJM · 1980</p>
+<p class="meta">Bell et al. · NEJM · 1980 · <span class="size">170 babies</span></p>
 <p class="compared">Higher vs lower fluid intake from day 3, 751–2000 g: effect on symptomatic PDA</p>
 <p class="ptitle">Effect of fluid administration on the development of symptomatic patent ductus arteriosus and congestive heart failure in premature infants</p>
 <dl class="summary"><dt>Found</dt><dd>PDA murmurs: 35 of 85 babies on the higher fluid volume vs 9 of 85 on the lower. Heart failure: 11 vs 2. More NEC with higher fluids.</dd><dt>Why it matters</dt><dd>The basis of cautious fluid prescribing in preterm babies.</dd><dt>Limitation</dt><dd>A small, older trial with a sequential design; neonatal care has changed a great deal since.</dd></dl>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJM198003133021103" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJM198003133021103" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/7351906/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span></span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJM198003133021103" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJM198003133021103" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/7351906/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/7351906/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
 </div>
 </div></section>
@@ -140,22 +153,25 @@
 <h3>Oral dextrose gel for the treatment of hypoglycaemia in newborn infants</h3>
 <p class="meta">Edwards et al. · 2022 · CD011027</p>
 <dl class="summary"><dt>Found</dt><dd>Dextrose gel probably corrects more hypoglycaemic episodes, reduces separation from the mother for treatment (RR 0.54) and increases exclusive breastfeeding (RR 1.10).</dd><dt>Why it matters</dt><dd>Supports dextrose gel as first-line treatment of hypoglycaemia in late preterm and term babies.</dd><dt>Limitation</dt><dd>Only two studies, both in high-income countries.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8932405/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD011027.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/35302645/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8932405/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD011027.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/35302645/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/35302645/">Copy PubMed link</button></div>
 </li>
 <li class="review c-teal" id="cd000503">
 <h3>Restricted versus liberal water intake for preventing morbidity and mortality in preterm infants</h3>
 <p class="meta">Bell et al. · 2014 · CD000503</p>
 <dl class="summary"><dt>Found</dt><dd>Restricted water intake increased early weight loss and reduced PDA and NEC, with non-significant trends towards less BPD and death.</dd><dt>Why it matters</dt><dd>Supports careful fluid restriction that meets needs without causing dehydration.</dd><dt>Limitation</dt><dd>Only five trials, most from before modern neonatal care.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7038715/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD000503.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/25473815/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7038715/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD000503.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/25473815/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/25473815/">Copy PubMed link</button></div>
 </li>
 </ul>
 </div></section>
-<section class="band"><div class="wrap"><nav class="pager" aria-label="Other topics"><a class="prev" href="nutrition.html"><small>Previous topic</small><span>Nutrition, NEC &amp; probiotics</span></a><a class="next" href="cardiovascular.html"><small>Next topic</small><span>PDA &amp; circulation</span></a></nav></div></section>
+<section class="band"><div class="wrap">
+<p class="suggest-line">Spotted an error, or a trial that should be here? <a href="../suggest.html?topic=fluids-glucose">Tell us</a></p>
+<nav class="pager" aria-label="Other topics"><a class="prev" href="nutrition.html"><small>Previous topic</small><span>Nutrition, NEC &amp; probiotics</span></a><a class="next" href="cardiovascular.html"><small>Next topic</small><span>PDA &amp; circulation</span></a></nav></div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
 </div></footer>
-<script src="../assets/js/app.js?v=6dceecb10c" defer></script>
+<script src="../data/site-data.js?v=eb1ee09c17"></script>
+<script src="../assets/js/app.js?v=eb1ee09c17" defer></script>
 </body>
 </html>

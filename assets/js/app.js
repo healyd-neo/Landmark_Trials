@@ -13,7 +13,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim() || "#888";
 
-  /* ── Home: search ───────────────────────────────── */
+  /* ── Search: the big box on the home page, the small one in the bar on every other page ── */
   const q = document.getElementById("q");
   if (q && D) {
     // Lower case, no accents, British and American spellings alike (haem/hem, apnoea/apnea), SpO₂ = spo2
@@ -51,7 +51,8 @@
     items.forEach((it) => { it.nameN = " " + norm(it.name); it.hay = " " + it.hay; it.all = it.hay + " " + it.tags; });
     const results = document.getElementById("results");
     const list = document.getElementById("results-list");
-    const topics = document.getElementById("topics");
+    // While a search is typed, the results replace the topic tiles (home) or the page itself (elsewhere)
+    const topics = document.getElementById("topics") || document.getElementById("main");
     const count = document.getElementById("results-count");
     const run = () => {
       const terms = norm(q.value).trim().split(" ").filter(Boolean).map(stem);
@@ -69,6 +70,7 @@
             <span class="rc"><span class="kind">${esc(it.kind)} · ${esc(it.sec.name)}</span><br>${esc(it.line)}</span></a></li>`).join("")
         : `<li class="empty">Nothing matches “${esc(q.value)}”. Try a trial name, a drug or a topic, such as “caffeine” or “cooling”.</li>`;
       results.hidden = false; topics.hidden = true;
+      if (!document.getElementById("topics") && window.scrollY > results.offsetTop) window.scrollTo(0, 0);
     };
     q.addEventListener("input", run);
     q.addEventListener("keydown", (e) => { if (e.key === "Escape") { q.value = ""; run(); } });
@@ -76,6 +78,75 @@
       if (e.key === "/" && document.activeElement !== q && !/input|select|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
     });
     if (q.value) run();
+  }
+
+  /* ── Back: the previous page on this site, or the home page if there isn't one ── */
+  document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => {
+    let fromHere = false;
+    try { fromHere = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+    if (fromHere && history.length > 1) history.back(); else location.href = root + "index.html";
+  }));
+
+  /* ── Copy PubMed link ── */
+  const copyText = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    // Older phones: copy through a hidden text box
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove(); return ok;
+  };
+  document.addEventListener("click", async (ev) => {
+    const b = ev.target.closest("[data-copy]");
+    if (!b) return;
+    const label = b.dataset.label || b.textContent;
+    b.dataset.label = label;
+    const ok = await copyText(b.dataset.copy);
+    b.textContent = ok ? "Copied" : b.dataset.copy;
+    b.classList.toggle("copied", ok);
+    clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = label; b.classList.remove("copied"); }, 2000);
+  });
+
+  /* ── Suggest a trial / report an error: opens an email with the message ready ── */
+  const form = document.getElementById("suggest");
+  if (form) {
+    const kindOf = () => (form.querySelector('input[name="kind"]:checked') || {}).value || "suggest";
+    const showKind = () => form.querySelectorAll("[data-for]").forEach((el) => { el.hidden = el.dataset.for !== kindOf(); });
+    form.querySelectorAll('input[name="kind"]').forEach((r) => r.addEventListener("change", showKind));
+    const params = new URLSearchParams(location.search);
+    if (params.get("topic")) form.topic.value = params.get("topic");
+    if (params.get("kind") === "error") { form.querySelector('input[value="error"]').checked = true; }
+    showKind();
+    const paper = form.paper, err = document.getElementById("s-paper-err");
+    paper.addEventListener("input", () => { err.hidden = true; paper.removeAttribute("aria-invalid"); });
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const what = paper.value.trim();
+      if (!what) { err.hidden = false; paper.setAttribute("aria-invalid", "true"); paper.focus(); return; }
+      const error = kindOf() === "error";
+      const topic = form.topic.selectedIndex > 0 ? form.topic.options[form.topic.selectedIndex].text : "";
+      const lines = [
+        error ? "Report an error" : "Trial suggestion",
+        "",
+        (error ? "Trial, review or page: " : "Trial: ") + what,
+        topic ? "Topic: " + topic : "",
+        form.link.value.trim() ? "Link / PMID / DOI: " + form.link.value.trim() : "",
+        "",
+        (error ? "What needs changing:" : "Why it should be on the site:"),
+        form.why.value.trim() || "-",
+        "",
+        form.elements.namedItem("name").value.trim() ? "From: " + form.elements.namedItem("name").value.trim() : "",
+        "Sent from the Landmark Trials site",
+      ].filter((l, i, a) => l !== "" || (a[i - 1] !== "" && i > 0));
+      const subject = `Landmark Trials: ${error ? "correction" : "trial suggestion"} – ${what}`;
+      let to = "";
+      try { to = atob(form.dataset.k).split("").reverse().join(""); } catch (e) {}
+      const a = document.createElement("a");
+      a.id = "s-mail";
+      a.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
+      document.body.appendChild(a); a.click(); a.remove();
+    });
   }
 
   /* ── Timelines ────────────────────────────────────── */
@@ -248,7 +319,7 @@
       const f = chips.find((c) => c.getAttribute("aria-pressed") === "true")?.dataset.filter || "all";
       all.forEach((el) => { el.hidden = f === "core" && el.dataset.core !== "1"; });
       const k = sel?.value || "newest";
-      const val = (el) => (k === "cited" ? -Number(el.dataset.cites || 0) : k === "oldest" ? Number(el.dataset.year) : -Number(el.dataset.year));
+      const val = (el) => (k === "oldest" ? Number(el.dataset.year) : -Number(el.dataset.year));
       all.slice().sort((a, b) => val(a) - val(b)).forEach((el) => cards.appendChild(el));
     };
     chips.forEach((c) => c.addEventListener("click", () => {

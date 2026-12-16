@@ -33,7 +33,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=6dceecb10c">
+<link rel="stylesheet" href="../assets/css/style.css?v=eb1ee09c17">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -92,8 +92,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
-<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a></nav>
+<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a><a href="../suggest.html">Suggest</a></nav>
 </div></header>
+<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
 <main id="main">
 <section class="topic-hero c-navy"><div class="wrap">
 <p class="crumb"><a href="../index.html">All topics</a></p>
@@ -110,71 +123,71 @@
 <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
 <button class="chip" type="button" data-filter="core" aria-pressed="false">Must-know</button>
 </div>
-<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
 </div>
 <div class="cards" id="cards">
-<article class="trial c-navy" id="heal" data-core="0" data-year="2022" data-cites="228">
+<article class="trial c-navy" id="heal" data-core="0" data-year="2022">
 <div class="trial-head"><h3><a href="#heal">HEAL</a></h3></div>
-<p class="meta">Wu et al. · NEJM · 2022</p>
+<p class="meta">Wu et al. · NEJM · 2022 · <span class="size">501 babies</span></p>
 <p class="compared">Erythropoietin vs placebo alongside cooling for HIE</p>
 <p class="ptitle">Trial of Erythropoietin for Hypoxic-Ischemic Encephalopathy in Newborns</p>
 <dl class="summary"><dt>Found</dt><dd>Death or neurodevelopmental impairment: 52.5% with erythropoietin vs 49.5% with placebo (not significant). More serious adverse events with erythropoietin.</dd><dt>Why it matters</dt><dd>Erythropoietin is not given alongside cooling for HIE.</dd><dt>Limitation</dt><dd>Cooling was already given to all babies, which may leave little room for further benefit.</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="#nichd-cooling">NICHD whole-body cooling</a></span></p>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10542745/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2119660" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/35830641/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 228 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10542745/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2119660" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/35830641/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/35830641/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-navy" id="helix" data-core="1" data-year="2021" data-cites="289">
+<article class="trial c-navy" id="helix" data-core="1" data-year="2021">
 <div class="trial-head"><h3><a href="#helix">HELIX</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Thayyil et al. · Lancet Glob Health · 2021</p>
+<p class="meta">Thayyil et al. · Lancet Glob Health · 2021 · <span class="size">408 babies</span></p>
 <p class="compared">Whole-body cooling vs usual care for HIE in South Asia (India, Sri Lanka, Bangladesh)</p>
 <p class="ptitle">Hypothermia for moderate or severe neonatal encephalopathy in low-income and middle-income countries (HELIX): a randomised controlled trial in India, Sri Lanka, and Bangladesh</p>
 <dl class="summary"><dt>Found</dt><dd>Death or moderate–severe disability at 18 months: 50% with cooling vs 47% without (not significant). Death: 42% vs 31%.</dd><dt>Why it matters</dt><dd>Cooling should not be offered for neonatal encephalopathy in low- and middle-income countries.</dd><dt>Limitation</dt><dd>The babies and their care differed from those in high-income trials, so results don&#x27;t transfer in either direction.</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="#toby">TOBY</a></span></p><p class="ptitle" style="font-style:normal">CC BY 4.0. An erratum has been published (doi 10.1016/S2214-109X(21)00397-1).</p>
-<div class="links"><a class="btn primary" href="../pdfs/helix.pdf">PDF</a><a class="btn" href="https://doi.org/10.1016/S2214-109X(21)00264-3" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/34358491/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access open">Open access: PDF kept here</span><span>Cited 289 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="../pdfs/helix.pdf">PDF</a><a class="btn" href="https://doi.org/10.1016/S2214-109X(21)00264-3" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/34358491/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/34358491/">Copy PubMed link</button></div>
+<div class="foot"><span class="access open">Open access: PDF kept here</span></div>
 </article>
-<article class="trial c-navy" id="penut" data-core="0" data-year="2020" data-cites="323">
+<article class="trial c-navy" id="penut" data-core="0" data-year="2020">
 <div class="trial-head"><h3><a href="#penut">PENUT</a></h3></div>
-<p class="meta">Juul et al. · NEJM · 2020</p>
+<p class="meta">Juul et al. · NEJM · 2020 · <span class="size">941 babies</span></p>
 <p class="compared">High-dose erythropoietin vs placebo, 24–27 weeks</p>
 <p class="ptitle">A Randomized Trial of Erythropoietin for Neuroprotection in Preterm Infants</p>
 <dl class="summary"><dt>Found</dt><dd>Death or severe neurodevelopmental impairment at 2 years: 26% with erythropoietin vs 26% with placebo.</dd><dt>Why it matters</dt><dd>Erythropoietin is not used for neuroprotection in extremely preterm babies.</dd><dt>Limitation</dt><dd>A neutral result after promising smaller trials.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7060076/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1907423" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/31940698/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 323 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7060076/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1907423" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/31940698/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/31940698/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-navy" id="optimizing-cooling" data-core="0" data-year="2014" data-cites="251">
+<article class="trial c-navy" id="optimizing-cooling" data-core="0" data-year="2014">
 <div class="trial-head"><h3><a href="#optimizing-cooling">Optimizing Cooling</a></h3></div>
-<p class="meta">Shankaran et al. · JAMA · 2014</p>
+<p class="meta">Shankaran et al. · JAMA · 2014 · <span class="size">364 babies</span></p>
 <p class="compared">Longer (120 h) and/or deeper (32 °C) vs standard cooling for HIE</p>
 <p class="ptitle">Effect of depth and duration of cooling on deaths in the NICU among neonates with hypoxic ischemic encephalopathy: a randomized clinical trial</p>
 <dl class="summary"><dt>Found</dt><dd>NICU deaths: 7% with 33.5 °C for 72 hours, vs 13–17% with longer or deeper cooling.</dd><dt>Why it matters</dt><dd>Cooling to 33.5 °C for 72 hours remains the standard.</dd><dt>Limitation</dt><dd>Stopped early for futility.</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="#nichd-cooling">NICHD whole-body cooling</a></span></p>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4335311/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1001/jama.2014.16058" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/25536254/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 251 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4335311/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1001/jama.2014.16058" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/25536254/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/25536254/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-navy" id="toby" data-core="1" data-year="2009" data-cites="1518">
+<article class="trial c-navy" id="toby" data-core="1" data-year="2009">
 <div class="trial-head"><h3><a href="#toby">TOBY</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Azzopardi et al. · NEJM · 2009</p>
+<p class="meta">Azzopardi et al. · NEJM · 2009 · <span class="size">325 babies</span></p>
 <p class="compared">Whole-body cooling (33.5 °C, 72 h) vs standard care for HIE, ≥36 weeks</p>
 <p class="ptitle">Moderate hypothermia to treat perinatal asphyxial encephalopathy</p>
 <dl class="summary"><dt>Found</dt><dd>Death or severe disability at 18 months: not significantly reduced (relative risk 0.86). More cooled babies survived without neurological abnormality (relative risk 1.57).</dd><dt>Why it matters</dt><dd>Made cooling the standard treatment for HIE in the UK and beyond.</dd><dt>Limitation</dt><dd>The primary outcome was not significant; the benefits were in survivors&#x27; neurological outcomes.</dd></dl><p class="lineage"><span><b>Led to</b> <a href="../topics/follow-up.html#toby-childhood">TOBY childhood outcomes</a>, <a href="#helix">HELIX</a></span></p>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa0900854" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa0900854" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/19797281/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 1,518 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa0900854" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa0900854" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/19797281/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/19797281/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-navy" id="nichd-cooling" data-core="1" data-year="2005" data-cites="2530">
+<article class="trial c-navy" id="nichd-cooling" data-core="1" data-year="2005">
 <div class="trial-head"><h3><a href="#nichd-cooling">NICHD whole-body cooling</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Shankaran et al. · NEJM · 2005</p>
+<p class="meta">Shankaran et al. · NEJM · 2005 · <span class="size">208 babies</span></p>
 <p class="compared">Whole-body hypothermia vs usual care for HIE, ≥36 weeks</p>
 <p class="ptitle">Whole-body hypothermia for neonates with hypoxic-ischemic encephalopathy</p>
 <dl class="summary"><dt>Found</dt><dd>Death or moderate–severe disability at 18–22 months: 44% with cooling vs 62% with usual care. Death: 24% vs 37% (not significant).</dd><dt>Why it matters</dt><dd>With CoolCap and TOBY, made cooling the standard treatment for moderate to severe HIE.</dd><dt>Limitation</dt><dd>Not large enough to show an effect on death alone.</dd></dl><p class="lineage"><span><b>Led to</b> <a href="#optimizing-cooling">Optimizing Cooling</a>, <a href="#heal">HEAL</a></span></p>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMcps050929" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMcps050929" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/16221780/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 2,530 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMcps050929" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMcps050929" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/16221780/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/16221780/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-navy" id="coolcap" data-core="0" data-year="2005" data-cites="1754">
+<article class="trial c-navy" id="coolcap" data-core="0" data-year="2005">
 <div class="trial-head"><h3><a href="#coolcap">CoolCap</a></h3></div>
-<p class="meta">Gluckman et al. · Lancet · 2005</p>
+<p class="meta">Gluckman et al. · Lancet · 2005 · <span class="size">234 babies</span></p>
 <p class="compared">Selective head cooling with mild systemic hypothermia vs standard care for HIE</p>
 <p class="ptitle">Selective head cooling with mild systemic hypothermia after neonatal encephalopathy: multicentre randomised trial</p>
 <dl class="summary"><dt>Found</dt><dd>Death or severe disability at 18 months: 55% with head cooling vs 66% with usual care (not significant). Benefit in babies with less severe aEEG changes.</dd><dt>Why it matters</dt><dd>With the NICHD trial and TOBY, established cooling for HIE.</dd><dt>Limitation</dt><dd>The benefit was confined to a subgroup, though one that was specified in advance.</dd></dl>
-<div class="links"><a class="btn primary" href="https://doi.org/10.1016/S0140-6736(05)17946-X" rel="noopener">Abstract · Lancet</a></div>
-<div class="foot"><span class="access paywalled">Subscription needed for the full text</span><span>Cited 1,754 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://doi.org/10.1016/S0140-6736(05)17946-X" rel="noopener">Abstract · Lancet</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/15721471/">Copy PubMed link</button></div>
+<div class="foot"><span class="access paywalled">Subscription needed for the full text</span></div>
 </article>
 </div>
 </div></section>
@@ -185,16 +198,19 @@
 <h3>Cooling for newborns with hypoxic ischaemic encephalopathy</h3>
 <p class="meta">Jacobs et al. · 2013 · CD003311</p>
 <dl class="summary"><dt>Found</dt><dd>Cooling reduces death or major disability at 18 months (RR 0.75; number needed to treat 7) and mortality (RR 0.75). 11 trials, 1505 babies.</dd><dt>Why it matters</dt><dd>Supports cooling for term and late preterm babies with moderate to severe HIE, started before 6 hours of age.</dd><dt>Limitation</dt><dd>More sinus bradycardia and thrombocytopenia with cooling.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7003568/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD003311.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/23440789/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7003568/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD003311.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/23440789/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/23440789/">Copy PubMed link</button></div>
 </li>
 </ul>
 </div></section>
-<section class="band"><div class="wrap"><nav class="pager" aria-label="Other topics"><a class="prev" href="infection.html"><small>Previous topic</small><span>Infection &amp; sepsis</span></a><a class="next" href="neuromonitoring.html"><small>Next topic</small><span>Brain monitoring</span></a></nav></div></section>
+<section class="band"><div class="wrap">
+<p class="suggest-line">Spotted an error, or a trial that should be here? <a href="../suggest.html?topic=neuro">Tell us</a></p>
+<nav class="pager" aria-label="Other topics"><a class="prev" href="infection.html"><small>Previous topic</small><span>Infection &amp; sepsis</span></a><a class="next" href="neuromonitoring.html"><small>Next topic</small><span>Brain monitoring</span></a></nav></div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
 </div></footer>
-<script src="../assets/js/app.js?v=6dceecb10c" defer></script>
+<script src="../data/site-data.js?v=eb1ee09c17"></script>
+<script src="../assets/js/app.js?v=eb1ee09c17" defer></script>
 </body>
 </html>

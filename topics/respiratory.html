@@ -33,7 +33,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=6dceecb10c">
+<link rel="stylesheet" href="../assets/css/style.css?v=eb1ee09c17">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -92,8 +92,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
-<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a></nav>
+<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a><a href="../suggest.html">Suggest</a></nav>
 </div></header>
+<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
 <main id="main">
 <section class="topic-hero c-blue"><div class="wrap">
 <p class="crumb"><a href="../index.html">All topics</a></p>
@@ -110,71 +123,71 @@
 <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
 <button class="chip" type="button" data-filter="core" aria-pressed="false">Must-know</button>
 </div>
-<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
 </div>
 <div class="cards" id="cards">
-<article class="trial c-blue" id="video-laryngoscopy" data-core="1" data-year="2024" data-cites="88">
+<article class="trial c-blue" id="video-laryngoscopy" data-core="1" data-year="2024">
 <div class="trial-head"><h3><a href="#video-laryngoscopy">Video laryngoscopy</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Geraghty et al. · NEJM · 2024</p>
+<p class="meta">Geraghty et al. · NEJM · 2024 · <span class="size">226 babies</span></p>
 <p class="compared">Video vs direct laryngoscopy for urgent intubation, all gestations, single centre</p>
 <p class="ptitle">Video versus Direct Laryngoscopy for Urgent Intubation of Newborn Infants</p>
 <dl class="summary"><dt>Found</dt><dd>Successful intubation on the first attempt: 74% with video laryngoscopy vs 45% with direct laryngoscopy.</dd><dt>Why it matters</dt><dd>Strengthened the case for video laryngoscopy in neonatal intubation.</dd><dt>Limitation</dt><dd>Single centre, and not designed to show differences in clinical outcomes.</dd></dl>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa2402785" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2402785" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/38709215/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 88 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa2402785" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2402785" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/38709215/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/38709215/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-blue" id="optimist-a" data-core="1" data-year="2021" data-cites="170">
+<article class="trial c-blue" id="optimist-a" data-core="1" data-year="2021">
 <div class="trial-head"><h3><a href="#optimist-a">OPTIMIST-A</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Dargaville et al. · JAMA · 2021</p>
+<p class="meta">Dargaville et al. · JAMA · 2021 · <span class="size">485 babies</span></p>
 <p class="compared">Minimally invasive surfactant vs sham, 25–28 weeks on CPAP</p>
 <p class="ptitle">Effect of Minimally Invasive Surfactant Therapy vs Sham Treatment on Death or Bronchopulmonary Dysplasia in Preterm Infants With Respiratory Distress Syndrome: The OPTIMIST-A Randomized Clinical Trial</p>
 <dl class="summary"><dt>Found</dt><dd>Death or BPD: 43.6% with minimally invasive surfactant vs 49.6% with sham (not significant). BPD among survivors: 37.3% vs 45.3%.</dd><dt>Why it matters</dt><dd>Supports less invasive surfactant for babies on CPAP who need surfactant.</dd><dt>Limitation</dt><dd>The primary outcome was not significant, though the confidence interval includes a worthwhile benefit.</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="#coin">COIN</a>, <a href="#support-cpap">SUPPORT: CPAP vs surfactant</a></span></p>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8715350/" rel="noopener">Full text · PubMed Central</a><a class="btn" href="https://doi.org/10.1001/jama.2021.21892" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/34902013/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 170 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8715350/" rel="noopener">Full text · PubMed Central</a><a class="btn" href="https://doi.org/10.1001/jama.2021.21892" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/34902013/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/34902013/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-blue" id="hipster" data-core="0" data-year="2016" data-cites="198">
+<article class="trial c-blue" id="hipster" data-core="0" data-year="2016">
 <div class="trial-head"><h3><a href="#hipster">HIPSTER</a></h3></div>
-<p class="meta">Roberts et al. · NEJM · 2016</p>
+<p class="meta">Roberts et al. · NEJM · 2016 · <span class="size">564 babies</span></p>
 <p class="compared">Nasal high flow vs CPAP as primary support, ≥28 weeks</p>
 <p class="ptitle">Nasal High-Flow Therapy for Primary Respiratory Support in Preterm Infants</p>
 <dl class="summary"><dt>Found</dt><dd>Treatment failure within 72 hours: 25.5% with high flow vs 13.3% with CPAP. Intubation rates did not differ significantly (15.5% vs 11.5%).</dd><dt>Why it matters</dt><dd>CPAP is the preferred first-line support; high flow is an option where CPAP rescue is available.</dd><dt>Limitation</dt><dd>Babies of 28 weeks or more only; most high-flow failures were rescued with CPAP.</dd></dl>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1603694" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1603694" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/27653564/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 198 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1603694" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1603694" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/27653564/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/27653564/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-blue" id="nippv" data-core="0" data-year="2013" data-cites="210">
+<article class="trial c-blue" id="nippv" data-core="0" data-year="2013">
 <div class="trial-head"><h3><a href="#nippv">NIPPV</a></h3></div>
-<p class="meta">Kirpalani et al. · NEJM · 2013</p>
+<p class="meta">Kirpalani et al. · NEJM · 2013 · <span class="size">1,009 babies</span></p>
 <p class="compared">Nasal IPPV vs nasal CPAP, &lt;1000 g and &lt;30 weeks</p>
 <p class="ptitle">A trial comparing noninvasive ventilation strategies in preterm infants</p>
 <dl class="summary"><dt>Found</dt><dd>Death or BPD at 36 weeks: 38.4% with nasal IPPV vs 36.7% with nasal CPAP (not significant).</dd><dt>Why it matters</dt><dd>NIPPV did not improve survival without BPD; either mode is reasonable.</dd><dt>Limitation</dt><dd>A range of devices was used, and breaths were not consistently synchronised.</dd></dl>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1214533" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1214533" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/23944299/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 210 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1214533" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1214533" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/23944299/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/23944299/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-blue" id="support-cpap" data-core="1" data-year="2010" data-cites="978">
+<article class="trial c-blue" id="support-cpap" data-core="1" data-year="2010">
 <div class="trial-head"><h3><a href="#support-cpap">SUPPORT: CPAP vs surfactant</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">SUPPORT Study Group · NEJM · 2010</p>
+<p class="meta">SUPPORT Study Group · NEJM · 2010 · <span class="size">1,316 babies</span></p>
 <p class="compared">Early CPAP vs intubation and surfactant, 24–27 weeks</p>
 <p class="ptitle">Early CPAP versus surfactant in extremely preterm infants</p>
 <dl class="summary"><dt>Found</dt><dd>Death or BPD at 36 weeks: 47.8% with early CPAP vs 51.0% with intubation and surfactant (not significant). Fewer needed intubation or postnatal steroids.</dd><dt>Why it matters</dt><dd>With COIN, made early CPAP an accepted alternative to routine intubation and surfactant.</dd><dt>Limitation</dt><dd>Many babies in the CPAP group still needed intubation, so it compares strategies rather than treatments.</dd></dl><p class="lineage"><span><b>Led to</b> <a href="#optimist-a">OPTIMIST-A</a></span></p>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3071534/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa0911783" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/20472939/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 978 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3071534/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa0911783" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/20472939/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/20472939/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-blue" id="coin" data-core="1" data-year="2008" data-cites="1125">
+<article class="trial c-blue" id="coin" data-core="1" data-year="2008">
 <div class="trial-head"><h3><a href="#coin">COIN</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Morley et al. · NEJM · 2008</p>
+<p class="meta">Morley et al. · NEJM · 2008 · <span class="size">610 babies</span></p>
 <p class="compared">Nasal CPAP vs intubation at birth, 25–28 weeks</p>
 <p class="ptitle">Nasal CPAP or intubation at birth for very preterm infants</p>
 <dl class="summary"><dt>Found</dt><dd>Death or BPD at 36 weeks: 33.9% with CPAP vs 38.9% with intubation (not significant). Pneumothorax: 9% vs 3%. 46% of the CPAP group were intubated within 5 days.</dd><dt>Why it matters</dt><dd>Showed CPAP from birth is a reasonable alternative to routine intubation at 25–28 weeks.</dd><dt>Limitation</dt><dd>More pneumothorax in the CPAP group.</dd></dl><p class="lineage"><span><b>Led to</b> <a href="#optimist-a">OPTIMIST-A</a></span></p>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa072788" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa072788" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/18272893/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 1,125 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa072788" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa072788" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/18272893/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/18272893/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-blue" id="cap" data-core="1" data-year="2006" data-cites="1052">
+<article class="trial c-blue" id="cap" data-core="1" data-year="2006">
 <div class="trial-head"><h3><a href="#cap">CAP</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Schmidt et al. · NEJM · 2006</p>
+<p class="meta">Schmidt et al. · NEJM · 2006 · <span class="size">2,006 babies</span></p>
 <p class="compared">Caffeine vs placebo for apnoea of prematurity, 500–1250 g</p>
 <p class="ptitle">Caffeine therapy for apnea of prematurity</p>
 <dl class="summary"><dt>Found</dt><dd>Oxygen at 36 weeks (BPD): 36% with caffeine vs 47% with placebo. Positive airway pressure stopped one week earlier.</dd><dt>Why it matters</dt><dd>Made caffeine a standard part of care for very preterm babies.</dd><dt>Limitation</dt><dd>BPD was a secondary outcome; the primary outcome, death or disability at 18 months, was reported in 2007.</dd></dl><p class="lineage"><span><b>Led to</b> <a href="../topics/follow-up.html#cap-18-month">CAP 18-month outcomes</a></span></p>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa054065" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa054065" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/16707748/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 1,052 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa054065" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa054065" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/16707748/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/16707748/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
 </div>
 </div></section>
@@ -185,40 +198,43 @@
 <h3>Nasal high flow therapy for primary respiratory support in preterm infants</h3>
 <p class="meta">Hodgson et al. · 2023 · CD006405</p>
 <dl class="summary"><dt>Found</dt><dd>Compared with CPAP, high flow increases treatment failure within 72 hours (RR 1.70) but not mechanical ventilation (RR 1.04), and causes less nasal trauma (RR 0.49).</dd><dt>Why it matters</dt><dd>High flow is an option for primary support from 28 weeks, accepting more treatment failure.</dd><dt>Limitation</dt><dd>Very few babies below 28 weeks were studied.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10161968/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD006405.pub4" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37144837/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10161968/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD006405.pub4" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37144837/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/37144837/">Copy PubMed link</button></div>
 </li>
 <li class="review c-blue" id="cd009975">
 <h3>Videolaryngoscopy versus direct laryngoscopy for tracheal intubation in neonates</h3>
 <p class="meta">Lingappan et al. · 2023 · CD009975</p>
 <dl class="summary"><dt>Found</dt><dd>Video laryngoscopy may increase success on the first attempt (RR 1.24; number needed to treat 7) and likely reduces airway trauma (RR 0.21).</dd><dt>Why it matters</dt><dd>Supports video laryngoscopy for neonatal intubation.</dd><dt>Limitation</dt><dd>Low-certainty evidence from eight trials (759 intubation attempts).</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10177149/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD009975.pub4" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37171122/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10177149/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD009975.pub4" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37171122/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/37171122/">Copy PubMed link</button></div>
 </li>
 <li class="review c-blue" id="cd013830">
 <h3>Methylxanthine for the prevention and treatment of apnea in preterm infants</h3>
 <p class="meta">Marques et al. · 2023 · CD013830</p>
 <dl class="summary"><dt>Found</dt><dd>Methylxanthines reduce chronic lung disease (RR 0.78; high certainty) and failed extubation (RR 0.48). Caffeine probably reduces death or major disability at 18–24 months (RR 0.87).</dd><dt>Why it matters</dt><dd>Supports caffeine for apnoea of prematurity and to help extubation.</dd><dt>Limitation</dt><dd>The long-term benefit rests on a single trial, CAP.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10617014/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD013830.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37905735/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10617014/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD013830.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37905735/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/37905735/">Copy PubMed link</button></div>
 </li>
 <li class="review c-blue" id="cd001243">
 <h3>Prophylactic or very early initiation of continuous positive airway pressure (CPAP) for preterm infants</h3>
 <p class="meta">Subramaniam et al. · 2021 · CD001243</p>
 <dl class="summary"><dt>Found</dt><dd>Compared with mechanical ventilation, prophylactic or very early CPAP reduces BPD (RR 0.89), death or BPD (RR 0.89) and the need for ventilation (RR 0.49).</dd><dt>Why it matters</dt><dd>Supports CPAP rather than routine intubation as the first support for very preterm babies.</dd><dt>Limitation</dt><dd>Too little evidence to compare CPAP with supportive care alone, and none in late preterm babies.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8521644/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD001243.pub4" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/34661278/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8521644/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD001243.pub4" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/34661278/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/34661278/">Copy PubMed link</button></div>
 </li>
 <li class="review c-blue" id="cd011672">
 <h3>Surfactant therapy via thin catheter in preterm infants with or at risk of respiratory distress syndrome</h3>
 <p class="meta">Abdel-Latif et al. · 2021 · CD011672</p>
 <dl class="summary"><dt>Found</dt><dd>Surfactant through a thin catheter, compared with an endotracheal tube, reduces death or BPD (RR 0.59; number needed to treat 9) and intubation within 72 hours (RR 0.63).</dd><dt>Why it matters</dt><dd>Suggests a thin catheter may be the better way to give surfactant to babies on non-invasive support.</dd><dt>Limitation</dt><dd>Moderate to low certainty; most comparisons were with INSURE, and no study reported neurodevelopment.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8109227/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD011672.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/33970483/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8109227/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD011672.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/33970483/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/33970483/">Copy PubMed link</button></div>
 </li>
 </ul>
 </div></section>
-<section class="band"><div class="wrap"><nav class="pager" aria-label="Other topics"><a class="prev" href="delivery-room.html"><small>Previous topic</small><span>Delivery room &amp; transition</span></a><a class="next" href="oxygen.html"><small>Next topic</small><span>Oxygen saturation targets</span></a></nav></div></section>
+<section class="band"><div class="wrap">
+<p class="suggest-line">Spotted an error, or a trial that should be here? <a href="../suggest.html?topic=respiratory">Tell us</a></p>
+<nav class="pager" aria-label="Other topics"><a class="prev" href="delivery-room.html"><small>Previous topic</small><span>Delivery room &amp; transition</span></a><a class="next" href="oxygen.html"><small>Next topic</small><span>Oxygen saturation targets</span></a></nav></div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
 </div></footer>
-<script src="../assets/js/app.js?v=6dceecb10c" defer></script>
+<script src="../data/site-data.js?v=eb1ee09c17"></script>
+<script src="../assets/js/app.js?v=eb1ee09c17" defer></script>
 </body>
 </html>

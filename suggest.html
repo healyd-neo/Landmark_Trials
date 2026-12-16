@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-IE" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suggest a trial · Neonatal Landmark Trials</title>
+<meta name="description" content="Suggest a trial for the Neonatal Landmark Trials site, or report an error.">
+<meta name="theme-color" content="#0f1117">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="robots" content="noindex, nofollow">
+<script>
+(function () {
+  var H = "4593574438201025", K = "lt-access";
+  var ok = false;
+  try { ok = localStorage.getItem(K) === H; } catch (e) {}
+  if (!ok) ok = document.cookie.split("; ").indexOf(K + "=" + H) > -1;
+  if (ok) document.documentElement.classList.add("unlocked");
+})();
+</script>
+<link rel="canonical" href="https://healyd-neo.github.io/Landmark_Trials/suggest.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Suggest a trial · Neonatal Landmark Trials">
+<meta property="og:description" content="Suggest a trial for the Neonatal Landmark Trials site, or report an error.">
+<meta property="og:url" content="https://healyd-neo.github.io/Landmark_Trials/suggest.html">
+<meta property="og:image" content="https://healyd-neo.github.io/Landmark_Trials/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Neo Trials">
+<link rel="preload" href="./assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/style.css?v=eb1ee09c17">
+</head>
+<body>
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+<div class="gate-box">
+<img src="./assets/img/icon.svg" alt="" width="56" height="56">
+<h1 id="gate-title">Neonatal landmark trials</h1>
+<p>Enter the unit access code to continue.</p>
+<form id="gate-form" novalidate>
+<label for="gate-code" class="sr">Access code</label>
+<input id="gate-code" name="code" type="text" inputmode="text" autocapitalize="characters" maxlength="12" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Code" enterkeyhint="go">
+<button class="btn primary" type="submit">Open</button>
+</form>
+<p id="gate-msg" class="gate-msg" role="alert"></p>
+<noscript><p class="gate-msg">This site needs JavaScript turned on.</p></noscript>
+</div>
+</div>
+<script>
+(function () {
+  var H = "4593574438201025", K = "lt-access", LEN = 4, PATH = "/Landmark_Trials/";
+  if (document.documentElement.classList.contains("unlocked")) return;
+  var form = document.getElementById("gate-form"), input = document.getElementById("gate-code"), msg = document.getElementById("gate-msg");
+  function cyrb53(str, seed) {
+    seed = seed || 0;
+    var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (var i = 0, ch; i < str.length; i++) {
+      ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
+    h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
+    h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  function tryCode() {
+    var code = input.value.replace(/\s+/g, "").toUpperCase();
+    if (!code) return;
+    if (String(cyrb53("landmark-trials:" + code)) === H) {
+      try { localStorage.setItem(K, H); } catch (e) {}
+      document.cookie = K + "=" + H + "; max-age=31536000; path=" + PATH + "; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+      document.documentElement.classList.add("unlocked");
+      input.blur();
+      window.dispatchEvent(new Event("resize"));
+      var m = document.getElementById("main"); if (m) { m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); }
+    } else {
+      msg.textContent = "That code isn't right. Ask the neonatal team for the current code.";
+      input.value = ""; input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
+    }
+  }
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); tryCode(); });
+  input.addEventListener("input", function () { msg.textContent = ""; if (LEN && input.value.replace(/\s+/g, "").length === LEN) tryCode(); });
+  setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
+})();
+</script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="./index.html"><img src="./assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
+<nav class="nav" aria-label="Site"><a href="./index.html">Topics</a><a href="./must-know.html">Must-know</a><a href="./about.html">About</a><a href="./share.html">Share</a><a href="./suggest.html" aria-current="page">Suggest</a></nav>
+</div></header>
+<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="./index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
+<main id="main">
+<section class="page-hero"><div class="wrap"><h1>Suggest a trial or report an error</h1>
+<p>Know a trial that belongs here, or spotted something wrong? Fill this in and press Send: your email app opens with the message ready to go.</p></div></section>
+<section class="band"><div class="wrap">
+<form class="suggest" id="suggest" data-k="bW9jLmxpYW1nQGQueWxhZWg=" novalidate>
+<fieldset class="choice"><legend>What would you like to do?</legend>
+<label><input type="radio" name="kind" value="suggest" checked> Suggest a trial</label>
+<label><input type="radio" name="kind" value="error"> Report an error or something out of date</label>
+</fieldset>
+<label for="s-paper"><span data-for="suggest">Which trial?</span><span data-for="error" hidden>Which trial, review or page?</span></label>
+<input id="s-paper" name="paper" list="s-names" autocomplete="off" placeholder="e.g. the trial's name or acronym">
+<datalist id="s-names"><option value="ALPS"></option><option value="APTS"></option><option value="Antenatal corticosteroids for accelerating fetal lung maturation for women at risk of preterm birth"></option><option value="Anti-vascular endothelial growth factor (VEGF) drugs for treatment of retinopathy of prematurity"></option><option value="BEAM"></option><option value="BEAT-ROP"></option><option value="BOOST II (UK, Aus, NZ)"></option><option value="Baby-OSCAR"></option><option value="BeNeDuctus"></option><option value="Bell 1980"></option><option value="CAP"></option><option value="CAP 18-month outcomes"></option><option value="COIN"></option><option value="Cerebral near-infrared spectroscopy monitoring for prevention of death or neurodevelopmental disability in very preterm infants"></option><option value="CoolCap"></option><option value="Cooling for newborns with hypoxic ischaemic encephalopathy"></option><option value="Corticosteroids for the prevention and treatment of bronchopulmonary dysplasia: an overview of systematic reviews"></option><option value="DART"></option><option value="DoMINO"></option><option value="Donor human milk for preventing necrotising enterocolitis in very preterm or very low-birthweight infants"></option><option value="ELFIN"></option><option value="ETROP"></option><option value="ETTNO"></option><option value="Early (&lt; 7 days) systemic postnatal corticosteroids for prevention of bronchopulmonary dysplasia in preterm infants"></option><option value="Early treatment versus expectant management of hemodynamically significant patent ductus arteriosus for preterm infants"></option><option value="Effect of timing of umbilical cord clamping and other strategies to influence placental transfusion at preterm birth on maternal and infant outcomes"></option><option value="Effects of targeting lower versus higher arterial oxygen saturations on death or disability in preterm infants"></option><option value="Fluconazole prophylaxis"></option><option value="HEAL"></option><option value="HELIX"></option><option value="HIPSTER"></option><option value="High- versus low-dose phototherapy for neonatal jaundice"></option><option value="INIS"></option><option value="Interventions for patent ductus arteriosus (PDA) in preterm infants: an overview of Cochrane Systematic Reviews"></option><option value="Intravenous immunoglobulin for suspected or proven infection in neonates"></option><option value="Late (≥ 7 days) systemic postnatal corticosteroids for prevention of bronchopulmonary dysplasia in preterm infants"></option><option value="Liggins &amp; Howie"></option><option value="Lin 2005"></option><option value="Low versus high haemoglobin concentration threshold for blood transfusion for preventing morbidity and mortality in very low birthweight infants"></option><option value="Magnesium sulphate for women at risk of preterm birth for neuroprotection of the fetus"></option><option value="Methylxanthine for the prevention and treatment of apnea in preterm infants"></option><option value="NEUROSIS"></option><option value="NICHD hydrocortisone"></option><option value="NICHD phototherapy"></option><option value="NICHD whole-body cooling"></option><option value="NIPPV"></option><option value="Nasal high flow therapy for primary respiratory support in preterm infants"></option><option value="OPTIMIST-A"></option><option value="Optimizing Cooling"></option><option value="Oral dextrose gel for the treatment of hypoglycaemia in newborn infants"></option><option value="PDA-TOLERATE"></option><option value="PENUT"></option><option value="PINT"></option><option value="PREMILOC"></option><option value="PREMOD"></option><option value="PREMOD2"></option><option value="PiPS"></option><option value="PlaNeT-2"></option><option value="Platelet transfusion thresholds for thrombocytopenic infants"></option><option value="ProPrems"></option><option value="Probiotics to prevent necrotising enterocolitis in very preterm or very low birth weight infants"></option><option value="Prophylactic or very early initiation of continuous positive airway pressure (CPAP) for preterm infants"></option><option value="Prophylactic systemic antifungal agents to prevent mortality and morbidity in very low birth weight infants"></option><option value="Repeat doses of prenatal corticosteroids for women at risk of preterm birth for improving neonatal health outcomes"></option><option value="Restricted versus liberal water intake for preventing morbidity and mortality in preterm infants"></option><option value="SAIL"></option><option value="SIFT"></option><option value="STOP-ROP"></option><option value="SUPPORT: CPAP vs surfactant"></option><option value="SUPPORT: oxygen targets"></option><option value="SafeBoosC II"></option><option value="SafeBoosC III"></option><option value="Sugar Babies"></option><option value="Surfactant therapy via thin catheter in preterm infants with or at risk of respiratory distress syndrome"></option><option value="TIPP"></option><option value="TOBY"></option><option value="TOBY childhood outcomes"></option><option value="TOP"></option><option value="Video laryngoscopy"></option><option value="Videolaryngoscopy versus direct laryngoscopy for tracheal intubation in neonates"></option></datalist>
+<p class="err" id="s-paper-err" hidden>Please say which trial or page you mean.</p>
+<label for="s-topic">Topic <span class="opt">(optional)</span></label>
+<select id="s-topic" name="topic"><option value="">Not sure</option><option value="antenatal">Antenatal &amp; perinatal</option><option value="delivery-room">Delivery room &amp; transition</option><option value="respiratory">Respiratory support &amp; surfactant</option><option value="oxygen">Oxygen saturation targets</option><option value="steroids-bpd">Postnatal steroids &amp; BPD</option><option value="nutrition">Nutrition, NEC &amp; probiotics</option><option value="fluids-glucose">Fluids &amp; glucose</option><option value="cardiovascular">PDA &amp; circulation</option><option value="blood">Transfusion, platelets &amp; jaundice</option><option value="infection">Infection &amp; sepsis</option><option value="neuro">Neuroprotection &amp; HIE</option><option value="neuromonitoring">Brain monitoring</option><option value="rop">Retinopathy of prematurity</option><option value="follow-up">Long-term outcomes</option></select>
+<label for="s-link">PubMed link, PMID or DOI <span class="opt">(if you have it)</span></label>
+<input id="s-link" name="link" autocomplete="off" inputmode="url">
+<label for="s-why"><span data-for="suggest">Why should it be here?</span><span data-for="error" hidden>What needs changing?</span></label>
+<textarea id="s-why" name="why" rows="5"></textarea>
+<label for="s-name">Your name <span class="opt">(optional)</span></label>
+<input id="s-name" name="name" autocomplete="name">
+<div class="links" style="margin-top:18px"><button class="btn primary" type="submit">Send</button></div>
+<p class="hint">If nothing opens, your device has no email app set up.</p>
+</form>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
+<p>Updated December 2026 · <a href="./about.html">About</a> · <a href="./share.html">QR code</a></p>
+</div></footer>
+<script src="./data/site-data.js?v=eb1ee09c17"></script>
+<script src="./assets/js/app.js?v=eb1ee09c17" defer></script>
+</body>
+</html>

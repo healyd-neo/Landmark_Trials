@@ -33,7 +33,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=6dceecb10c">
+<link rel="stylesheet" href="../assets/css/style.css?v=eb1ee09c17">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -92,8 +92,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
-<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a></nav>
+<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a><a href="../suggest.html">Suggest</a></nav>
 </div></header>
+<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
 <main id="main">
 <section class="topic-hero c-red"><div class="wrap">
 <p class="crumb"><a href="../index.html">All topics</a></p>
@@ -110,44 +123,44 @@
 <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
 <button class="chip" type="button" data-filter="core" aria-pressed="false">Must-know</button>
 </div>
-<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
 </div>
 <div class="cards" id="cards">
-<article class="trial c-red" id="baby-oscar" data-core="1" data-year="2024" data-cites="144">
+<article class="trial c-red" id="baby-oscar" data-core="1" data-year="2024">
 <div class="trial-head"><h3><a href="#baby-oscar">Baby-OSCAR</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Gupta et al. · NEJM · 2024</p>
+<p class="meta">Gupta et al. · NEJM · 2024 · <span class="size">653 babies</span></p>
 <p class="compared">Selective early ibuprofen vs placebo for large PDA, &lt;29 weeks</p>
 <p class="ptitle">Trial of Selective Early Treatment of Patent Ductus Arteriosus with Ibuprofen</p>
 <dl class="summary"><dt>Found</dt><dd>Death or moderate–severe BPD: 69.2% with early ibuprofen vs 63.5% with placebo (not significant). Death: 13.6% vs 10.3%.</dd><dt>Why it matters</dt><dd>Early ibuprofen for a large PDA does not reduce death or BPD.</dd><dt>Limitation</dt><dd>Treatment was within 72 hours of birth, so it doesn&#x27;t answer questions about later treatment.</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="#tipp">TIPP</a></span></p>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7615774/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2305582" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/38265644/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 144 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7615774/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2305582" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/38265644/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/38265644/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-red" id="beneductus" data-core="1" data-year="2023" data-cites="225">
+<article class="trial c-red" id="beneductus" data-core="1" data-year="2023">
 <div class="trial-head"><h3><a href="#beneductus">BeNeDuctus</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Hundscheid et al. · NEJM · 2023</p>
+<p class="meta">Hundscheid et al. · NEJM · 2023 · <span class="size">273 babies</span></p>
 <p class="compared">Expectant management vs early ibuprofen for PDA, &lt;28 weeks</p>
 <p class="ptitle">Expectant Management or Early Ibuprofen for Patent Ductus Arteriosus</p>
 <dl class="summary"><dt>Found</dt><dd>NEC, BPD or death at 36 weeks: 46.3% with expectant management vs 63.5% with early ibuprofen.</dd><dt>Why it matters</dt><dd>Supports watchful waiting for PDA in extremely preterm babies.</dd><dt>Limitation</dt><dd>Open-label non-inferiority design.</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="#tipp">TIPP</a></span></p>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa2207418" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2207418" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/36477458/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 225 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa2207418" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2207418" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/36477458/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/36477458/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-red" id="pda-tolerate" data-core="0" data-year="2019" data-cites="209">
+<article class="trial c-red" id="pda-tolerate" data-core="0" data-year="2019">
 <div class="trial-head"><h3><a href="#pda-tolerate">PDA-TOLERATE</a></h3></div>
-<p class="meta">Clyman et al. · J Pediatr · 2019</p>
+<p class="meta">Clyman et al. · J Pediatr · 2019 · <span class="size">202 babies</span></p>
 <p class="compared">Early PDA treatment vs conservative management at about 1 week, &lt;28 weeks</p>
 <p class="ptitle">PDA-TOLERATE Trial: An Exploratory Randomized Controlled Trial of Treatment of Moderate-to-Large Patent Ductus Arteriosus at 1 Week of Age</p>
 <dl class="summary"><dt>Found</dt><dd>PDA ligation or PDA at discharge: 32% with early routine treatment vs 39% with conservative treatment (no difference).</dd><dt>Why it matters</dt><dd>Early routine treatment of a persisting PDA did not help.</dd><dt>Limitation</dt><dd>A small exploratory trial; the signals of harm came from secondary analyses.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6502709/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1016/j.jpeds.2018.09.012" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/30340932/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 209 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6502709/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1016/j.jpeds.2018.09.012" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/30340932/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/30340932/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-red" id="tipp" data-core="1" data-year="2001" data-cites="625">
+<article class="trial c-red" id="tipp" data-core="1" data-year="2001">
 <div class="trial-head"><h3><a href="#tipp">TIPP</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Schmidt et al. · NEJM · 2001</p>
+<p class="meta">Schmidt et al. · NEJM · 2001 · <span class="size">1,202 babies</span></p>
 <p class="compared">Prophylactic indomethacin vs placebo, 500–999 g</p>
 <p class="ptitle">Long-term effects of indomethacin prophylaxis in extremely-low-birth-weight infants</p>
 <dl class="summary"><dt>Found</dt><dd>Death or impairment at 18 months: 47% with prophylactic indomethacin vs 46% with placebo. PDA: 24% vs 50%. Severe IVH: 9% vs 13%.</dd><dt>Why it matters</dt><dd>Showed that fewer PDAs and brain bleeds did not mean better long-term outcomes, which changed how PDA treatment is judged.</dd><dt>Limitation</dt><dd>Short-term benefits did not carry through to the outcomes that matter most.</dd></dl><p class="lineage"><span><b>Led to</b> <a href="#beneductus">BeNeDuctus</a>, <a href="#baby-oscar">Baby-OSCAR</a></span></p>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJM200106283442602" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJM200106283442602" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/11430325/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 625 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJM200106283442602" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJM200106283442602" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/11430325/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/11430325/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
 </div>
 </div></section>
@@ -158,22 +171,25 @@
 <h3>Early treatment versus expectant management of hemodynamically significant patent ductus arteriosus for preterm infants</h3>
 <p class="meta">Mitra et al. · 2025 · CD013278</p>
 <dl class="summary"><dt>Found</dt><dd>Treating a significant PDA early (first 7 days; RR 0.80) or very early (first 72 hours; RR 1.20) probably makes little or no difference to mortality, or to CLD, severe IVH or NEC.</dd><dt>Why it matters</dt><dd>Supports expectant management of a haemodynamically significant PDA.</dd><dt>Limitation</dt><dd>Very early ibuprofen may increase mortality in extremely preterm babies (RR 1.35, in a sensitivity analysis).</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12183776/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD013278.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/40548426/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12183776/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD013278.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/40548426/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/40548426/">Copy PubMed link</button></div>
 </li>
 <li class="review c-red" id="cd013588">
 <h3>Interventions for patent ductus arteriosus (PDA) in preterm infants: an overview of Cochrane Systematic Reviews</h3>
 <p class="meta">Mitra et al. · 2023 · CD013588</p>
 <dl class="summary"><dt>Found</dt><dd>Prophylactic indomethacin reduces severe IVH (RR 0.66) without changing death or disability (RR 1.02). Indomethacin, ibuprofen and paracetamol all close a symptomatic PDA more often than no treatment.</dd><dt>Why it matters</dt><dd>A map of the PDA evidence: the duct can be closed, but better long-term outcomes have not been shown.</dd><dt>Limitation</dt><dd>Several of the underlying reviews were of low or critically low quality.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10091483/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD013588.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37039501/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10091483/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD013588.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37039501/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/37039501/">Copy PubMed link</button></div>
 </li>
 </ul>
 </div></section>
-<section class="band"><div class="wrap"><nav class="pager" aria-label="Other topics"><a class="prev" href="fluids-glucose.html"><small>Previous topic</small><span>Fluids &amp; glucose</span></a><a class="next" href="blood.html"><small>Next topic</small><span>Transfusion, platelets &amp; jaundice</span></a></nav></div></section>
+<section class="band"><div class="wrap">
+<p class="suggest-line">Spotted an error, or a trial that should be here? <a href="../suggest.html?topic=cardiovascular">Tell us</a></p>
+<nav class="pager" aria-label="Other topics"><a class="prev" href="fluids-glucose.html"><small>Previous topic</small><span>Fluids &amp; glucose</span></a><a class="next" href="blood.html"><small>Next topic</small><span>Transfusion, platelets &amp; jaundice</span></a></nav></div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
 </div></footer>
-<script src="../assets/js/app.js?v=6dceecb10c" defer></script>
+<script src="../data/site-data.js?v=eb1ee09c17"></script>
+<script src="../assets/js/app.js?v=eb1ee09c17" defer></script>
 </body>
 </html>

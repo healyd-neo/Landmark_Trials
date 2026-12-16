@@ -33,7 +33,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=6dceecb10c">
+<link rel="stylesheet" href="../assets/css/style.css?v=eb1ee09c17">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -92,8 +92,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
-<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a></nav>
+<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a><a href="../suggest.html">Suggest</a></nav>
 </div></header>
+<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
 <main id="main">
 <section class="topic-hero c-green"><div class="wrap">
 <p class="crumb"><a href="../index.html">All topics</a></p>
@@ -110,62 +123,62 @@
 <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
 <button class="chip" type="button" data-filter="core" aria-pressed="false">Must-know</button>
 </div>
-<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
 </div>
 <div class="cards" id="cards">
-<article class="trial c-green" id="sift" data-core="1" data-year="2019" data-cites="160">
+<article class="trial c-green" id="sift" data-core="1" data-year="2019">
 <div class="trial-head"><h3><a href="#sift">SIFT</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Dorling et al. · NEJM · 2019</p>
+<p class="meta">Dorling et al. · NEJM · 2019 · <span class="size">2,804 babies</span></p>
 <p class="compared">Faster (30) vs slower (18 mL/kg/day) milk feed advancement, very preterm or VLBW</p>
 <p class="ptitle">Controlled Trial of Two Incremental Milk-Feeding Rates in Preterm Infants</p>
 <dl class="summary"><dt>Found</dt><dd>Survival without moderate or severe disability at 24 months: 65.5% with faster increases vs 68.1% with slower (not significant). NEC: 5.0% vs 5.6%.</dd><dt>Why it matters</dt><dd>Faster feed advancement (30 mL/kg/day) is safe, so babies reach full feeds sooner.</dd><dt>Limitation</dt><dd>Unblinded, so feeding decisions were made knowing the group.</dd></dl>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1816654" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1816654" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/31597020/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 160 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1816654" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1816654" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/31597020/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/31597020/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-green" id="elfin" data-core="0" data-year="2019" data-cites="156">
+<article class="trial c-green" id="elfin" data-core="0" data-year="2019">
 <div class="trial-head"><h3><a href="#elfin">ELFIN</a></h3></div>
-<p class="meta">ELFIN trial investigators · Lancet · 2019</p>
+<p class="meta">ELFIN trial investigators · Lancet · 2019 · <span class="size">2,203 babies</span></p>
 <p class="compared">Enteral bovine lactoferrin vs sucrose placebo, &lt;32 weeks</p>
 <p class="ptitle">Enteral lactoferrin supplementation for very preterm infants: a randomised placebo-controlled trial</p>
 <dl class="summary"><dt>Found</dt><dd>Late-onset infection: 29% with lactoferrin vs 31% with placebo (not significant).</dd><dt>Why it matters</dt><dd>Lactoferrin is not recommended to prevent late-onset infection.</dd><dt>Limitation</dt><dd>Smaller earlier trials had suggested a benefit that this large trial did not find.</dd></dl><p class="ptitle" style="font-style:normal">CC BY-NC-ND 4.0: may be shared unmodified, non-commercially.</p>
-<div class="links"><a class="btn primary" href="../pdfs/elfin.pdf">PDF</a><a class="btn" href="https://doi.org/10.1016/S0140-6736(18)32221-9" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/30635141/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access open">Open access: PDF kept here</span><span>Cited 156 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="../pdfs/elfin.pdf">PDF</a><a class="btn" href="https://doi.org/10.1016/S0140-6736(18)32221-9" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/30635141/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/30635141/">Copy PubMed link</button></div>
+<div class="foot"><span class="access open">Open access: PDF kept here</span></div>
 </article>
-<article class="trial c-green" id="pips" data-core="1" data-year="2016" data-cites="343">
+<article class="trial c-green" id="pips" data-core="1" data-year="2016">
 <div class="trial-head"><h3><a href="#pips">PiPS</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Costeloe et al. · Lancet · 2016</p>
+<p class="meta">Costeloe et al. · Lancet · 2016 · <span class="size">1,315 babies</span></p>
 <p class="compared">B. breve BBG-001 vs placebo, 23–30 weeks</p>
 <p class="ptitle">Bifidobacterium breve BBG-001 in very preterm infants: a randomised controlled phase 3 trial</p>
 <dl class="summary"><dt>Found</dt><dd>NEC: 9% with Bifidobacterium breve vs 10% with placebo. Sepsis: 11% vs 12%. Death: 8% vs 9%. None significant.</dd><dt>Why it matters</dt><dd>Showed that probiotic effects depend on the strain: this one did not help.</dd><dt>Limitation</dt><dd>The probiotic strain also colonised many babies in the placebo group, which could have hidden an effect.</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="#lin-2005">Lin 2005</a></span></p>
-<div class="links"><a class="btn primary" href="https://doi.org/10.1016/S0140-6736(15)01027-2" rel="noopener">Abstract · Lancet</a></div>
-<div class="foot"><span class="access paywalled">Subscription needed for the full text</span><span>Cited 343 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://doi.org/10.1016/S0140-6736(15)01027-2" rel="noopener">Abstract · Lancet</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/26628328/">Copy PubMed link</button></div>
+<div class="foot"><span class="access paywalled">Subscription needed for the full text</span></div>
 </article>
-<article class="trial c-green" id="domino" data-core="0" data-year="2016" data-cites="238">
+<article class="trial c-green" id="domino" data-core="0" data-year="2016">
 <div class="trial-head"><h3><a href="#domino">DoMINO</a></h3></div>
-<p class="meta">O&#x27;Connor et al. · JAMA · 2016</p>
+<p class="meta">O&#x27;Connor et al. · JAMA · 2016 · <span class="size">363 babies</span></p>
 <p class="compared">Donor milk vs preterm formula when mother&#x27;s milk is short, &lt;1500 g</p>
 <p class="ptitle">Effect of Supplemental Donor Human Milk Compared With Preterm Formula on Neurodevelopment of Very Low-Birth-Weight Infants at 18 Months: A Randomized Clinical Trial</p>
 <dl class="summary"><dt>Found</dt><dd>Bayley-III cognitive score at 18 months: 92.9 with donor milk vs 94.5 with formula (no significant difference).</dd><dt>Why it matters</dt><dd>Donor milk is used to prevent NEC, not to improve development.</dd><dt>Limitation</dt><dd>Most feeds in both groups were mother&#x27;s own milk, limiting the contrast.</dd></dl>
-<div class="links"><a class="btn primary" href="https://doi.org/10.1001/jama.2016.16144" rel="noopener">Abstract · JAMA</a></div>
-<div class="foot"><span class="access paywalled">Subscription needed for the full text</span><span>Cited 238 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://doi.org/10.1001/jama.2016.16144" rel="noopener">Abstract · JAMA</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/27825008/">Copy PubMed link</button></div>
+<div class="foot"><span class="access paywalled">Subscription needed for the full text</span></div>
 </article>
-<article class="trial c-green" id="proprems" data-core="1" data-year="2013" data-cites="292">
+<article class="trial c-green" id="proprems" data-core="1" data-year="2013">
 <div class="trial-head"><h3><a href="#proprems">ProPrems</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Jacobs et al. · Pediatrics · 2013</p>
+<p class="meta">Jacobs et al. · Pediatrics · 2013 · <span class="size">1,099 babies</span></p>
 <p class="compared">Three-strain probiotic vs placebo, &lt;32 weeks and &lt;1500 g</p>
 <p class="ptitle">Probiotic effects on late-onset sepsis in very preterm infants: a randomized controlled trial</p>
 <dl class="summary"><dt>Found</dt><dd>NEC (Bell stage 2 or more): 2.0% with the three-strain probiotic vs 4.4% with placebo. No difference in late-onset sepsis or death.</dd><dt>Why it matters</dt><dd>Supports multi-strain probiotics to reduce NEC in very preterm babies.</dd><dt>Limitation</dt><dd>NEC was uncommon in the control group, and most babies received breast milk.</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="#lin-2005">Lin 2005</a></span></p>
-<div class="links"><a class="btn primary" href="https://doi.org/10.1542/peds.2013-1339" rel="noopener">Abstract · Pediatrics</a></div>
-<div class="foot"><span class="access paywalled">Subscription needed for the full text</span><span>Cited 292 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://doi.org/10.1542/peds.2013-1339" rel="noopener">Abstract · Pediatrics</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/24249817/">Copy PubMed link</button></div>
+<div class="foot"><span class="access paywalled">Subscription needed for the full text</span></div>
 </article>
-<article class="trial c-green" id="lin-2005" data-core="0" data-year="2005" data-cites="465">
+<article class="trial c-green" id="lin-2005" data-core="0" data-year="2005">
 <div class="trial-head"><h3><a href="#lin-2005">Lin 2005</a></h3></div>
-<p class="meta">Lin et al. · Pediatrics · 2005</p>
+<p class="meta">Lin et al. · Pediatrics · 2005 · <span class="size">367 babies</span></p>
 <p class="compared">Oral probiotics vs none for NEC prevention, VLBW</p>
 <p class="ptitle">Oral probiotics reduce the incidence and severity of necrotizing enterocolitis in very low birth weight infants</p>
 <dl class="summary"><dt>Found</dt><dd>Death or NEC (stage 2 or more): 9 of 180 with probiotics vs 24 of 187. NEC: 2 of 180 vs 10 of 187.</dd><dt>Why it matters</dt><dd>One of the first trials suggesting probiotics prevent NEC.</dd><dt>Limitation</dt><dd>Used one specific product (Infloran) in Taiwan, so results may not apply elsewhere.</dd></dl><p class="lineage"><span><b>Led to</b> <a href="#proprems">ProPrems</a>, <a href="#pips">PiPS</a></span></p>
-<div class="links"><a class="btn primary" href="https://doi.org/10.1542/peds.2004-1463" rel="noopener">Abstract · Pediatrics</a></div>
-<div class="foot"><span class="access paywalled">Subscription needed for the full text</span><span>Cited 465 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://doi.org/10.1542/peds.2004-1463" rel="noopener">Abstract · Pediatrics</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/15629973/">Copy PubMed link</button></div>
+<div class="foot"><span class="access paywalled">Subscription needed for the full text</span></div>
 </article>
 </div>
 </div></section>
@@ -176,22 +189,25 @@
 <h3>Donor human milk for preventing necrotising enterocolitis in very preterm or very low-birthweight infants</h3>
 <p class="meta">Quigley et al. · 2024 · CD002971</p>
 <dl class="summary"><dt>Found</dt><dd>Donor milk instead of formula reduces NEC by about half (RR 0.53; high certainty), with little or no effect on infection or death.</dd><dt>Why it matters</dt><dd>Supports donor milk when there isn&#x27;t enough mother&#x27;s own milk.</dd><dt>Limitation</dt><dd>Five of the 12 trials were done more than 40 years ago.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11378496/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD002971.pub6" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/39239939/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11378496/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD002971.pub6" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/39239939/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/39239939/">Copy PubMed link</button></div>
 </li>
 <li class="review c-green" id="cd005496">
 <h3>Probiotics to prevent necrotising enterocolitis in very preterm or very low birth weight infants</h3>
 <p class="meta">Sharif et al. · 2023 · CD005496</p>
 <dl class="summary"><dt>Found</dt><dd>Probiotics may reduce NEC (RR 0.54; number needed to treat 33) and probably reduce mortality slightly (RR 0.77). In extremely preterm babies, no clear effect on NEC (RR 0.92). 60 trials, 11,156 babies.</dd><dt>Why it matters</dt><dd>Supports considering probiotics for very preterm babies; the evidence for the extremely preterm is weaker.</dd><dt>Limitation</dt><dd>Low certainty, from many small trials of many different products.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10370900/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD005496.pub6" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37493095/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10370900/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD005496.pub6" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37493095/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/37493095/">Copy PubMed link</button></div>
 </li>
 </ul>
 </div></section>
-<section class="band"><div class="wrap"><nav class="pager" aria-label="Other topics"><a class="prev" href="steroids-bpd.html"><small>Previous topic</small><span>Postnatal steroids &amp; BPD</span></a><a class="next" href="fluids-glucose.html"><small>Next topic</small><span>Fluids &amp; glucose</span></a></nav></div></section>
+<section class="band"><div class="wrap">
+<p class="suggest-line">Spotted an error, or a trial that should be here? <a href="../suggest.html?topic=nutrition">Tell us</a></p>
+<nav class="pager" aria-label="Other topics"><a class="prev" href="steroids-bpd.html"><small>Previous topic</small><span>Postnatal steroids &amp; BPD</span></a><a class="next" href="fluids-glucose.html"><small>Next topic</small><span>Fluids &amp; glucose</span></a></nav></div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
 </div></footer>
-<script src="../assets/js/app.js?v=6dceecb10c" defer></script>
+<script src="../data/site-data.js?v=eb1ee09c17"></script>
+<script src="../assets/js/app.js?v=eb1ee09c17" defer></script>
 </body>
 </html>

@@ -33,7 +33,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=6dceecb10c">
+<link rel="stylesheet" href="../assets/css/style.css?v=eb1ee09c17">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -92,8 +92,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
-<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a></nav>
+<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a><a href="../suggest.html">Suggest</a></nav>
 </div></header>
+<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
 <main id="main">
 <section class="topic-hero c-amber"><div class="wrap">
 <p class="crumb"><a href="../index.html">All topics</a></p>
@@ -110,35 +123,35 @@
 <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
 <button class="chip" type="button" data-filter="core" aria-pressed="false">Must-know</button>
 </div>
-<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
 </div>
 <div class="cards" id="cards">
-<article class="trial c-amber" id="alps" data-core="0" data-year="2016" data-cites="0">
+<article class="trial c-amber" id="alps" data-core="0" data-year="2016">
 <div class="trial-head"><h3><a href="#alps">ALPS</a></h3></div>
-<p class="meta">Gyamfi-Bannerman et al. · NEJM · 2016</p>
+<p class="meta">Gyamfi-Bannerman et al. · NEJM · 2016 · <span class="size">2,827 babies</span></p>
 <p class="compared">Antenatal betamethasone vs placebo at 34–36 weeks (late preterm)</p>
 <p class="ptitle">Antenatal Betamethasone for Women at Risk for Late Preterm Delivery</p>
 <dl class="summary"><dt>Found</dt><dd>Respiratory support in the first 72 hours: 11.6% with betamethasone vs 14.4% with placebo. Neonatal hypoglycaemia was more common after steroids (24.0% vs 15.0%).</dd><dt>Why it matters</dt><dd>Steroids are now offered at 34–36 weeks in some guidelines, with blood glucose monitoring after birth.</dd><dt>Limitation</dt><dd>More hypoglycaemia, and the long-term effects of late preterm steroid exposure are not yet known.</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="#liggins-1972">Liggins &amp; Howie</a></span></p>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4823164/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1516783" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/26842679/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span></span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4823164/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1516783" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/26842679/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/26842679/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-amber" id="beam" data-core="1" data-year="2008" data-cites="0">
+<article class="trial c-amber" id="beam" data-core="1" data-year="2008">
 <div class="trial-head"><h3><a href="#beam">BEAM</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Rouse et al. · NEJM · 2008</p>
+<p class="meta">Rouse et al. · NEJM · 2008 · <span class="size">2,241 women</span></p>
 <p class="compared">Antenatal magnesium sulphate vs placebo to prevent cerebral palsy, 24–31 weeks</p>
 <p class="ptitle">A randomized, controlled trial of magnesium sulfate for the prevention of cerebral palsy</p>
 <dl class="summary"><dt>Found</dt><dd>Death or moderate–severe cerebral palsy: 11.3% with magnesium vs 11.7% with placebo (not significant). Moderate–severe cerebral palsy alone: 1.9% vs 3.5%.</dd><dt>Why it matters</dt><dd>With the Cochrane meta-analysis, made antenatal magnesium sulphate standard for fetal neuroprotection before early preterm birth.</dd><dt>Limitation</dt><dd>The primary outcome was negative; the benefit came from a prespecified secondary analysis.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2803083/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa0801187" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/18753646/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span></span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2803083/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa0801187" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/18753646/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/18753646/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-amber" id="liggins-1972" data-core="1" data-year="1972" data-cites="0">
+<article class="trial c-amber" id="liggins-1972" data-core="1" data-year="1972">
 <div class="trial-head"><h3><a href="#liggins-1972">Liggins &amp; Howie</a></h3><span class="badge must">Must-know</span></div>
 <p class="meta">Liggins et al. · Pediatrics · 1972</p>
 <p class="compared">Antenatal betamethasone vs a control injection in threatened preterm labour</p>
 <p class="ptitle">A controlled trial of antepartum glucocorticoid treatment for prevention of the respiratory distress syndrome in premature infants</p>
 <dl class="summary"><dt>Found</dt><dd>Betamethasone before preterm birth reduced respiratory distress syndrome and neonatal death, most clearly in babies born more than 24 hours after the first dose.</dd><dt>Why it matters</dt><dd>The founding trial of antenatal steroids, though routine use took another two decades.</dd><dt>Limitation</dt><dd>Single centre, in an era before surfactant and modern neonatal intensive care.</dd></dl><p class="lineage"><span><b>Led to</b> <a href="#alps">ALPS</a></span></p>
-<div class="links"></div>
-<div class="foot"><span class="access paywalled">Subscription needed for the full text</span><span></span></div>
+<div class="links"><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/4561295/">Copy PubMed link</button></div>
+<div class="foot"><span class="access paywalled">Subscription needed for the full text</span></div>
 </article>
 </div>
 </div></section>
@@ -149,28 +162,31 @@
 <h3>Magnesium sulphate for women at risk of preterm birth for neuroprotection of the fetus</h3>
 <p class="meta">Shepherd et al. · 2026 · CD004661</p>
 <dl class="summary"><dt>Found</dt><dd>Magnesium sulphate reduces cerebral palsy at 2 years (RR 0.71; number needed to treat 60) and death or cerebral palsy (RR 0.87). Six trials, 6759 babies.</dd><dt>Why it matters</dt><dd>Supports antenatal magnesium sulphate for fetal neuroprotection; the trials included women at risk of birth before 34 weeks.</dd><dt>Limitation</dt><dd>The benefit was not seen at school age (low-certainty evidence), and side effects stopping treatment were more common in mothers (RR 3.21).</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13539583/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD004661.pub5" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/42689525/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13539583/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD004661.pub5" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/42689525/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/42689525/">Copy PubMed link</button></div>
 </li>
 <li class="review c-amber" id="cd003935">
 <h3>Repeat doses of prenatal corticosteroids for women at risk of preterm birth for improving neonatal health outcomes</h3>
 <p class="meta">Walters et al. · 2022 · CD003935</p>
 <dl class="summary"><dt>Found</dt><dd>Repeat doses, given 7 or more days after a first course, reduce RDS (RR 0.82; number needed to treat 16) and serious infant outcomes (RR 0.88), with no effect on chronic lung disease (RR 1.00). 11 trials, 5975 babies.</dd><dt>Why it matters</dt><dd>Supports considering a repeat course when preterm birth is still likely a week or more after the first.</dd><dt>Limitation</dt><dd>No benefit or harm for neurodevelopment in childhood, and no data beyond mid-childhood.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8978608/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD003935.pub5" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/35377461/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8978608/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD003935.pub5" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/35377461/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/35377461/">Copy PubMed link</button></div>
 </li>
 <li class="review c-amber" id="cd004454">
 <h3>Antenatal corticosteroids for accelerating fetal lung maturation for women at risk of preterm birth</h3>
 <p class="meta">McGoldrick et al. · 2020 · CD004454</p>
 <dl class="summary"><dt>Found</dt><dd>Antenatal steroids reduce perinatal death (RR 0.85), neonatal death (RR 0.78) and RDS (RR 0.71), and probably IVH (RR 0.58). 27 trials, 11,925 babies.</dd><dt>Why it matters</dt><dd>The evidence base for a single course of antenatal steroids before preterm birth, in high- and low-resource settings alike.</dd><dt>Limitation</dt><dd>Six earlier trials were removed for not meeting trustworthiness criteria, and little evidence covers the very early or very late preterm period.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8094626/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD004454.pub4" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/33368142/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8094626/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD004454.pub4" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/33368142/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/33368142/">Copy PubMed link</button></div>
 </li>
 </ul>
 </div></section>
-<section class="band"><div class="wrap"><nav class="pager" aria-label="Other topics"><a class="next" href="delivery-room.html"><small>Next topic</small><span>Delivery room &amp; transition</span></a></nav></div></section>
+<section class="band"><div class="wrap">
+<p class="suggest-line">Spotted an error, or a trial that should be here? <a href="../suggest.html?topic=antenatal">Tell us</a></p>
+<nav class="pager" aria-label="Other topics"><a class="next" href="delivery-room.html"><small>Next topic</small><span>Delivery room &amp; transition</span></a></nav></div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
 </div></footer>
-<script src="../assets/js/app.js?v=6dceecb10c" defer></script>
+<script src="../data/site-data.js?v=eb1ee09c17"></script>
+<script src="../assets/js/app.js?v=eb1ee09c17" defer></script>
 </body>
 </html>

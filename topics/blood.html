@@ -33,7 +33,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=6dceecb10c">
+<link rel="stylesheet" href="../assets/css/style.css?v=eb1ee09c17">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -92,8 +92,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
-<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a></nav>
+<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a><a href="../suggest.html">Suggest</a></nav>
 </div></header>
+<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
 <main id="main">
 <section class="topic-hero c-maroon"><div class="wrap">
 <p class="crumb"><a href="../index.html">All topics</a></p>
@@ -110,53 +123,53 @@
 <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
 <button class="chip" type="button" data-filter="core" aria-pressed="false">Must-know</button>
 </div>
-<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
 </div>
 <div class="cards" id="cards">
-<article class="trial c-maroon" id="top" data-core="1" data-year="2020" data-cites="258">
+<article class="trial c-maroon" id="top" data-core="1" data-year="2020">
 <div class="trial-head"><h3><a href="#top">TOP</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Kirpalani et al. · NEJM · 2020</p>
+<p class="meta">Kirpalani et al. · NEJM · 2020 · <span class="size">1,824 babies</span></p>
 <p class="compared">Higher vs lower haemoglobin transfusion thresholds, ≤1000 g</p>
 <p class="ptitle">Higher or Lower Hemoglobin Transfusion Thresholds for Preterm Infants</p>
 <dl class="summary"><dt>Found</dt><dd>Death or neurodevelopmental impairment at 2 years: 50.1% with the higher haemoglobin threshold vs 49.8% with the lower.</dd><dt>Why it matters</dt><dd>With ETTNO, showed restrictive transfusion thresholds are safe for extremely low birth weight babies.</dd><dt>Limitation</dt><dd>The difference in haemoglobin achieved between groups was modest (1.9 g/dL).</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="#pint">PINT</a></span></p>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8487591/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2020248" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/33382931/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 258 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8487591/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2020248" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/33382931/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/33382931/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-maroon" id="ettno" data-core="0" data-year="2020" data-cites="262">
+<article class="trial c-maroon" id="ettno" data-core="0" data-year="2020">
 <div class="trial-head"><h3><a href="#ettno">ETTNO</a></h3></div>
-<p class="meta">Franz et al. · JAMA · 2020</p>
+<p class="meta">Franz et al. · JAMA · 2020 · <span class="size">1,013 babies</span></p>
 <p class="compared">Liberal vs restrictive transfusion thresholds, 400–999 g</p>
 <p class="ptitle">Effects of Liberal vs Restrictive Transfusion Thresholds on Survival and Neurocognitive Outcomes in Extremely Low-Birth-Weight Infants: The ETTNO Randomized Clinical Trial</p>
 <dl class="summary"><dt>Found</dt><dd>Death or disability at 24 months: 44.4% with liberal thresholds vs 42.9% with restrictive (not significant).</dd><dt>Why it matters</dt><dd>With TOP, showed restrictive transfusion thresholds are safe for extremely low birth weight babies.</dd><dt>Limitation</dt><dd>Haematocrit was only 3 percentage points higher with liberal thresholds.</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="#pint">PINT</a></span></p>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7420159/" rel="noopener">Full text · PubMed Central</a><a class="btn" href="https://doi.org/10.1001/jama.2020.10690" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/32780138/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 262 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7420159/" rel="noopener">Full text · PubMed Central</a><a class="btn" href="https://doi.org/10.1001/jama.2020.10690" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/32780138/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/32780138/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-maroon" id="planet-2" data-core="1" data-year="2019" data-cites="436">
+<article class="trial c-maroon" id="planet-2" data-core="1" data-year="2019">
 <div class="trial-head"><h3><a href="#planet-2">PlaNeT-2</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Curley et al. · NEJM · 2019</p>
+<p class="meta">Curley et al. · NEJM · 2019 · <span class="size">660 babies</span></p>
 <p class="compared">Platelet transfusion threshold 50 vs 25 ×10⁹/L, &lt;34 weeks</p>
 <p class="ptitle">Randomized Trial of Platelet-Transfusion Thresholds in Neonates</p>
 <dl class="summary"><dt>Found</dt><dd>New major bleeding or death: 26% with the higher platelet threshold (50) vs 19% with the lower (25).</dd><dt>Why it matters</dt><dd>Prophylactic platelet transfusion at a threshold of 25 ×10⁹/L is now preferred.</dd><dt>Limitation</dt><dd>Only babies with severe thrombocytopenia were included.</dd></dl>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1807320" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1807320" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/30387697/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 436 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa1807320" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1807320" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/30387697/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/30387697/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-maroon" id="phototherapy-morris" data-core="1" data-year="2008" data-cites="0">
+<article class="trial c-maroon" id="phototherapy-morris" data-core="1" data-year="2008">
 <div class="trial-head"><h3><a href="#phototherapy-morris">NICHD phototherapy</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Morris et al. · NEJM · 2008</p>
+<p class="meta">Morris et al. · NEJM · 2008 · <span class="size">1,974 babies</span></p>
 <p class="compared">Aggressive vs conservative phototherapy, extremely low birth weight</p>
 <p class="ptitle">Aggressive vs. conservative phototherapy for infants with extremely low birth weight</p>
 <dl class="summary"><dt>Found</dt><dd>Death or neurodevelopmental impairment: 52% with aggressive vs 55% with conservative phototherapy (not significant). Impairment alone: 26% vs 30%.</dd><dt>Why it matters</dt><dd>Earlier phototherapy reduces impairment in extremely low birth weight babies.</dd><dt>Limitation</dt><dd>Possible higher mortality with aggressive phototherapy in babies of 501–750 g (39% vs 34%).</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2821221/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa0803024" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/18971491/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span></span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2821221/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa0803024" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/18971491/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/18971491/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-maroon" id="pint" data-core="0" data-year="2006" data-cites="484">
+<article class="trial c-maroon" id="pint" data-core="0" data-year="2006">
 <div class="trial-head"><h3><a href="#pint">PINT</a></h3></div>
-<p class="meta">Kirpalani et al. · J Pediatr · 2006</p>
+<p class="meta">Kirpalani et al. · J Pediatr · 2006 · <span class="size">451 babies</span></p>
 <p class="compared">Low vs high haemoglobin transfusion thresholds, &lt;1000 g</p>
 <p class="ptitle">The Premature Infants in Need of Transfusion (PINT) study: a randomized, controlled trial of a restrictive (low) versus liberal (high) transfusion threshold for extremely low birth weight infants</p>
 <dl class="summary"><dt>Found</dt><dd>Death or severe morbidity: 74.0% with the low haemoglobin threshold vs 69.7% with the high (not significant). Fewer babies were transfused with the low threshold.</dd><dt>Why it matters</dt><dd>The first large trial to support restrictive transfusion thresholds.</dd><dt>Limitation</dt><dd>Smaller than the later TOP and ETTNO trials.</dd></dl><p class="lineage"><span><b>Led to</b> <a href="#top">TOP</a>, <a href="#ettno">ETTNO</a></span></p>
-<div class="links"><a class="btn primary" href="https://doi.org/10.1016/j.jpeds.2006.05.011" rel="noopener">Abstract · J Pediatr</a></div>
-<div class="foot"><span class="access paywalled">Subscription needed for the full text</span><span>Cited 484 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://doi.org/10.1016/j.jpeds.2006.05.011" rel="noopener">Abstract · J Pediatr</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/16939737/">Copy PubMed link</button></div>
+<div class="foot"><span class="access paywalled">Subscription needed for the full text</span></div>
 </article>
 </div>
 </div></section>
@@ -167,28 +180,31 @@
 <h3>Platelet transfusion thresholds for thrombocytopenic infants</h3>
 <p class="meta">Chotas et al. · 2026 · CD015341</p>
 <dl class="summary"><dt>Found</dt><dd>Higher platelet transfusion thresholds showed no benefit for death or bleeding, and lower thresholds substantially reduce transfusions. Three studies.</dd><dt>Why it matters</dt><dd>Supports restrictive platelet transfusion thresholds, as in PlaNeT-2.</dd><dt>Limitation</dt><dd>Only three studies, all unblinded, with moderate to very low certainty.</dd></dl>
-<div class="links"><a class="btn" href="https://doi.org/10.1002/14651858.CD015341.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/42165287/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn" href="https://doi.org/10.1002/14651858.CD015341.pub2" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/42165287/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/42165287/">Copy PubMed link</button></div>
 </li>
 <li class="review c-maroon" id="cd003308">
 <h3>High- versus low-dose phototherapy for neonatal jaundice</h3>
 <p class="meta">Lai et al. · 2026 · CD003308</p>
 <dl class="summary"><dt>Found</dt><dd>High-dose phototherapy lowers bilirubin a little faster (by 22.76 µmol/L at 24 hours), but its effect on cerebral palsy and death is uncertain. 41 studies, 6927 babies.</dd><dt>Why it matters</dt><dd>Higher-intensity phototherapy reduces bilirubin faster, but better outcomes have not been shown.</dd><dt>Limitation</dt><dd>Low to very low certainty, with high heterogeneity; no study assessed kernicterus.</dd></dl>
-<div class="links"><a class="btn" href="https://doi.org/10.1002/14651858.CD003308.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/41784088/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn" href="https://doi.org/10.1002/14651858.CD003308.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/41784088/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/41784088/">Copy PubMed link</button></div>
 </li>
 <li class="review c-maroon" id="cd000512">
 <h3>Low versus high haemoglobin concentration threshold for blood transfusion for preventing morbidity and mortality in very low birthweight infants</h3>
 <p class="meta">Andersen et al. · 2025 · CD000512</p>
 <dl class="summary"><dt>Found</dt><dd>Restrictive and liberal haemoglobin thresholds give similar rates of death or impairment at 18–26 months (RR 1.02; high certainty), with about one fewer transfusion per baby.</dd><dt>Why it matters</dt><dd>Supports restrictive transfusion thresholds in very low birth weight babies.</dd><dt>Limitation</dt><dd>Thresholds lower than those tested have not been evaluated.</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12696806/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD000512.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/41378676/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12696806/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD000512.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/41378676/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/41378676/">Copy PubMed link</button></div>
 </li>
 </ul>
 </div></section>
-<section class="band"><div class="wrap"><nav class="pager" aria-label="Other topics"><a class="prev" href="cardiovascular.html"><small>Previous topic</small><span>PDA &amp; circulation</span></a><a class="next" href="infection.html"><small>Next topic</small><span>Infection &amp; sepsis</span></a></nav></div></section>
+<section class="band"><div class="wrap">
+<p class="suggest-line">Spotted an error, or a trial that should be here? <a href="../suggest.html?topic=blood">Tell us</a></p>
+<nav class="pager" aria-label="Other topics"><a class="prev" href="cardiovascular.html"><small>Previous topic</small><span>PDA &amp; circulation</span></a><a class="next" href="infection.html"><small>Next topic</small><span>Infection &amp; sepsis</span></a></nav></div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
 </div></footer>
-<script src="../assets/js/app.js?v=6dceecb10c" defer></script>
+<script src="../data/site-data.js?v=eb1ee09c17"></script>
+<script src="../assets/js/app.js?v=eb1ee09c17" defer></script>
 </body>
 </html>

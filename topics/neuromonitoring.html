@@ -33,7 +33,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=6dceecb10c">
+<link rel="stylesheet" href="../assets/css/style.css?v=eb1ee09c17">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -92,8 +92,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
-<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a></nav>
+<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a><a href="../suggest.html">Suggest</a></nav>
 </div></header>
+<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
 <main id="main">
 <section class="topic-hero c-blue"><div class="wrap">
 <p class="crumb"><a href="../index.html">All topics</a></p>
@@ -106,26 +119,26 @@
 </div></section>
 <section class="band"><div class="wrap">
 <div class="toolbar"><div></div>
-<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
 </div>
 <div class="cards" id="cards">
-<article class="trial c-blue" id="safeboosc-iii" data-core="1" data-year="2023" data-cites="112">
+<article class="trial c-blue" id="safeboosc-iii" data-core="1" data-year="2023">
 <div class="trial-head"><h3><a href="#safeboosc-iii">SafeBoosC III</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Hansen et al. · NEJM · 2023</p>
+<p class="meta">Hansen et al. · NEJM · 2023 · <span class="size">1,601 babies</span></p>
 <p class="compared">Cerebral oximetry-guided care vs usual care, &lt;28 weeks</p>
 <p class="ptitle">Cerebral Oximetry Monitoring in Extremely Preterm Infants</p>
 <dl class="summary"><dt>Found</dt><dd>Death or severe brain injury at 36 weeks: 35.2% with cerebral oximetry vs 34.0% with usual care.</dd><dt>Why it matters</dt><dd>Routine cerebral oximetry in the first 72 hours is not recommended for extremely preterm babies.</dd><dt>Limitation</dt><dd>Unblinded, and the effect depends on how clinicians respond to the readings.</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="#safeboosc-ii">SafeBoosC II</a></span></p>
-<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa2207554" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2207554" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37075142/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 112 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa2207554" rel="noopener">PDF · NEJM</a><a class="btn" href="https://doi.org/10.1056/NEJMoa2207554" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/37075142/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/37075142/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-blue" id="safeboosc-ii" data-core="1" data-year="2015" data-cites="262">
+<article class="trial c-blue" id="safeboosc-ii" data-core="1" data-year="2015">
 <div class="trial-head"><h3><a href="#safeboosc-ii">SafeBoosC II</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Hyttel-Sorensen et al. · BMJ · 2015</p>
+<p class="meta">Hyttel-Sorensen et al. · BMJ · 2015 · <span class="size">166 babies</span></p>
 <p class="compared">Cerebral NIRS plus a treatment guideline vs blinded NIRS, &lt;28 weeks</p>
 <p class="ptitle">Cerebral near infrared spectroscopy oximetry in extremely preterm infants: phase II randomised clinical trial</p>
 <dl class="summary"><dt>Found</dt><dd>Time with low or high brain oxygen fell by 58% with NIRS and a treatment guideline (median 36.1 vs 81.3 %hours).</dd><dt>Why it matters</dt><dd>Showed brain oxygen can be stabilised, which led to SafeBoosC III.</dd><dt>Limitation</dt><dd>A phase II trial with a physiological outcome, not powered for clinical outcomes.</dd></dl><p class="lineage"><span><b>Led to</b> <a href="#safeboosc-iii">SafeBoosC III</a></span></p><p class="ptitle" style="font-style:normal">CC BY-NC 4.0.</p>
-<div class="links"><a class="btn primary" href="../pdfs/safeboosc-ii.pdf">PDF</a><a class="btn" href="https://doi.org/10.1136/bmj.g7635" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/25569128/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access open">Open access: PDF kept here</span><span>Cited 262 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="../pdfs/safeboosc-ii.pdf">PDF</a><a class="btn" href="https://doi.org/10.1136/bmj.g7635" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/25569128/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/25569128/">Copy PubMed link</button></div>
+<div class="foot"><span class="access open">Open access: PDF kept here</span></div>
 </article>
 </div>
 </div></section>
@@ -136,16 +149,19 @@
 <h3>Cerebral near-infrared spectroscopy monitoring for prevention of death or neurodevelopmental disability in very preterm infants</h3>
 <p class="meta">Bodrero et al. · 2026 · CD011506</p>
 <dl class="summary"><dt>Found</dt><dd>Cerebral NIRS likely makes little or no difference to mortality (RR 0.99) or major brain injury (RR 0.99). Five trials, 2415 babies.</dd><dt>Why it matters</dt><dd>Routine cerebral NIRS monitoring is not supported for very preterm babies.</dd><dt>Limitation</dt><dd>The effect on neurodevelopment is very uncertain, with data from one small study.</dd></dl>
-<div class="links"><a class="btn" href="https://doi.org/10.1002/14651858.CD011506.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/41498617/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn" href="https://doi.org/10.1002/14651858.CD011506.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/41498617/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/41498617/">Copy PubMed link</button></div>
 </li>
 </ul>
 </div></section>
-<section class="band"><div class="wrap"><nav class="pager" aria-label="Other topics"><a class="prev" href="neuro.html"><small>Previous topic</small><span>Neuroprotection &amp; HIE</span></a><a class="next" href="rop.html"><small>Next topic</small><span>Retinopathy of prematurity</span></a></nav></div></section>
+<section class="band"><div class="wrap">
+<p class="suggest-line">Spotted an error, or a trial that should be here? <a href="../suggest.html?topic=neuromonitoring">Tell us</a></p>
+<nav class="pager" aria-label="Other topics"><a class="prev" href="neuro.html"><small>Previous topic</small><span>Neuroprotection &amp; HIE</span></a><a class="next" href="rop.html"><small>Next topic</small><span>Retinopathy of prematurity</span></a></nav></div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
 </div></footer>
-<script src="../assets/js/app.js?v=6dceecb10c" defer></script>
+<script src="../data/site-data.js?v=eb1ee09c17"></script>
+<script src="../assets/js/app.js?v=eb1ee09c17" defer></script>
 </body>
 </html>

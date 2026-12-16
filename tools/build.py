@@ -191,15 +191,32 @@ def head(title, desc, root, path_for_canonical):
 
 def topbar(root, current):
     links = [("index.html", "Topics", "home"), ("must-know.html", "Must-know", "must"),
-             ("about.html", "About", "about"), ("share.html", "Share", "share")]
+             ("about.html", "About", "about"), ("share.html", "Share", "share"), ("suggest.html", "Suggest", "suggest")]
     current_attr = ' aria-current="page"'
     nav = "".join(
         f'<a href="{root}{href}"{current_attr if key == current else ""}>{label}</a>'
         for href, label, key in links)
-    return f"""<header class="topbar"><div class="wrap">
+    bar = f"""<header class="topbar"><div class="wrap">
 <a class="brand" href="{root}index.html"><img src="{root}assets/img/icon.svg" alt="">{e(SITE['title'])}</a>
 <nav class="nav" aria-label="Site">{nav}</nav>
 </div></header>
+"""
+    if current == "home":
+        return bar  # the home page has its own large search box
+    # Every other page: Back, Home and a search box; results replace the page while a search is typed
+    return bar + f"""<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="{root}index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
 """
 
 
@@ -208,7 +225,8 @@ def footer(root, scripts=""):
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated {e(SITE['updated'])} · <a href="{root}about.html">About</a> · <a href="{root}share.html">QR code</a></p>
 </div></footer>
-{scripts}<script src="{root}assets/js/app.js?v={VER}" defer></script>
+{scripts}<script src="{root}data/site-data.js?v={VER}"></script>
+<script src="{root}assets/js/app.js?v={VER}" defer></script>
 </body>
 </html>
 """
@@ -288,19 +306,27 @@ def trial_card(t, root):
     if later:
         lineage.append('<span><b>Led to</b> ' + ", ".join(tlink(o) for o in later) + "</span>")
     lineage = f'<p class="lineage">{"".join(lineage)}</p>' if lineage else ""
-    cites = f"Cited {t['citations']:,} times (Crossref)" if t.get("citations") else ""
     note = f'<p class="ptitle" style="font-style:normal">{e(t["licenceNote"])}</p>' if t.get("licenceNote") and t["access"] == "open" else ""
     badge = '<span class="badge must">Must-know</span>' if t.get("core") else ""
-    return f"""<article class="trial c-{e(sec['colour'])}" id="{e(t['id'])}" data-core="{1 if t.get('core') else 0}" data-year="{t['year']}" data-cites="{t.get('citations') or 0}">
+    size = f'<span class="size">{e(t["size"])}</span>' if t.get("size") else ""
+    return f"""<article class="trial c-{e(sec['colour'])}" id="{e(t['id'])}" data-core="{1 if t.get('core') else 0}" data-year="{t['year']}">
 <div class="trial-head"><h3><a href="#{e(t['id'])}">{e(t['name'])}</a></h3>{badge}</div>
-<p class="meta">{e(meta)}</p>
+<p class="meta">{e(meta)}{' · ' if size else ''}{size}</p>
 <p class="compared">{e(t['compared'])}</p>
 <p class="ptitle">{e(t['title'])}</p>
 {summary}{lineage}{note}
-<div class="links">{''.join(links)}</div>
-<div class="foot"><span class="access {e(t['access'])}">{ACCESS[t['access']]}</span><span>{e(cites)}</span></div>
+<div class="links">{''.join(links)}{copy_button(t)}</div>
+<div class="foot"><span class="access {e(t['access'])}">{ACCESS[t['access']]}</span></div>
 </article>
 """
+
+
+def copy_button(o):
+    """Copies the paper's public PubMed address, so it can be sent on without the site's access code."""
+    if not o.get("pmid"):
+        return ""
+    url = f"https://pubmed.ncbi.nlm.nih.gov/{o['pmid']}/"
+    return f'<button class="btn copy" type="button" data-copy="{e(url)}">Copy PubMed link</button>'
 
 
 def review_item(r, root):
@@ -321,7 +347,7 @@ def review_item(r, root):
 <h3>{e(r['title'])}</h3>
 <p class="meta">{e(meta)}</p>
 {summary}
-<div class="links">{''.join(links)}</div>
+<div class="links">{''.join(links)}{copy_button(r)}</div>
 </li>
 """
 
@@ -379,7 +405,7 @@ def build_index():
 </div></section>
 </main>
 """
-    page += footer(root, f'<script src="data/site-data.js?v={VER}"></script>\n')
+    page += footer(root)
     write("index.html", page)
 
 
@@ -421,11 +447,11 @@ def build_topics():
 <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
 <button class="chip" type="button" data-filter="core" aria-pressed="false">Must-know</button>
 </div>
-<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
 </div>"""
         else:
             chips = """<div class="toolbar"><div></div>
-<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
 </div>"""
         page = head(s["name"], f"{s['name']}: {s['blurb']} Landmark neonatal trials and Cochrane reviews.", root, f"topics/{s['id']}.html")
         page += topbar(root, "")
@@ -444,7 +470,9 @@ def build_topics():
 <div class="cards" id="cards">
 {''.join(trial_card(t, root) for t in ts)}</div>
 </div></section>
-{reviews_html}<section class="band"><div class="wrap">{pager}</div></section>
+{reviews_html}<section class="band"><div class="wrap">
+<p class="suggest-line">Spotted an error, or a trial that should be here? <a href="../suggest.html?topic={e(s['id'])}">Tell us</a></p>
+{pager}</div></section>
 </main>
 """
         page += footer(root)
@@ -463,12 +491,34 @@ def build_must_know():
             for t in ts)
         groups.append(f'<div class="mk-group c-{e(s["colour"])}" style="--c:var(--{e(s["colour"])})"><h2>{e(s["name"])}</h2><table class="mk-table"><tbody>{rows}</tbody></table></div>')
     n = sum(t.get("core") for t in TRIALS)
+    # "Start here": a short reading order for someone new to the unit, following the baby from before birth
+    start = []
+    for i, tid in enumerate(SITE.get("startHere") or [], 1):
+        t = TRIAL.get(tid)
+        if not t:
+            continue
+        s = SEC[t["section"]]
+        why = (t.get("summary") or {}).get("bottomLine") or t["compared"]
+        start.append(f'<li class="c-{e(s["colour"])}"><span class="sh-n">{i}</span><div>'
+                     f'<a class="sh-name" href="topics/{e(s["id"])}.html#{e(t["id"])}">{e(t["name"])}</a> '
+                     f'<span class="y">{e(t["journal"])} {t["year"]}</span>'
+                     f'<p class="sh-topic">{e(s["name"])}</p><p>{e(why)}</p></div></li>')
+    start_html = ""
+    if start:
+        start_html = f"""<section class="band"><div class="wrap">
+<div class="section-head"><h2>Start here</h2></div>
+<p class="sh-intro">New to the unit? Read these {len(start)} in order. They follow the baby from before birth to discharge.</p>
+<ol class="start-here">{''.join(start)}</ol>
+</div></section>
+"""
     page = head("Must-know trials", "The neonatal trials every trainee should know, on one page.", root, "must-know.html")
     page += topbar(root, "must")
     page += f"""<main id="main">
 <section class="page-hero"><div class="wrap"><h1>The must-know list</h1>
-<p>Oldest first within each topic. Tap a name for the full card and links. The page prints cleanly as a handout.</p></div></section>
-<section class="band"><div class="wrap">{''.join(groups)}</div></section>
+<p>Start with the reading order below, then the full list by topic. Tap a name for the full card and links.</p></div></section>
+{start_html}<section class="band" style="padding-top:0"><div class="wrap">
+<div class="section-head"><h2>All must-know trials, by topic</h2></div>
+{''.join(groups)}</div></section>
 </main>
 """
     page += footer(root)
@@ -493,7 +543,11 @@ def build_about():
 <li><span class="access paywalled">Subscription needed.</span> The full text needs a subscription. Try the hospital library or your college access; the abstract is always free on PubMed.</li>
 </ul>
 <h2>Where the numbers come from</h2>
-<p>Citation counts are from Crossref and were taken in {e(SITE['updated'])}; they run lower than Google Scholar's and only rank papers against each other. Free-access status comes from PubMed Central and each journal's own policy. Cochrane reviews are the latest version indexed in PubMed when the site was updated.</p>
+<p>Each trial's size, results and the Cochrane review findings come from the paper's abstract on PubMed. Free-access status comes from PubMed Central and each journal's own policy. Cochrane reviews are the latest version indexed in PubMed when the site was updated.</p>
+<h2>Sharing a paper</h2>
+<p>The <b>Copy PubMed link</b> button on each trial and review copies the paper's public PubMed address, which anyone can open without the access code.</p>
+<h2>Suggest a trial or report an error</h2>
+<p>Use the <a href="suggest.html">Suggest</a> page. It opens an email with your message ready to send.</p>
 <h2>Adding or changing a trial</h2>
 <p>Everything on the site comes from one file, <code>data/trials.json</code>. Edit it and run <code>python3 tools/build.py</code> to rebuild every page. The README in the repository has the details.</p>
 <h2>Please note</h2>
@@ -530,6 +584,48 @@ def build_share():
     write("share.html", page)
 
 
+def build_suggest():
+    """A form that opens the visitor's email app with the message ready to send. The address is kept in
+    the data file only in encoded form ("contactKey"), and is decoded in the browser when Send is pressed,
+    so it never appears on the page."""
+    root = "./"
+    key = SITE.get("contactKey") or ""
+    names = sorted({t["name"] for t in TRIALS} | {r["title"] for r in REVIEWS})
+    options = "".join(f'<option value="{e(n)}"></option>' for n in names)
+    topics = "".join(f'<option value="{e(s["id"])}">{e(s["name"])}</option>' for s in SECTIONS)
+    page = head("Suggest a trial", "Suggest a trial for the Neonatal Landmark Trials site, or report an error.", root, "suggest.html")
+    page += topbar(root, "suggest")
+    page += f"""<main id="main">
+<section class="page-hero"><div class="wrap"><h1>Suggest a trial or report an error</h1>
+<p>Know a trial that belongs here, or spotted something wrong? Fill this in and press Send: your email app opens with the message ready to go.</p></div></section>
+<section class="band"><div class="wrap">
+<form class="suggest" id="suggest" data-k="{e(key)}" novalidate>
+<fieldset class="choice"><legend>What would you like to do?</legend>
+<label><input type="radio" name="kind" value="suggest" checked> Suggest a trial</label>
+<label><input type="radio" name="kind" value="error"> Report an error or something out of date</label>
+</fieldset>
+<label for="s-paper"><span data-for="suggest">Which trial?</span><span data-for="error" hidden>Which trial, review or page?</span></label>
+<input id="s-paper" name="paper" list="s-names" autocomplete="off" placeholder="e.g. the trial's name or acronym">
+<datalist id="s-names">{options}</datalist>
+<p class="err" id="s-paper-err" hidden>Please say which trial or page you mean.</p>
+<label for="s-topic">Topic <span class="opt">(optional)</span></label>
+<select id="s-topic" name="topic"><option value="">Not sure</option>{topics}</select>
+<label for="s-link">PubMed link, PMID or DOI <span class="opt">(if you have it)</span></label>
+<input id="s-link" name="link" autocomplete="off" inputmode="url">
+<label for="s-why"><span data-for="suggest">Why should it be here?</span><span data-for="error" hidden>What needs changing?</span></label>
+<textarea id="s-why" name="why" rows="5"></textarea>
+<label for="s-name">Your name <span class="opt">(optional)</span></label>
+<input id="s-name" name="name" autocomplete="name">
+<div class="links" style="margin-top:18px"><button class="btn primary" type="submit">Send</button></div>
+<p class="hint">If nothing opens, your device has no email app set up.</p>
+</form>
+</div></section>
+</main>
+"""
+    page += footer(root)
+    write("suggest.html", page)
+
+
 def build_404():
     root = BASE_PATH
     page = head("Page not found", "This page does not exist.", root, "404.html")
@@ -554,7 +650,7 @@ def build_data_js():
 
 
 def build_meta_files():
-    pages = ["", "must-know.html", "about.html", "share.html"] + [f"topics/{s['id']}.html" for s in SECTIONS]
+    pages = ["", "must-know.html", "about.html", "share.html", "suggest.html"] + [f"topics/{s['id']}.html" for s in SECTIONS]
     today = date.today().isoformat()
     urls = "".join(f"  <url><loc>{e(BASE + p)}</loc><lastmod>{today}</lastmod></url>\n" for p in pages)
     if GATE:
@@ -578,7 +674,7 @@ def build_meta_files():
         ],
     }
     write("manifest.webmanifest", json.dumps(manifest, indent=2) + "\n")
-    precache = ["./", "index.html", "must-know.html", "about.html", "share.html",
+    precache = ["./", "index.html", "must-know.html", "about.html", "share.html", "suggest.html",
                 "assets/css/style.css?v=" + VER, "assets/js/app.js?v=" + VER, "data/site-data.js?v=" + VER,
                 "assets/img/icon.svg", "assets/img/favicon-32.png", "qr/qr-code.svg",
                 "assets/fonts/cormorant-garamond.woff2", "assets/fonts/dm-sans.woff2", "assets/fonts/dm-mono.woff2"] + [f"topics/{s['id']}.html" for s in SECTIONS]
@@ -634,9 +730,25 @@ def remove_code():
     print("Access code removed. Rebuilding…")
 
 
+def set_contact(addr):
+    """Where the Suggest page's emails go. Stored reversed and base64-encoded, never as plain text."""
+    import base64
+    addr = addr.strip()
+    if "@" not in addr or " " in addr:
+        raise SystemExit("That doesn't look like an email address.")
+    path = os.path.join(ROOT, "data", "trials.json")
+    data = json.load(open(path, encoding="utf-8"))
+    data["site"]["contactKey"] = base64.b64encode(addr[::-1].encode()).decode()
+    json.dump(data, open(path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print("Contact address updated. Rebuilding…")
+
+
 if __name__ == "__main__":
     import subprocess
     import sys
+    if len(sys.argv) >= 3 and sys.argv[1] == "--set-contact":
+        set_contact(sys.argv[2])
+        raise SystemExit(subprocess.call([sys.executable, os.path.abspath(__file__)]))
     if len(sys.argv) >= 3 and sys.argv[1] == "--set-code":
         set_code(sys.argv[2])
         raise SystemExit(subprocess.call([sys.executable, os.path.abspath(__file__)]))
@@ -648,6 +760,7 @@ if __name__ == "__main__":
     build_must_know()
     build_about()
     build_share()
+    build_suggest()
     build_404()
     build_data_js()
     build_meta_files()

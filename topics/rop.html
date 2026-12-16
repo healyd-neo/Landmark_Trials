@@ -33,7 +33,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="../assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=6dceecb10c">
+<link rel="stylesheet" href="../assets/css/style.css?v=eb1ee09c17">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -92,8 +92,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="">Neonatal Landmark Trials</a>
-<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a></nav>
+<nav class="nav" aria-label="Site"><a href="../index.html">Topics</a><a href="../must-know.html">Must-know</a><a href="../about.html">About</a><a href="../share.html">Share</a><a href="../suggest.html">Suggest</a></nav>
 </div></header>
+<div class="subbar"><div class="wrap">
+<button class="navbtn" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<a class="navbtn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<form class="mini-search" role="search" onsubmit="return false">
+<label class="sr-only" for="q">Search trials, drugs and topics</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search trials" enterkeyhint="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</form>
+</div></div>
+<section class="band" id="results" hidden><div class="wrap">
+<div class="section-head"><h2>Results</h2><p id="results-count" aria-live="polite"></p></div>
+<ul class="results-list" id="results-list"></ul>
+</div></section>
 <main id="main">
 <section class="topic-hero c-olive"><div class="wrap">
 <p class="crumb"><a href="../index.html">All topics</a></p>
@@ -106,35 +119,35 @@
 </div></section>
 <section class="band"><div class="wrap">
 <div class="toolbar"><div></div>
-<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cited">Most cited</option></select></label>
+<label class="sort">Sort <select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
 </div>
 <div class="cards" id="cards">
-<article class="trial c-olive" id="beat-rop" data-core="1" data-year="2011" data-cites="1279">
+<article class="trial c-olive" id="beat-rop" data-core="1" data-year="2011">
 <div class="trial-head"><h3><a href="#beat-rop">BEAT-ROP</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">Mintz-Hittner et al. · NEJM · 2011</p>
+<p class="meta">Mintz-Hittner et al. · NEJM · 2011 · <span class="size">150 babies</span></p>
 <p class="compared">Intravitreal bevacizumab vs laser for zone I or posterior zone II stage 3+ ROP</p>
 <p class="ptitle">Efficacy of intravitreal bevacizumab for stage 3+ retinopathy of prematurity</p>
 <dl class="summary"><dt>Found</dt><dd>ROP recurrence: 4% of eyes with bevacizumab vs 22% with laser. The benefit was significant for zone I disease, not zone II.</dd><dt>Why it matters</dt><dd>Introduced anti-VEGF injection as a treatment for ROP, especially zone I disease.</dd><dt>Limitation</dt><dd>Too small to assess safety; long-term effects of anti-VEGF drugs are still uncertain.</dd></dl><p class="lineage"><span><b>Builds on</b> <a href="#etrop">ETROP</a></span></p>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3119530/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1007374" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/21323540/" rel="noopener">PubMed</a></div>
-<div class="foot"><span class="access free">Free to read</span><span>Cited 1,279 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3119530/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1056/NEJMoa1007374" rel="noopener">Article page</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/21323540/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/21323540/">Copy PubMed link</button></div>
+<div class="foot"><span class="access free">Free to read</span></div>
 </article>
-<article class="trial c-olive" id="etrop" data-core="1" data-year="2003" data-cites="1564">
+<article class="trial c-olive" id="etrop" data-core="1" data-year="2003">
 <div class="trial-head"><h3><a href="#etrop">ETROP</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">ETROP Cooperative Group · Arch Ophthalmol · 2003</p>
+<p class="meta">ETROP Cooperative Group · Arch Ophthalmol · 2003 · <span class="size">401 babies</span></p>
 <p class="compared">Early treatment of high-risk prethreshold ROP vs conventional management</p>
 <p class="ptitle">Revised indications for the treatment of retinopathy of prematurity: results of the early treatment for retinopathy of prematurity randomized trial</p>
 <dl class="summary"><dt>Found</dt><dd>Unfavourable visual acuity: 14.5% with early treatment vs 19.5%. Unfavourable structural outcome at 9 months: 9.1% vs 15.6%.</dd><dt>Why it matters</dt><dd>Defined type 1 ROP as the threshold for treatment, the basis of current practice.</dd><dt>Limitation</dt><dd>Early outcomes; whether the benefit lasts was reported in later follow-up.</dd></dl><p class="lineage"><span><b>Led to</b> <a href="#beat-rop">BEAT-ROP</a></span></p>
-<div class="links"><a class="btn primary" href="https://doi.org/10.1001/archopht.121.12.1684" rel="noopener">Abstract · Arch Ophthalmol</a></div>
-<div class="foot"><span class="access paywalled">Subscription needed for the full text</span><span>Cited 1,564 times (Crossref)</span></div>
+<div class="links"><a class="btn primary" href="https://doi.org/10.1001/archopht.121.12.1684" rel="noopener">Abstract · Arch Ophthalmol</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/14662586/">Copy PubMed link</button></div>
+<div class="foot"><span class="access paywalled">Subscription needed for the full text</span></div>
 </article>
-<article class="trial c-olive" id="stop-rop" data-core="1" data-year="2000" data-cites="0">
+<article class="trial c-olive" id="stop-rop" data-core="1" data-year="2000">
 <div class="trial-head"><h3><a href="#stop-rop">STOP-ROP</a></h3><span class="badge must">Must-know</span></div>
-<p class="meta">STOP-ROP Multicenter Study Group · Pediatrics · 2000</p>
+<p class="meta">STOP-ROP Multicenter Study Group · Pediatrics · 2000 · <span class="size">649 babies</span></p>
 <p class="compared">Supplemental oxygen (SpO₂ 96–99%) vs conventional (89–94%) for prethreshold ROP</p>
 <p class="ptitle">Supplemental Therapeutic Oxygen for Prethreshold Retinopathy Of Prematurity (STOP-ROP), a randomized, controlled trial. I: primary outcomes</p>
 <dl class="summary"><dt>Found</dt><dd>Progression to threshold ROP: 41% with supplemental oxygen vs 48% with conventional (not significant). Pneumonia or worse chronic lung disease: 13.2% vs 8.5%.</dd><dt>Why it matters</dt><dd>Extra oxygen does not treat ROP and harms the lungs.</dd><dt>Limitation</dt><dd>A hint of benefit came only from a post hoc subgroup without plus disease.</dd></dl><p class="lineage"><span><b>Led to</b> <a href="../topics/oxygen.html#support-oxygen">SUPPORT: oxygen targets</a>, <a href="../topics/oxygen.html#boost-ii">BOOST II (UK, Aus, NZ)</a></span></p>
-<div class="links"><a class="btn primary" href="https://doi.org/10.1542/peds.105.2.295" rel="noopener">Abstract · Pediatrics</a></div>
-<div class="foot"><span class="access paywalled">Subscription needed for the full text</span><span></span></div>
+<div class="links"><a class="btn primary" href="https://doi.org/10.1542/peds.105.2.295" rel="noopener">Abstract · Pediatrics</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/10654946/">Copy PubMed link</button></div>
+<div class="foot"><span class="access paywalled">Subscription needed for the full text</span></div>
 </article>
 </div>
 </div></section>
@@ -145,16 +158,19 @@
 <h3>Anti-vascular endothelial growth factor (VEGF) drugs for treatment of retinopathy of prematurity</h3>
 <p class="meta">Sankar et al. · 2018 · CD009734</p>
 <dl class="summary"><dt>Found</dt><dd>Bevacizumab or ranibizumab instead of laser did not reduce retinal detachment or recurrence overall. Recurrence was lower for zone I (RR 0.15) but higher for zone II (RR 2.53). Less very high myopia at 30 months (RR 0.06).</dd><dt>Why it matters</dt><dd>The evidence favours anti-VEGF mainly for zone I disease and is too weak to support routine use.</dd><dt>Limitation</dt><dd>Very low to low certainty, long-term systemic effects unknown, and published before the RAINBOW trial (2019).</dd></dl>
-<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6491066/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD009734.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/29308602/" rel="noopener">PubMed</a></div>
+<div class="links"><a class="btn primary" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6491066/pdf/" rel="noopener">PDF · PubMed Central</a><a class="btn" href="https://doi.org/10.1002/14651858.CD009734.pub3" rel="noopener">Cochrane Library</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/29308602/" rel="noopener">PubMed</a><button class="btn copy" type="button" data-copy="https://pubmed.ncbi.nlm.nih.gov/29308602/">Copy PubMed link</button></div>
 </li>
 </ul>
 </div></section>
-<section class="band"><div class="wrap"><nav class="pager" aria-label="Other topics"><a class="prev" href="neuromonitoring.html"><small>Previous topic</small><span>Brain monitoring</span></a><a class="next" href="follow-up.html"><small>Next topic</small><span>Long-term outcomes</span></a></nav></div></section>
+<section class="band"><div class="wrap">
+<p class="suggest-line">Spotted an error, or a trial that should be here? <a href="../suggest.html?topic=rop">Tell us</a></p>
+<nav class="pager" aria-label="Other topics"><a class="prev" href="neuromonitoring.html"><small>Previous topic</small><span>Brain monitoring</span></a><a class="next" href="follow-up.html"><small>Next topic</small><span>Long-term outcomes</span></a></nav></div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="../about.html">About</a> · <a href="../share.html">QR code</a></p>
 </div></footer>
-<script src="../assets/js/app.js?v=6dceecb10c" defer></script>
+<script src="../data/site-data.js?v=eb1ee09c17"></script>
+<script src="../assets/js/app.js?v=eb1ee09c17" defer></script>
 </body>
 </html>

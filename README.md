@@ -52,27 +52,35 @@ Each trial looks like this:
   "journal": "NEJM",
   "compared": "Nasal CPAP vs intubation at birth, 25–28 weeks",
   "keywords": "CPAP, intubation, mechanical ventilation, ventilation, ...",  // hidden; used only by the search
-  "citations": 1125,
+  "size": "610 babies",               // number randomised, from the abstract; shown on the card
   "access": "free",                   // "open", "free" or "paywalled"
   "pdf": null,                        // e.g. "pdfs/coin.pdf" when access is "open"
   "freeUrl": "https://www.nejm.org/doi/full/10.1056/NEJMoa072788",
   "freeLabel": "NEJM",
   "doi": "10.1056/NEJMoa072788",
   "pmid": "18272893",
-  "summary": {                        // optional; filled boxes appear on the card
-    "question": "", "population": "", "primaryOutcome": "", "result": "", "bottomLine": ""
-  }
+  "summary": {                        // shown on the card as Found / Why it matters / Limitation
+    "result": "...", "bottomLine": "...", "limitation": "..."
+  },
+  "leadsTo": ["optimist-a"]           // optional; later trials this one led to ("Builds on" is worked out)
 }
 ```
 
 Topics live in `"sections"`, and Cochrane reviews in `"reviews"`. A new topic gets its own page automatically.
 
-`"keywords"` (on trials, reviews and topics) are never shown, but the home-page search looks through them, so a search for "ventilation" finds COIN and SUPPORT. Separate them with commas. The search ignores capitals and accents, treats British and American spellings like haemorrhage/hemorrhage alike, matches the start of words, and treats "ventilated" and "ventilation" as the same.
+`"keywords"` (on trials, reviews and topics) are never shown, but the search box (on every page) looks through them, so a search for "ventilation" finds COIN and SUPPORT. Separate them with commas. The search ignores capitals and accents, treats British and American spellings like haemorrhage/hemorrhage alike, matches the start of words, and treats "ventilated" and "ventilation" as the same.
+
+**Start here.** The reading order at the top of the Must-know page is `"startHere"` in `"site"`: a list of trial ids, in order.
+
+**Suggest page.** The Suggest page opens the visitor's email app with their message addressed to you. The address is stored only in encoded form (`"contactKey"` in `"site"`) and decoded when Send is pressed, so it never appears on the page. To change it: `python3 tools/build.py --set-contact you@example.com`
+
+**Monthly link check.** On the 1st of each month, GitHub runs `tools/check_links.py`. It asks PubMed whether every PMID still exists and matches its paper, and asks PubMed Central whether each linked copy is public. If anything needs attention, it opens an issue on the repository, and GitHub emails you. To run it now: the repository's **Actions** tab → *Monthly link check* → *Run workflow*.
 
 ## PDFs
 
 - **Open licence (HELIX, SafeBoosC II, ELFIN):** the PDFs are kept in `pdfs/` and the card's button opens that copy.
 - **Free to read, publisher's copyright:** the button opens the PDF directly on PubMed Central or NEJM. The PDF isn't kept here.
+- **Full text but no PDF on PubMed Central** (some JAMA papers): `"pmcNoPdf": true` makes the button open the full-text page instead.
 - **Not yet public on PubMed Central:** a new Cochrane review can get a PubMed Central ID before its copy is released, and the link shows a 404 until then. Its ID is kept as `"pmcPending"` instead of `"pmc"`, so no PDF button is shown. Once the copy is public, rename `pmcPending` to `pmc` and set `freeUrl` to its PubMed Central page.
 - **Subscription papers:** the button opens the abstract on the journal's site, via the DOI.
 
@@ -86,7 +94,7 @@ To keep a copy of another openly licensed paper, save it as `pdfs/<trial id>.pdf
 ## Folder layout
 
 ```
-index.html, must-know.html, about.html, share.html, 404.html   generated pages
+index.html, must-know.html, about.html, share.html, suggest.html, 404.html   generated pages
 topics/                one generated page per topic
 data/trials.json       the master list (edit this)
 data/site-data.js      generated search data
@@ -97,6 +105,7 @@ pdfs/                  openly licensed PDFs
 qr/                    QR code (PNG and SVG)
 tools/build.py         rebuilds the pages (Python 3, no extra packages)
 tools/make_qr.py       rebuilds the QR code (needs: python3 -m pip install segno)
+tools/check_links.py   the monthly PubMed link check (run by .github/workflows/check-links.yml)
 sw.js, manifest.webmanifest   offline support and home-screen install
 ```
 
