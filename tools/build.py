@@ -238,9 +238,12 @@ def direct_pdf(t):
     if t.get("access") == "paywalled":
         return None, None
     if t.get("pmc"):
-        return f"https://pmc.ncbi.nlm.nih.gov/articles/{t['pmc']}/pdf/", "PubMed Central"
+        if t.get("pmcNoPdf"):
+            # PubMed Central has the full text as a web page only (some JAMA papers): /pdf/ gives a 404
+            return f"https://pmc.ncbi.nlm.nih.gov/articles/{t['pmc']}/", "Full text · PubMed Central"
+        return f"https://pmc.ncbi.nlm.nih.gov/articles/{t['pmc']}/pdf/", "PDF · PubMed Central"
     if t.get("journal") == "NEJM" and doi:
-        return f"https://www.nejm.org/doi/pdf/{doi}", "NEJM"
+        return f"https://www.nejm.org/doi/pdf/{doi}", "PDF · NEJM"
     return None, None
 
 
@@ -261,7 +264,7 @@ def trial_card(t, root):
         if local:
             links.append(f'<a class="btn primary" href="{root}{e(local)}">PDF</a>')
         elif direct:
-            links.append(f'<a class="btn primary" href="{e(direct)}" rel="noopener">PDF · {e(source)}</a>')
+            links.append(f'<a class="btn primary" href="{e(direct)}" rel="noopener">{e(source)}</a>')
         if t.get("doi"):
             links.append(f'<a class="btn" href="https://doi.org/{e(t["doi"])}" rel="noopener">Article page</a>')
         if t.get("pmid"):

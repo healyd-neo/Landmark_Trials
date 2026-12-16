@@ -269,7 +269,8 @@
     "result": "Death or BPD at 36 weeks: 63.7% with sustained inflation vs 59.2% with standard ventilation. Deaths in the first 48 hours: 7.4% vs 1.4%.",
     "bottomLine": "Sustained inflations are not recommended when resuscitating extremely preterm babies.",
     "limitation": "Stopped early because of the excess early deaths, which limits firm conclusions."
-   }
+   },
+   "pmcNoPdf": true
   },
   {
    "id": "premod",
@@ -332,7 +333,8 @@
     "bottomLine": "Cord milking is not recommended for babies born below 28 weeks.",
     "limitation": "Stopped early for a safety signal, so the analyses are post hoc."
    },
-   "short": "PREMOD2"
+   "short": "PREMOD2",
+   "pmcNoPdf": true
   },
   {
    "id": "coin",
@@ -459,7 +461,8 @@
     "result": "Death or BPD: 43.6% with minimally invasive surfactant vs 49.6% with sham (not significant). BPD among survivors: 37.3% vs 45.3%.",
     "bottomLine": "Supports less invasive surfactant for babies on CPAP who need surfactant.",
     "limitation": "The primary outcome was not significant, though the confidence interval includes a worthwhile benefit."
-   }
+   },
+   "pmcNoPdf": true
   },
   {
    "id": "video-laryngoscopy",
@@ -1205,7 +1208,8 @@
     "result": "Death or disability at 24 months: 44.4% with liberal thresholds vs 42.9% with restrictive (not significant).",
     "bottomLine": "With TOP, showed restrictive transfusion thresholds are safe for extremely low birth weight babies.",
     "limitation": "Haematocrit was only 3 percentage points higher with liberal thresholds."
-   }
+   },
+   "pmcNoPdf": true
   },
   {
    "id": "pint",
