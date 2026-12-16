@@ -73,6 +73,7 @@ Topics live in `"sections"`, and Cochrane reviews in `"reviews"`. A new topic ge
 
 - **Open licence (HELIX, SafeBoosC II, ELFIN):** the PDFs are kept in `pdfs/` and the card's button opens that copy.
 - **Free to read, publisher's copyright:** the button opens the PDF directly on PubMed Central or NEJM. The PDF isn't kept here.
+- **Not yet public on PubMed Central:** a new Cochrane review can get a PubMed Central ID before its copy is released, and the link shows a 404 until then. Its ID is kept as `"pmcPending"` instead of `"pmc"`, so no PDF button is shown. Once the copy is public, rename `pmcPending` to `pmc` and set `freeUrl` to its PubMed Central page.
 - **Subscription papers:** the button opens the abstract on the journal's site, via the DOI.
 
 To keep a copy of another openly licensed paper, save it as `pdfs/<trial id>.pdf`, set its `"access"` to `"open"` in `data/trials.json`, and run `python3 tools/build.py`. Don't put publisher-copyright PDFs in a public repository: anyone with a file's address can download it, whatever the access code.
