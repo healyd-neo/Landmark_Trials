@@ -110,9 +110,9 @@
   {
    "id": "neuro",
    "name": "Neuroprotection & HIE",
-   "blurb": "Therapeutic hypothermia and erythropoietin.",
-   "story": "CoolCap, the NICHD trial and TOBY established cooling for moderate to severe HIE, and TOBY's follow-up showed the benefit lasts into childhood. Cooling longer or deeper did not help, HELIX found cooling increased deaths in low- and middle-income countries, and HEAL found erythropoietin added nothing. PENUT tested erythropoietin for preterm brain protection, also without benefit.",
-   "keywords": "neurology, brain, neuroprotection, hypoxic ischaemic encephalopathy, HIE, neonatal encephalopathy, perinatal asphyxia, birth asphyxia, therapeutic hypothermia, cooling, erythropoietin, EPO, cerebral palsy, neurodevelopment",
+   "blurb": "Encephalopathy grading, therapeutic hypothermia and erythropoietin.",
+   "story": "Sarnat and Sarnat's 1976 study gave the mild, moderate and severe grades of encephalopathy still used to choose babies for cooling. CoolCap, the NICHD trial and TOBY established cooling for moderate to severe HIE, and TOBY's follow-up showed the benefit lasts into childhood. Cooling longer or deeper did not help, HELIX found cooling increased deaths in low- and middle-income countries, and HEAL found erythropoietin added nothing. PENUT tested erythropoietin for preterm brain protection, also without benefit.",
+   "keywords": "neurology, brain, neuroprotection, hypoxic ischaemic encephalopathy, HIE, neonatal encephalopathy, perinatal asphyxia, birth asphyxia, therapeutic hypothermia, cooling, erythropoietin, EPO, cerebral palsy, neurodevelopment, Sarnat, encephalopathy grading, staging",
    "colour": "navy"
   },
   {
@@ -1360,6 +1360,41 @@
    },
    "short": "Kaufman",
    "size": "100 babies"
+  },
+  {
+   "id": "sarnat-1976",
+   "name": "Sarnat & Sarnat",
+   "section": "neuro",
+   "core": true,
+   "title": "Neonatal encephalopathy following fetal distress: a clinical and electroencephalographic study",
+   "firstAuthor": "Sarnat & Sarnat",
+   "year": 1976,
+   "journal": "Arch Neurol",
+   "compared": "Not a trial: clinical signs and EEG followed after perinatal asphyxia, over 36 weeks",
+   "keywords": "Sarnat staging, Sarnat stage, Sarnat score, modified Sarnat, encephalopathy grading, encephalopathy staging, grading, staging, mild moderate severe, hypoxic ischaemic encephalopathy, HIE, neonatal encephalopathy, perinatal asphyxia, birth asphyxia, fetal distress, EEG, electroencephalogram, seizures, neurological examination, hypotonia, tone, prognosis, cooling eligibility, term",
+   "citations": null,
+   "access": "paywalled",
+   "licenceNote": "",
+   "pdf": null,
+   "freeUrl": null,
+   "freeLabel": null,
+   "doi": "10.1001/archneur.1976.00500100030012",
+   "pmid": "987769",
+   "pmc": null,
+   "summary": {
+    "question": "",
+    "population": "",
+    "primaryOutcome": "",
+    "result": "Described three stages of encephalopathy after asphyxia. Stage 1: hyperalert, lasting under 24 hours, normal EEG. Stage 2: obtunded and hypotonic with seizures. Stage 3: stuporous and flaccid with brainstem and autonomic function suppressed, and a flat or near-flat EEG. Babies who never reached stage 3 and were in stage 2 for under 5 days seemed normal later in infancy; stage 2 lasting over 7 days, or an EEG that did not return to normal, went with later impairment or death.",
+    "bottomLine": "The origin of mild, moderate and severe HIE. A modified version of its staging is still used to decide which babies are cooled, as in the NICHD trial.",
+    "limitation": "Only 21 babies, followed only into infancy, and the stages were described in these same babies rather than tested in a new group."
+   },
+   "short": "Sarnat",
+   "leadsTo": [
+    "nichd-cooling"
+   ],
+   "size": "21 babies",
+   "groupAuthor": true
   },
   {
    "id": "nichd-cooling",
