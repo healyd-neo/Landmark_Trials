@@ -12,6 +12,7 @@ import html
 import json
 import hashlib
 import os
+import re
 from datetime import date
 from urllib.parse import urlparse
 
@@ -547,7 +548,7 @@ def build_about():
 <h2>Sharing a paper</h2>
 <p>The <b>Copy PubMed link</b> button on each trial and review copies the paper's public PubMed address, which anyone can open without the access code.</p>
 <h2>Suggest a trial or report an error</h2>
-<p>Use the <a href="suggest.html">Suggest</a> page. It opens an email with your message ready to send.</p>
+<p>Use the <a href="suggest.html">Suggest</a> page. Your message goes straight to the person who keeps the site up to date.</p>
 <h2>Adding or changing a trial</h2>
 <p>Everything on the site comes from one file, <code>data/trials.json</code>. Edit it and run <code>python3 tools/build.py</code> to rebuild every page. The README in the repository has the details.</p>
 <h2>Please note</h2>
@@ -585,11 +586,11 @@ def build_share():
 
 
 def build_suggest():
-    """A form that opens the visitor's email app with the message ready to send. The address is kept in
-    the data file only in encoded form ("contactKey"), and is decoded in the browser when Send is pressed,
-    so it never appears on the page."""
+    """A form that sends the message through Web3Forms (web3forms.com), which emails it on. The page holds
+    only the Web3Forms access key ("formKey" in "site"), which is public by design: the address it delivers
+    to is kept by Web3Forms and never appears in the page or the repository."""
     root = "./"
-    key = SITE.get("contactKey") or ""
+    key = SITE.get("formKey") or ""
     names = sorted({t["name"] for t in TRIALS} | {r["title"] for r in REVIEWS})
     options = "".join(f'<option value="{e(n)}"></option>' for n in names)
     topics = "".join(f'<option value="{e(s["id"])}">{e(s["name"])}</option>' for s in SECTIONS)
@@ -597,9 +598,9 @@ def build_suggest():
     page += topbar(root, "suggest")
     page += f"""<main id="main">
 <section class="page-hero"><div class="wrap"><h1>Suggest a trial or report an error</h1>
-<p>Know a trial that belongs here, or spotted something wrong? Fill this in and press Send: your email app opens with the message ready to go.</p></div></section>
+<p>Know a trial that belongs here, or spotted something wrong? Fill this in and press Send.</p></div></section>
 <section class="band"><div class="wrap">
-<form class="suggest" id="suggest" data-k="{e(key)}" novalidate>
+<form class="suggest" id="suggest" data-key="{e(key)}" novalidate>
 <fieldset class="choice"><legend>What would you like to do?</legend>
 <label><input type="radio" name="kind" value="suggest" checked> Suggest a trial</label>
 <label><input type="radio" name="kind" value="error"> Report an error or something out of date</label>
@@ -616,8 +617,12 @@ def build_suggest():
 <textarea id="s-why" name="why" rows="5"></textarea>
 <label for="s-name">Your name <span class="opt">(optional)</span></label>
 <input id="s-name" name="name" autocomplete="name">
-<div class="links" style="margin-top:18px"><button class="btn primary" type="submit">Send</button></div>
-<p class="hint">If nothing opens, your device has no email app set up.</p>
+<label for="s-email">Your email <span class="opt">(optional, if you'd like a reply)</span></label>
+<input id="s-email" name="email" type="email" autocomplete="email" inputmode="email">
+<p class="err" id="s-email-err" hidden>That email address doesn't look right.</p>
+<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+<div class="links" style="margin-top:18px"><button class="btn primary" type="submit" id="s-send">Send</button></div>
+<p class="status" id="s-status" role="status" aria-live="polite"></p>
 </form>
 </div></section>
 </main>
@@ -730,24 +735,23 @@ def remove_code():
     print("Access code removed. Rebuilding…")
 
 
-def set_contact(addr):
-    """Where the Suggest page's emails go. Stored reversed and base64-encoded, never as plain text."""
-    import base64
-    addr = addr.strip()
-    if "@" not in addr or " " in addr:
-        raise SystemExit("That doesn't look like an email address.")
+def set_form_key(key):
+    """The Web3Forms access key the Suggest page sends through (get one free at web3forms.com)."""
+    key = key.strip()
+    if not re.fullmatch(r"[0-9a-fA-F-]{20,64}", key):
+        raise SystemExit("That doesn't look like a Web3Forms access key.")
     path = os.path.join(ROOT, "data", "trials.json")
     data = json.load(open(path, encoding="utf-8"))
-    data["site"]["contactKey"] = base64.b64encode(addr[::-1].encode()).decode()
+    data["site"]["formKey"] = key
     json.dump(data, open(path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    print("Contact address updated. Rebuilding…")
+    print("Form key updated. Rebuilding…")
 
 
 if __name__ == "__main__":
     import subprocess
     import sys
-    if len(sys.argv) >= 3 and sys.argv[1] == "--set-contact":
-        set_contact(sys.argv[2])
+    if len(sys.argv) >= 3 and sys.argv[1] == "--set-form-key":
+        set_form_key(sys.argv[2])
         raise SystemExit(subprocess.call([sys.executable, os.path.abspath(__file__)]))
     if len(sys.argv) >= 3 and sys.argv[1] == "--set-code":
         set_code(sys.argv[2])

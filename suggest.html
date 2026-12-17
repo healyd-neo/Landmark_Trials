@@ -33,7 +33,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Neo Trials">
 <link rel="preload" href="./assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/css/style.css?v=eb1ee09c17">
+<link rel="stylesheet" href="./assets/css/style.css?v=1787fe8789">
 </head>
 <body>
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -109,9 +109,9 @@
 </div></section>
 <main id="main">
 <section class="page-hero"><div class="wrap"><h1>Suggest a trial or report an error</h1>
-<p>Know a trial that belongs here, or spotted something wrong? Fill this in and press Send: your email app opens with the message ready to go.</p></div></section>
+<p>Know a trial that belongs here, or spotted something wrong? Fill this in and press Send.</p></div></section>
 <section class="band"><div class="wrap">
-<form class="suggest" id="suggest" data-k="bW9jLmxpYW1nQGQueWxhZWg=" novalidate>
+<form class="suggest" id="suggest" data-key="" novalidate>
 <fieldset class="choice"><legend>What would you like to do?</legend>
 <label><input type="radio" name="kind" value="suggest" checked> Suggest a trial</label>
 <label><input type="radio" name="kind" value="error"> Report an error or something out of date</label>
@@ -128,8 +128,12 @@
 <textarea id="s-why" name="why" rows="5"></textarea>
 <label for="s-name">Your name <span class="opt">(optional)</span></label>
 <input id="s-name" name="name" autocomplete="name">
-<div class="links" style="margin-top:18px"><button class="btn primary" type="submit">Send</button></div>
-<p class="hint">If nothing opens, your device has no email app set up.</p>
+<label for="s-email">Your email <span class="opt">(optional, if you'd like a reply)</span></label>
+<input id="s-email" name="email" type="email" autocomplete="email" inputmode="email">
+<p class="err" id="s-email-err" hidden>That email address doesn't look right.</p>
+<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+<div class="links" style="margin-top:18px"><button class="btn primary" type="submit" id="s-send">Send</button></div>
+<p class="status" id="s-status" role="status" aria-live="polite"></p>
 </form>
 </div></section>
 </main>
@@ -137,7 +141,7 @@
 <p>For paediatric trainees. Trial summaries are teaching aids, not clinical guidance: check the original paper and your local guidelines before you act on them.</p>
 <p>Updated December 2026 · <a href="./about.html">About</a> · <a href="./share.html">QR code</a></p>
 </div></footer>
-<script src="./data/site-data.js?v=eb1ee09c17"></script>
-<script src="./assets/js/app.js?v=eb1ee09c17" defer></script>
+<script src="./data/site-data.js?v=1787fe8789"></script>
+<script src="./assets/js/app.js?v=1787fe8789" defer></script>
 </body>
 </html>

@@ -72,7 +72,7 @@ Topics live in `"sections"`, and Cochrane reviews in `"reviews"`. A new topic ge
 
 **Start here.** The reading order at the top of the Must-know page is `"startHere"` in `"site"`: a list of trial ids, in order.
 
-**Suggest page.** The Suggest page opens the visitor's email app with their message addressed to you. The address is stored only in encoded form (`"contactKey"` in `"site"`) and decoded when Send is pressed, so it never appears on the page. To change it: `python3 tools/build.py --set-contact you@example.com`
+**Suggest page.** The Suggest page sends each message through [Web3Forms](https://web3forms.com) (free, 250 a month), which emails it to you. The page holds only the Web3Forms access key (`"formKey"` in `"site"`); that key is public by design, and your address is kept by Web3Forms, never in the site. To use a different key: `python3 tools/build.py --set-form-key YOUR-KEY`
 
 **Monthly link check.** On the 1st of each month, GitHub runs `tools/check_links.py`. It asks PubMed whether every PMID still exists and matches its paper, and asks PubMed Central whether each linked copy is public. If anything needs attention, it opens an issue on the repository, and GitHub emails you. To run it now: the repository's **Actions** tab → *Monthly link check* → *Run workflow*.
 

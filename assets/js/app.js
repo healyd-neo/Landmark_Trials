@@ -108,7 +108,7 @@
     clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = label; b.classList.remove("copied"); }, 2000);
   });
 
-  /* ── Suggest a trial / report an error: opens an email with the message ready ── */
+  /* ── Suggest a trial / report an error: sent through Web3Forms, which emails it on ── */
   const form = document.getElementById("suggest");
   if (form) {
     const kindOf = () => (form.querySelector('input[name="kind"]:checked') || {}).value || "suggest";
@@ -118,34 +118,53 @@
     if (params.get("topic")) form.topic.value = params.get("topic");
     if (params.get("kind") === "error") { form.querySelector('input[value="error"]').checked = true; }
     showKind();
-    const paper = form.paper, err = document.getElementById("s-paper-err");
-    paper.addEventListener("input", () => { err.hidden = true; paper.removeAttribute("aria-invalid"); });
-    form.addEventListener("submit", (ev) => {
+    const field = (n) => form.elements.namedItem(n);
+    const paper = field("paper"), email = field("email");
+    const paperErr = document.getElementById("s-paper-err"), emailErr = document.getElementById("s-email-err");
+    const send = document.getElementById("s-send"), status = document.getElementById("s-status");
+    const clear = (input, err) => input.addEventListener("input", () => { err.hidden = true; input.removeAttribute("aria-invalid"); });
+    clear(paper, paperErr); clear(email, emailErr);
+    const flag = (input, err) => { err.hidden = false; input.setAttribute("aria-invalid", "true"); input.focus(); };
+    const say = (text, kind) => { status.textContent = text; status.className = "status" + (kind ? " " + kind : ""); };
+    form.addEventListener("submit", async (ev) => {
       ev.preventDefault();
-      const what = paper.value.trim();
-      if (!what) { err.hidden = false; paper.setAttribute("aria-invalid", "true"); paper.focus(); return; }
+      const what = paper.value.trim(), reply = email.value.trim();
+      if (!what) return flag(paper, paperErr);
+      if (reply && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reply)) return flag(email, emailErr);
+      if (!form.dataset.key) return say("Sending isn't set up yet. Please try again later.", "bad");
       const error = kindOf() === "error";
       const topic = form.topic.selectedIndex > 0 ? form.topic.options[form.topic.selectedIndex].text : "";
-      const lines = [
-        error ? "Report an error" : "Trial suggestion",
-        "",
-        (error ? "Trial, review or page: " : "Trial: ") + what,
-        topic ? "Topic: " + topic : "",
-        form.link.value.trim() ? "Link / PMID / DOI: " + form.link.value.trim() : "",
-        "",
-        (error ? "What needs changing:" : "Why it should be on the site:"),
-        form.why.value.trim() || "-",
-        "",
-        form.elements.namedItem("name").value.trim() ? "From: " + form.elements.namedItem("name").value.trim() : "",
-        "Sent from the Landmark Trials site",
-      ].filter((l, i, a) => l !== "" || (a[i - 1] !== "" && i > 0));
-      const subject = `Landmark Trials: ${error ? "correction" : "trial suggestion"} – ${what}`;
-      let to = "";
-      try { to = atob(form.dataset.k).split("").reverse().join(""); } catch (e) {}
-      const a = document.createElement("a");
-      a.id = "s-mail";
-      a.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
-      document.body.appendChild(a); a.click(); a.remove();
+      const v = (n) => field(n).value.trim() || "-";
+      const body = {
+        access_key: form.dataset.key,
+        subject: `Landmark Trials: ${error ? "correction" : "trial suggestion"} – ${what}`,
+        from_name: "Landmark Trials site",
+        botcheck: field("botcheck").checked,
+        "Type": error ? "Report an error" : "Trial suggestion",
+        [error ? "Trial, review or page" : "Trial"]: what,
+        "Topic": topic || "-",
+        "Link / PMID / DOI": v("link"),
+        [error ? "What needs changing" : "Why it should be on the site"]: v("why"),
+        "Name": v("name"),
+      };
+      if (reply) body.email = reply;
+      send.disabled = true; send.textContent = "Sending…"; say("");
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(body),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.success) throw new Error(out.message || res.status);
+        form.reset(); showKind();
+        say("Thank you. Your message has been sent.", "ok");
+      } catch (e) {
+        say(navigator.onLine === false ? "You're offline. Your message is still here: press Send again when you're connected."
+                                       : "Sorry, that didn't send. Please try again in a minute.", "bad");
+      } finally {
+        send.disabled = false; send.textContent = "Send";
+      }
     });
   }
 
