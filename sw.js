@@ -11,8 +11,11 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   if (req.mode === "navigate") {
-    // Pages: try the network first so updates show at once, fall back to the cached copy offline
-    e.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })
+    // Pages: ask the server for the latest copy every time (GitHub lets browsers reuse a page for 10 minutes),
+    // fall back to the cached copy offline
+    let fresh;
+    try { fresh = fetch(new Request(req, { cache: "no-cache" })); } catch (err) { fresh = fetch(req); }
+    e.respondWith(fresh.then((res) => { if (res.ok && res.type === "basic") { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })
       .catch(() => caches.match(req).then((r) => r || caches.match("index.html"))));
     return;
   }
